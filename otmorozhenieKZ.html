@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Үсік шалу: алғашқы көмек, дәрежелері және медициналық жинақ (ҚР хаттамалары)</title>
+    <!-- Tailwind CSS қосу -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Inter шрифтін қосу (кириллица мен қазақ әріптерін толық қолдайды) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide белгішелерін қосу -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0b1120;
+            color: #f1f5f9;
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 3px;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .fade-in {
+            animation: fadeIn 0.25s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Медициналық жинақ чек-бокстарының стильдері */
+        .kit-checkbox:checked + div {
+            background-color: rgba(14, 165, 233, 0.14);
+            border-color: rgba(56, 189, 248, 0.55);
+        }
+        .kit-checkbox:checked + div .check-icon {
+            background-color: #0284c7;
+            border-color: #38bdf8;
+            color: white;
+        }
+        .kit-checkbox:checked + div .item-title {
+            text-decoration: line-through;
+            color: #94a3b8;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Қосымшаның жоғарғы тақырып бөлігі -->
+    <header class="bg-slate-900/95 backdrop-blur-md border-b border-slate-800 sticky top-0 z-30">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="bg-sky-500/20 border border-sky-400/40 p-2.5 rounded-xl text-sky-400 shadow-inner flex-shrink-0">
+                    <i data-lucide="snowflake" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <h1 class="font-extrabold text-sm sm:text-lg tracking-tight text-white uppercase">СУЫҚ ЖАРАҚАТЫ ЖӘНЕ ҮСІК ШАЛУ</h1>
+                        <span class="text-[10px] sm:text-[11px] font-bold uppercase px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-500/30">ҚР ДСМ хаттамалары</span>
+                    </div>
+                    <p class="text-xs text-slate-400">Әскери-далалық жағдайдағы көмек алгоритмі, дәрежелері және фельдшерлік жинақ</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2 text-xs text-slate-300 bg-slate-800/80 px-3 py-1.5 rounded-lg border border-slate-700 self-start sm:self-auto">
+                <i data-lucide="shield-alert" class="w-4 h-4 text-amber-400 flex-shrink-0"></i>
+                <span>Бағыт: Далалық оқу-жаттығу және атыс</span>
+            </div>
+        </div>
+
+        <!-- 4 негізгі бөлім бойынша навигация -->
+        <nav class="max-w-6xl mx-auto px-4 sm:px-6 flex overflow-x-auto gap-1.5 pb-2.5 pt-1 no-scrollbar" id="mainTabs">
+            <button onclick="switchTab('algorithm')" data-tab="algorithm" class="tab-btn active flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap bg-sky-600 text-white shadow-lg shadow-sky-900/40 transition">
+                <i data-lucide="heart-pulse" class="w-4 h-4"></i>
+                <span>1. Көмек алгоритмі</span>
+            </button>
+            <button onclick="switchTab('degrees')" data-tab="degrees" class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap bg-slate-800/80 text-slate-300 hover:bg-slate-800 hover:text-white transition">
+                <i data-lucide="thermometer-snowflake" class="w-4 h-4"></i>
+                <span>2. Дәрежелері және емі (I–IV)</span>
+            </button>
+            <button onclick="switchTab('kit')" data-tab="kit" class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap bg-slate-800/80 text-slate-300 hover:bg-slate-800 hover:text-white transition">
+                <i data-lucide="briefcase-medical" class="w-4 h-4"></i>
+                <span>3. Үсікке қарсы жинақ (Чек-лист)</span>
+            </button>
+            <button onclick="switchTab('prevention')" data-tab="prevention" class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap bg-slate-800/80 text-slate-300 hover:bg-slate-800 hover:text-white transition">
+                <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                <span>4. Алдын алу және тренажер</span>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Негізгі контент контейнері -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6">
+        
+        <!-- ==================== 1-БӨЛІМ: КӨМЕК АЛГОРИТМІ ==================== -->
+        <section id="tab-algorithm" class="tab-content space-y-6 fade-in">
+            <!-- Госпитальға дейінгі кезеңнің басты заңы -->
+            <div class="bg-gradient-to-r from-sky-950/90 to-slate-900 border border-sky-700/60 rounded-2xl p-5 flex items-start gap-4 shadow-lg">
+                <div class="bg-sky-500/20 p-3 rounded-xl text-sky-400 flex-shrink-0">
+                    <i data-lucide="info" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <h2 class="font-bold text-white text-base sm:text-lg mb-1">Госпитальға дейінгі кезеңнің басты заңы (Полигон жағдайында)</h2>
+                    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                        Егер үсік шалу аязды далалық жағдайда орын алса, <strong class="text-sky-300">мұздаған тіндерді суықта мерзімінен бұрын ерітуге қатаң тыйым салынады</strong>. Егер әскери қызметші еріген аяқпен қайта жүрсе немесе тасымалдау кезінде тіндер қайта тоңазыса — терең некроз және ылғалды гангрена дамиды. <strong class="text-white">Алдымен жылы жерге эвакуациялау және жылу оқшаулағыш таңғыш салу, содан кейін ғана жылыту жүргізіледі!</strong>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Госпитальға дейінгі кезеңдегі қадамдық іс-қимыл алгоритмі -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- 1-қадам -->
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 hover:border-slate-700 transition">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="px-3 py-1 rounded-lg bg-sky-500/15 text-sky-400 font-bold text-xs uppercase tracking-wider">1-қадам • Суық әсерін тоқтату</span>
+                        <i data-lucide="scissors" class="w-5 h-5 text-slate-500"></i>
+                    </div>
+                    <h3 class="font-bold text-white text-base mb-2">Эвакуация және киім-кешектен босату</h3>
+                    <ul class="space-y-2 text-xs sm:text-sm text-slate-300 list-disc pl-4">
+                        <li>Зардап шегушіні суық аймақтан жылытылатын шатырға, кунгке, БТР/МТ-ЛБ ішіне немесе санитарлық көлікке дереу жеткізу.</li>
+                        <li><strong>Ылғалды және қатып қалған киімді, аяқ киім мен шұлықты шешу.</strong></li>
+                        <li>Егер аяқ киім немесе шұлық теріге жабысып қатып қалса — <strong>күшпен жұлып алуға болмайды!</strong> Эпидермисті зақымдамау үшін тігістері бойынша атравматикалық қайшымен мұқият кесу керек.</li>
+                        <li>Ісіну (отек) күшеймей тұрып саусақтар мен білезіктерден жүзік, сағат, білезіктерді шешу.</li>
+                    </ul>
+                </div>
+
+                <!-- 2-қадам -->
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 hover:border-slate-700 transition">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="px-3 py-1 rounded-lg bg-sky-500/15 text-sky-400 font-bold text-xs uppercase tracking-wider">2-қадам • Пассивті жылыту</span>
+                        <i data-lucide="layers" class="w-5 h-5 text-slate-500"></i>
+                    </div>
+                    <h3 class="font-bold text-white text-base mb-2">Жылу оқшаулағыш таңғыш салу (Далалық кезең)</h3>
+                    <ul class="space-y-2 text-xs sm:text-sm text-slate-300 list-disc pl-4">
+                        <li>Позицияда және эвакуация кезінде қолданылады. Мақсаты — тіндерді сырттан емес, <strong>ішкі қан ағымы есебінен біртіндеп жылыту</strong>.</li>
+                        <li>Қалың <strong>жылу оқшаулағыш (термоизоляциялық) мақта-дәке таңғышын</strong> («кокон» / «шұлық» түрінде) салу: стерильді дәке қабаты → қалың гигроскопиялық мақта қабаты → қайтадан дәке → сыртынан клеенка немесе фольгаланған термокөрпе.</li>
+                        <li>Науқастың бүкіл денесін құтқарушы изотермиялық жамылғымен (күміс жағын денеге қаратып) орау.</li>
+                    </ul>
+                </div>
+
+                <!-- 3-қадам -->
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 hover:border-slate-700 transition">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="px-3 py-1 rounded-lg bg-sky-500/15 text-sky-400 font-bold text-xs uppercase tracking-wider">3-қадам • Жылы сусын және белсенді жылыту</span>
+                        <i data-lucide="flame" class="w-5 h-5 text-slate-500"></i>
+                    </div>
+                    <h3 class="font-bold text-white text-base mb-2">Ішкі және сыртқы жылыту қағидалары</h3>
+                    <ul class="space-y-2 text-xs sm:text-sm text-slate-300 list-disc pl-4">
+                        <li><strong>Ішкі жылыту:</strong> есі анық болған жағдайда ыстық емес, <strong>жылы тәтті сусын</strong> (тәтті шай, компот, жылы сорпа) молынан беру.</li>
+                        <li><strong>Су ваннасы (тек жылы медпунктте, I–II дәрежеде және қайта тоңу қаупі жоқ кезде):</strong> зақымданған аяқ-қолды бастапқы температурасы <strong>+20 °C</strong> суға салып, 20–30 минут ішінде біртіндеп <strong>+37…+39 °C</strong> дейін көтеру.</li>
+                        <li>Ванна ішінде шеткі аймақтан орталыққа қарай өте жұмсақ сипау қимылдарын жасауға болады.</li>
+                    </ul>
+                </div>
+
+                <!-- 4-қадам -->
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 hover:border-slate-700 transition">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="px-3 py-1 rounded-lg bg-sky-500/15 text-sky-400 font-bold text-xs uppercase tracking-wider">4-қадам • Жансыздандыру және иммобилизация</span>
+                        <i data-lucide="ambulance" class="w-5 h-5 text-slate-500"></i>
+                    </div>
+                    <h3 class="font-bold text-white text-base mb-2">Ауырсынуды басу, бекіту және эвакуация</h3>
+                    <ul class="space-y-2 text-xs sm:text-sm text-slate-300 list-disc pl-4">
+                        <li><strong>Иммобилизация:</strong> Мұздаған тіндер өте морт келеді және тасымалдау кезінде оңай жарақаттанады. Тасымалдау шинасымен (Крамер шинасы немесе SAM Splint) міндетті түрде бекіту.</li>
+                        <li><strong>Жансыздандыру:</strong> Тіндер жылынған сәтте қатты ауырсыну синдромы басталады — ҚР хаттамасы мен табельге сай анальгетиктер енгізу.</li>
+                        <li><strong>Дәрігер тағайындауымен:</strong> спазмолитиктер (дротаверин, папаверин), дезагреганттар, жылытылған кристаллоидты ерітінділер инфузиясы.</li>
+                        <li><strong>Эвакуация:</strong> II–IV дәрежелі үсік шалған барлық әскери қызметшілер жатқан күйінде хирургиялық стационарға эвакуацияланады.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- АШЫҚ ҚЫЗЫЛ БЛОК: ҚАТАҢ ТЫЙЫМ САЛЫНАДЫ! -->
+            <div class="bg-red-950/55 border-2 border-red-600/85 rounded-2xl p-5 sm:p-6 shadow-xl">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="bg-red-600 text-white p-2.5 rounded-xl flex-shrink-0">
+                        <i data-lucide="ban" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-extrabold text-red-400 text-base sm:text-lg uppercase tracking-wide">ҚАТАҢ ТЫЙЫМ САЛЫНАДЫ!</h3>
+                        <p class="text-xs text-red-200/85">Тіндердің некрозына және ампутацияға әкелетін медициналық қателіктер</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs">
+                    <div class="bg-slate-950/75 border border-red-800/60 p-3.5 rounded-xl">
+                        <strong class="text-red-400 block mb-1">1. Қармен немесе қатты матамен ысқылау</strong>
+                        <span class="text-slate-300 leading-relaxed">Қар құрамындағы мұз кристалдары теріні микрожарақаттайды, инфекция енгізеді және тамырлардың тромбозын тудырады.</span>
+                    </div>
+                    <div class="bg-slate-950/75 border border-red-800/60 p-3.5 rounded-xl">
+                        <strong class="text-red-400 block mb-1">2. Көпіршіктерді (филиктеналарды) жару</strong>
+                        <span class="text-slate-300 leading-relaxed">Далалық кезеңде көпіршіктерді тесуге немесе кесуге болмайды — бұл ашық жараға іріңді инфекция мен гангрена түсуіне әкеледі.</span>
+                    </div>
+                    <div class="bg-slate-950/75 border border-red-800/60 p-3.5 rounded-xl">
+                        <strong class="text-red-400 block mb-1">3. Ашық отқа, пешке немесе ыстық суға жылыту</strong>
+                        <span class="text-slate-300 leading-relaxed">Ауырсыну сезімталдығы жоғалғандықтан, әскери қызметші үсік үстінен терең термиялық күйік алады.</span>
+                    </div>
+                    <div class="bg-slate-950/75 border border-red-800/60 p-3.5 rounded-xl">
+                        <strong class="text-red-400 block mb-1">4. Далалық жағдайда мерзімінен бұрын еріту</strong>
+                        <span class="text-slate-300 leading-relaxed">Жылы жерге жеткізбей тұрып аяқ-қолды ерітуге болмайды: тасымалдау кезінде қайта тоңазу тіндердің толық өлуіне әкеледі.</span>
+                    </div>
+                    <div class="bg-slate-950/75 border border-red-800/60 p-3.5 rounded-xl">
+                        <strong class="text-red-400 block mb-1">5. Алкоголь ішу</strong>
+                        <span class="text-slate-300 leading-relaxed">Алкоголь шеткі қан тамырларын кеңейтіп, жалған жылу сезімін береді де, ағзаның жылу жоғалтуын күрт үдетеді.</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 2-БӨЛІМ: ДӘРЕЖЕЛЕРІ ЖӘНЕ ЕМІ (I–IV) ==================== -->
+        <section id="tab-degrees" class="tab-content hidden space-y-6 fade-in">
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <h2 class="font-bold text-white text-lg">Үсік шалудың клиникалық жіктелуі (I–IV дәрежелер)</h2>
+                    <p class="text-xs sm:text-sm text-slate-400">Толық клиникалық көрінісі мен емдеу тактикасын көру үшін дәрежені таңдаңыз</p>
+                </div>
+                <!-- Дәрежелер бойынша интерактивті сүзгі -->
+                <div class="flex flex-wrap gap-1.5" id="degreeFilterBtns">
+                    <button onclick="filterDegrees('all')" data-deg="all" class="deg-btn active px-3 py-1.5 rounded-lg text-xs font-bold bg-sky-600 text-white transition">Барлық дәрежелер (I–IV)</button>
+                    <button onclick="filterDegrees('1')" data-deg="1" class="deg-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-emerald-400 hover:bg-slate-700 transition">I дәреже</button>
+                    <button onclick="filterDegrees('2')" data-deg="2" class="deg-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-amber-400 hover:bg-slate-700 transition">II дәреже</button>
+                    <button onclick="filterDegrees('3')" data-deg="3" class="deg-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-orange-400 hover:bg-slate-700 transition">III дәреже</button>
+                    <button onclick="filterDegrees('4')" data-deg="4" class="deg-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-red-400 hover:bg-slate-700 transition">IV дәреже</button>
+                </div>
+            </div>
+
+            <!-- Дәрежелер карточкалары -->
+            <div id="degreesContainer" class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                <!-- JS арқылы генерацияланады -->
+            </div>
+
+            <!-- Жылдам салыстыру кестесі -->
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 overflow-x-auto">
+                <h3 class="font-bold text-white text-base mb-3 flex items-center gap-2">
+                    <i data-lucide="table" class="w-4 h-4 text-sky-400"></i>
+                    Дифференциалды диагностиканың салыстырмалы кестесі (Реактивті кезеңде)
+                </h3>
+                <table class="w-full text-left text-xs sm:text-sm min-w-[680px]">
+                    <thead class="bg-slate-800 text-slate-200 uppercase text-xs">
+                        <tr>
+                            <th class="p-3 rounded-tl-lg">Клиникалық белгі</th>
+                            <th class="p-3 text-emerald-400">I дәреже (Жеңіл)</th>
+                            <th class="p-3 text-amber-400">II дәреже (Орташа)</th>
+                            <th class="p-3 text-orange-400">III дәреже (Ауыр)</th>
+                            <th class="p-3 text-red-400 rounded-tr-lg">IV дәреже (Өте ауыр)</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-800 text-slate-300">
+                        <tr>
+                            <td class="p-3 font-semibold text-white">Тері түсі</td>
+                            <td class="p-3">Қошқыл-қызыл (гиперемия) немесе көкшіл</td>
+                            <td class="p-3">Қошқыл-қызыл, айқын ісіну (отек)</td>
+                            <td class="p-3">Көкшіл-қара, қошқыл-күлгін</td>
+                            <td class="p-3">Мәрмәр тәрізді көкшіл, қараю (мумификация)</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 font-semibold text-white">Көпіршіктер (Филиктеналар)</td>
+                            <td class="p-3">Болмайды</td>
+                            <td class="p-3 font-medium text-amber-300">Мөлдір немесе ақшыл-сары серозды сұйықтықпен</td>
+                            <td class="p-3 font-medium text-orange-300">Қою қан аралас (геморрагиялық) сұйықтықпен</td>
+                            <td class="p-3">Болмауы мүмкін немесе ұсақ геморрагиялық</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 font-semibold text-white">Ауырсыну сезімталдығы</td>
+                            <td class="p-3">Сақталған (қышу, ашу, шаншу)</td>
+                            <td class="p-3">Көпіршік түбі өте ауырсынады</td>
+                            <td class="p-3 text-red-400 font-semibold">Толық жоғалған (анестезия)</td>
+                            <td class="p-3 text-red-400 font-semibold">Сезімталдықтың барлық түрі жоқ</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 font-semibold text-white">Емдеу тактикасы және нәтиже</td>
+                            <td class="p-3">5–7 күнде толық жазылады</td>
+                            <td class="p-3">2–3 аптада тыртықсыз жазылады</td>
+                            <td class="p-3">Тері некрозы, некрэктомия, аутодермопластика</td>
+                            <td class="p-3">Гангрена, демаркациядан кейін ампутация</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ==================== 3-БӨЛІМ: ҮСІККЕ ҚАРСЫ ЖИНАҚ (ЧЕК-ЛИСТ) ==================== -->
+        <section id="tab-kit" class="tab-content hidden space-y-6 fade-in">
+            <!-- Чек-лист басқару панелі -->
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 sm:p-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
+                    <div>
+                        <h2 class="font-bold text-white text-lg">Үсікке қарсы медициналық жинақ (Полигонға шығар алдында тексеру)</h2>
+                        <p class="text-xs sm:text-sm text-slate-400">Бөлімше далалық оқу-жаттығуға немесе атысқа шығар алдында тексерілген құралдарды белгілеңіз</p>
+                    </div>
+                    <button onclick="resetKitChecklist()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-semibold flex items-center gap-2 self-start sm:self-auto transition">
+                        <i data-lucide="rotate-ccw" class="w-4 h-4 text-sky-400"></i>
+                        <span>Қайта бастау / Тазарту</span>
+                    </button>
+                </div>
+
+                <!-- Дайындық прогресс-бары -->
+                <div class="bg-slate-950/60 border border-slate-800 rounded-xl p-4">
+                    <div class="flex justify-between items-center text-xs sm:text-sm mb-2">
+                        <span class="text-slate-300 font-medium">Медициналық жинақтың дайындық деңгейі:</span>
+                        <span id="kitProgressText" class="font-extrabold text-sky-400">0 / 9 (0%)</span>
+                    </div>
+                    <div class="w-full bg-slate-800 rounded-full h-3 overflow-hidden">
+                        <div id="kitProgressBar" class="bg-gradient-to-r from-sky-500 to-emerald-500 h-3 rounded-full transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                    <div id="kitReadyAlert" class="hidden mt-3 text-xs font-semibold text-emerald-400 flex items-center gap-1.5">
+                        <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                        <span>Жинақ толық тексерілді және қысқы далалық жағдайда жұмыс істеуге 100% дайын!</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Жинақ позицияларының тізімі -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5" id="kitChecklistContainer">
+                <!-- JS арқылы генерацияланады -->
+            </div>
+        </section>
+
+        <!-- ==================== 4-БӨЛІМ: АЛДЫН АЛУ ЖӘНЕ ТРЕНАЖЕР ==================== -->
+        <section id="tab-prevention" class="tab-content hidden space-y-6 fade-in">
+            <!-- Фельдшерлер мен командирлерге арналған жадынама -->
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 sm:p-6">
+                <div class="flex items-center gap-2.5 mb-4">
+                    <div class="bg-emerald-500/20 text-emerald-400 p-2 rounded-lg">
+                        <i data-lucide="shield-check" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h2 class="font-bold text-white text-lg">Далалық оқу-жаттығу мен атыстағы профилактика жадынамасы</h2>
+                        <p class="text-xs text-slate-400">Бөлімше командирлері мен жеке құрамға жүргізілетін міндетті нұсқаулық</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="bg-slate-800/50 border border-slate-700/80 p-4 rounded-xl">
+                        <span class="inline-block text-xs font-bold text-sky-400 bg-sky-500/10 px-2.5 py-0.5 rounded mb-2">1. Киіну тәртібі</span>
+                        <h3 class="font-bold text-white text-sm mb-1.5">«Көпқабатты киіну қағидасы»</h3>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Киім көпқабатты, кең және құрғақ болуы тиіс. <strong>Тар аяқ киім — табан үсігінің басты себебі</strong> (қан тамырларын қысып, қан айналымын бұзады).
+                        </p>
+                    </div>
+
+                    <div class="bg-slate-800/50 border border-slate-700/80 p-4 rounded-xl">
+                        <span class="inline-block text-xs font-bold text-emerald-400 bg-emerald-500/10 px-2.5 py-0.5 rounded mb-2">2. Құрғақтық бақылауы</span>
+                        <h3 class="font-bold text-white text-sm mb-1.5">Ылғалды шұлықты ауыстыру</h3>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Терлеген немесе дымқылданған шұлық жылу өткізгіштікті күрт арттырады. Әр әскери қызметшінің сөмкесінде құрғақ жүн немесе термошұлық қоры болуы шарт.
+                        </p>
+                    </div>
+
+                    <div class="bg-slate-800/50 border border-slate-700/80 p-4 rounded-xl">
+                        <span class="inline-block text-xs font-bold text-amber-400 bg-amber-500/10 px-2.5 py-0.5 rounded mb-2">3. Позициядағы бақылау</span>
+                        <h3 class="font-bold text-white text-sm mb-1.5">Статикада әр 15–20 мин сайын тексеру</h3>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Окопта немесе бронды техника үстінде қимылсыз тұрғанда әр 15–20 минут сайын қол-аяқ саусақтарын белсенді қимылдату және «екіліктерде» бет, құлақ, мұрын ұшының бозаруын өзара бақылау.
+                        </p>
+                    </div>
+
+                    <div class="bg-slate-800/50 border border-slate-700/80 p-4 rounded-xl">
+                        <span class="inline-block text-xs font-bold text-red-400 bg-red-500/10 px-2.5 py-0.5 rounded mb-2">4. Зиянды әдеттерге тыйым</span>
+                        <h3 class="font-bold text-white text-sm mb-1.5">Алкоголь мен темекіге қатаң тыйым</h3>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Алкоголь ағзаның жылу жоғалтуын жылдамдатады және суықты сезу бақылауын жояды. Никотин шеткі тамырлардың күрт спазмын тудырып, саусақтардың үсуіне әкеледі.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Клиникалық жағдайлық есептер тренажері -->
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 sm:p-6">
+                <div class="flex items-center gap-2.5 mb-4 pb-3 border-b border-slate-800">
+                    <div class="bg-sky-500/20 text-sky-400 p-2 rounded-lg">
+                        <i data-lucide="brain-circuit" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-white text-lg">Клиникалық тренажер: Полигон жағдайындағы ситуациалық есептер</h3>
+                        <p class="text-xs text-slate-400">Әскери фельдшердің тактикалық шешімдерін тексеру (4 клиникалық есеп)</p>
+                    </div>
+                </div>
+
+                <div id="quizBox">
+                    <!-- Тест контенті JS арқылы генерацияланады -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Төменгі ақпараттық жолақ -->
+    <footer class="border-t border-slate-800/80 bg-slate-900/40 py-4 px-4 sm:px-6 mt-8">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+            <span>Бөлімше медицина қызметкерлеріне арналған оқу модулі • Суық жарақаты (ҚР ДСМ хаттамалары)</span>
+            <span>Смартфон және компьютер экрандарына толық бейімделген</span>
+        </div>
+    </footer>
+
+    <script>
+        // --- 2-БӨЛІМ: ҮСІК ШАЛУ ДӘРЕЖЕЛЕРІ БОЙЫНША ДЕРЕКТЕР ---
+        const degreesData = [
+            {
+                deg: '1',
+                title: 'I дәреже (Жеңіл — «Беткейлік тоңазу»)',
+                badgeColor: 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30',
+                borderColor: 'border-emerald-800/60',
+                beforeWarm: 'Тері бозарған немесе сәл көкшіл (цианозды), ұстағанда мұздай суық. Ауырсыну және тактильді сезімталдық төмендеген немесе уақытша жоғалған.',
+                afterWarm: 'Жылытқаннан кейін бірнеше сағат ішінде тері ісініп, қошқыл-қызыл (гиперемия) немесе көкшіл реңкке енеді. Қатты қышу, ашу, шаншу және сыздап ауырсыну пайда болады.',
+                depth: 'Тіндердің қайтымсыз өзгерістерінсіз, тек эпидермистің ең беткейлік қабатының зақымдануы.',
+                treatment: 'Жылдам жылыту (жылы бөлме, +35…+38 °C су ваннасы немесе құрғақ жылу), құрғақ асептикалық таңғыш салу, ауырсыну кезінде анальгетиктер. 5–7 күн ішінде терінің аздап түлеуімен толық жазылады.'
+            },
+            {
+                deg: '2',
+                title: 'II дәреже (Орташа ауырлықтағы — «Көпіршіктер түзілуі»)',
+                badgeColor: 'bg-amber-500/15 text-amber-400 border-amber-500/30',
+                borderColor: 'border-amber-800/60',
+                beforeWarm: 'Тері күрт бозарған, тығыз, мұз тәрізді суық, ауырсыну сезімталдығы толығымен жоғалған.',
+                afterWarm: 'Алғашқы 1–2 тәулікте іші мөлдір немесе ақшыл-сары серозды сұйықтыққа толы кернелген көпіршіктер (филиктеналар) пайда болады. Көпіршіктердің түбі ашық қызғылт және қатты ауырсынады! Айқын ісіну (отек) байқалады.',
+                depth: 'Эпидермистің дерманың емізікшелі (өсуші) қабатына дейін өлуі.',
+                treatment: 'Мұқият жылыту. Көпіршіктерді ЖАРУҒА БОЛМАЙДЫ! Стерильді құрғақ немесе антисептикалық таңғыш салу, ауырсынуды басу, жылы сусын беру. Медпунктке/стационарға эвакуациялау. 2–3 апта ішінде тыртықсыз жазылады.'
+            },
+            {
+                deg: '3',
+                title: 'III дәреже (Ауыр — «Тері некрозы»)',
+                badgeColor: 'bg-orange-500/15 text-orange-400 border-orange-500/30',
+                borderColor: 'border-orange-800/60',
+                beforeWarm: 'Тіндер «ағаш тәрізді» қатты тығыздықта, тері мәрмәр-ақ немесе көкшіл-қара түсті, мүлдем сезімтал емес.',
+                afterWarm: '2–5 тәулікте іші қою қан аралас (геморрагиялық) сұйықтыққа толы көпіршіктер пайда болады. Көпіршіктердің түбі көкшіл-қошқыл немесе қара, шаншуға/ауырсынуға мүлдем сезімтал емес (анестезия). Жаппай ісіну.',
+                depth: 'Терінің барлық қабаттары мен тері асты шелмайының толық өлуі (құрғақ немесе ылғалды некроз дамуы).',
+                treatment: 'Далалық кезеңде: құрғақ жылу оқшаулағыш асептикалық таңғыш, шинамен иммобилизация, жансыздандыру, хирургиялық стационарға шұғыл эвакуация. Госпитальда: инфузиялық терапия, антибиотикопрофилактика, некрэктомия және тері пластикасы.'
+            },
+            {
+                deg: '4',
+                title: 'IV дәреже (Өте ауыр — «Гангрена»)',
+                badgeColor: 'bg-red-500/15 text-red-400 border-red-500/30',
+                borderColor: 'border-red-800/60',
+                beforeWarm: 'Аяқ-қол мұздай, тастай қатты, буындардағы белсенді және пассивті қимылдар толық жоғалған.',
+                afterWarm: 'Тері көкшіл-мәрмәр түсті, тез қараяды (мумификация). Көпіршіктер көбіне түзілмейді. Ісіну өліеттену аймағынан жоғары дамиды. Сезімталдықтың барлық түрі толық жойылған.',
+                depth: 'Барлық жұмсақ тіндердің, бұлшықеттердің, сіңірлердің, буындар мен сүйектердің толық өліеттенуі.',
+                treatment: 'Жылу оқшаулағыш таңғыш, көліктік иммобилизация, шокқа қарсы терапия, күшті анальгезия және жоғары деңгейлі хирургиялық стационарға жедел эвакуация. Демаркация сызығы қалыптасқаннан кейін зақымданған сегментті ампутациялау / экзартикуляциялау.'
+            }
+        ];
+
+        // --- 3-БӨЛІМ: ҮСІККЕ ҚАРСЫ МЕДИЦИНАЛЫҚ ЖИНАҚ (УКЛАДКА) ---
+        const frostbiteKit = [
+            { id: 'item1', name: 'Фольгаланған термокөрпе (құтқарушы изотермиялық жамылғы)', qty: '2–3 дана', category: 'Жылу оқшаулау', note: 'Зардап шегушіні орау (күміс жағын денеге қаратып) және жалпы гипотермиядан қорғау үшін.' },
+            { id: 'item2', name: 'Бір реттік химиялық жылытқыштар (дене мен аяққа арналған)', qty: '4–6 дана', category: 'Жергілікті жылу', note: 'МАҢЫЗДЫ: Тек киім немесе таңғыш сыртынан қолдану керек! Жалаңаш мұздаған теріге тікелей басуға болмайды.' },
+            { id: 'item3', name: 'Стерильді жалпақ дәке бинттер және асептикалық таңғыштар', qty: '3–5 дана', category: 'Таңу материалы', note: 'Табан мен қол басына жылу оқшаулағыш таңғыштардың қорғаныш қабаттарын жасау үшін.' },
+            { id: 'item4', name: 'Гигроскопиялық медициналық мақта (жылу оқшаулағыш қабат үшін)', qty: '2 қаптама', category: 'Жылу оқшаулау', note: 'Мерзімінен бұрын еріп кетудің алдын алатын «мақта-дәке коконының» негізгі жылу сақтағыш қабаты.' },
+            { id: 'item5', name: 'Тасымалдау шиналары (Крамер шинасы немесе иілгіш SAM Splint)', qty: '1–2 дана', category: 'Иммобилизация', note: 'Эвакуация кезінде үсік шалған аяқ-қолды міндетті түрде бекіту (мұздаған тіндер өте морт келеді).' },
+            { id: 'item6', name: 'Атравматикалық медициналық қайшы (иілген)', qty: '1 дана', category: 'Құрал-сайман', note: 'Теріге жабысып қатып қалған аяқ киім мен қысқы киім-кешекті жарақаттамай кесу үшін.' },
+            { id: 'item7', name: 'Ыстық тәтті шай құйылған термос', qty: '1–1,5 л', category: 'Ішкі жылыту', note: 'Сүйемелдеу рюкзагында: зардап шегушіні ішкі жағынан жылыту үшін (есі анық болғанда).' },
+            { id: 'item8', name: 'Ауырсынуды басатын дәрілік заттар (анальгетиктер, ҚР хаттамалары мен табельге сай)', qty: 'Норма бойынша', category: 'Дәрі-дәрмек', note: 'Тіндер жылыну фазасында пайда болатын қарқынды ауырсыну синдромын басу үшін.' },
+            { id: 'item9', name: 'Нитрилді медициналық қолғаптар (берік)', qty: '2 жұп', category: 'Медициналық қорғаныс', note: 'Инфекциялық қауіпсіздік және суықта жұмыс істегенде медицина қызметкерінің қолын қорғау.' }
+        ];
+
+        // --- 4-БӨЛІМ: КЛИНИКАЛЫҚ ТРЕНАЖЕР (СИТУАЦИЯЛЫҚ ЕСЕПТЕР) ---
+        const quizData = [
+            {
+                question: "Қысқы атыс жаттығулары кезінде әскери қызметші екі табанының саусақтарында сезімталдық жоғалғанына шағымданды. Окопта қарап тексергенде: табандары мұздай, бозарған. Жылытылатын медпунктке дейін жылытылмайтын жүк көлігінің кузовында 40 минуттық жол бар. Фельдшердің дұрыс әрекеті қандай?",
+                options: [
+                    "Табандарды қармен немесе спиртпен қызарғанша ысқылап, қайтадан берц кигізу",
+                    "Қатып қалған аяқ киімді шешіп, қалың құрғақ мақта-дәке жылу оқшаулағыш таңғыш салу, термокөрпеге орап, жылы медпунктке эвакуациялау",
+                    "Сезімталдықты қайтару үшін позицияда тасымалданатын газ оттығының үстінде табандарды жылыту",
+                    "Табанға қаз майын немесе вазелин жағып, сарбазды орнында белсенді жүгірту"
+                ],
+                correct: 1,
+                explanation: "Дұрыс! Зардап шегуші тұрақты жылы жерге жеткізілмейінше аяқ-қолды сырттан ерітуге болмайды (кузовта қайта тоңазу тіндердің толық некрозына әкеледі). Жылу оқшаулағыш таңғыш салынып, медпунктке эвакуацияланады."
+            },
+            {
+                question: "Жылытылатын медпунктке суықта қалғаннан кейін 3 сағат өткен соң әскери қызметші жеткізілді. Қол басының сыртқы беті мен саусақтарында іші мөлдір сұйықтыққа толы ірі кернелген көпіршіктер (филиктеналар) бар, айналасындағы тері ісінген, қошқыл-қызыл, қатты ауырсынады. Бұл үсіктің қай дәрежесі және көпіршіктермен не істеу керек?",
+                options: [
+                    "I дәреже; стерильді инемен көпіршіктерді тесіп, йод жағу",
+                    "II дәреже; көпіршіктерді ЖАРМАЙ, құрғақ стерильді таңғыш салу, ауырсынуды басу және стационарға эвакуациялау",
+                    "III дәреже; көпіршік қабығын қайшымен кесіп алып, Вишневский майын жағу",
+                    "IV дәреже; қол басын дереу +50 °C ыстық суға салу"
+                ],
+                correct: 1,
+                explanation: "Дұрыс! Іші мөлдір (серозды) сұйықтыққа толы көпіршіктер және түбінің ауырсынуы — II дәрежелі үсік шалудың негізгі белгісі. Инфекция түсу қаупіне байланысты көпіршіктерді жаруға қатаң тыйым салынады."
+            },
+            {
+                question: "Полигонда зардап шегушіні қарап тексеру кезінде оның қысқы аяқ киімі тобық пен табан терісіне мұз болып жабысып қалғанын анықтадыңыз. Аяқты қалай дұрыс босату керек?",
+                options: [
+                    "Жылытуды тездету үшін етікті күрт қимылмен жұлып тартып шешу",
+                    "Мұзды еріту үшін аяқ киімнің үстіне термостан қайнаған су құю",
+                    "Теріге жабысып қалған бөліктерін жұлып алмай, атравматикалық қайшымен аяқ киім мен шұлықты тігістері бойынша мұқият кесу",
+                    "Облыстық госпитальға жеткенше аяқ киімді шешпей қалдыру"
+                ],
+                correct: 2,
+                explanation: "Дұрыс! Жабысып қалған аяқ киімді дөрекі түрде тартып шешкенде, онымен бірге мұздаған эпидермис қабаты жұлынып кетеді. Аяқ киім атравматикалық қайшымен мұқият кесіледі."
+            },
+            {
+                question: "Терең үсік шалудан бір тәулік өткен соң науқастың табанында іші қою қан аралас (геморрагиялық) сұйықтыққа толы көпіршіктер пайда болды, олардың астындағы тері көкшіл-қара түсті, шаншып тексергенде ауырсыну сезімталдығы мүлдем жоқ. Бұл қай дәреже?",
+                options: [
+                    "I дәреже",
+                    "II дәреже",
+                    "III дәреже",
+                    "Беткейлік тоңазу"
+                ],
+                correct: 2,
+                explanation: "Дұрыс! Геморрагиялық (қан аралас) көпіршіктер және түбіндегі ауырсыну сезімталдығының толық жоғалуы (анестезия) терінің барлық қабаттарының өлгенін көрсетеді — бұл хирургиялық стационарда емдеуді талап ететін III дәрежелі үсік."
+            }
+        ];
+
+        // --- ТРЕНАЖЕР КҮЙІ ---
+        let currentQ = 0;
+        let score = 0;
+        let answered = false;
+
+        // --- ҚОСЫМШАНЫ ІСКЕ ҚОСУ ---
+        function initApp() {
+            renderDegrees('all');
+            renderKitChecklist();
+            renderQuiz();
+            lucide.createIcons();
+        }
+
+        // --- БӨЛІМДЕР АРАСЫНДА АУЫСУ ---
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(sec => {
+                sec.classList.add('hidden');
+            });
+            const target = document.getElementById(`tab-${tabName}`);
+            target.classList.remove('hidden');
+            target.classList.remove('fade-in');
+            void target.offsetWidth;
+            target.classList.add('fade-in');
+
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                if (btn.dataset.tab === tabName) {
+                    btn.classList.remove('bg-slate-800/80', 'text-slate-300');
+                    btn.classList.add('bg-sky-600', 'text-white', 'shadow-lg', 'shadow-sky-900/40');
+                } else {
+                    btn.classList.add('bg-slate-800/80', 'text-slate-300');
+                    btn.classList.remove('bg-sky-600', 'text-white', 'shadow-lg', 'shadow-sky-900/40');
+                }
+            });
+            lucide.createIcons();
+        }
+
+        // --- ДӘРЕЖЕЛЕР КАРТОЧКАЛАРЫН КӨРСЕТУ ЖӘНЕ СҮЗУ ---
+        function filterDegrees(deg) {
+            document.querySelectorAll('.deg-btn').forEach(btn => {
+                if (btn.dataset.deg === deg) {
+                    btn.classList.add('bg-sky-600', 'text-white');
+                    btn.classList.remove('bg-slate-800');
+                } else {
+                    btn.classList.remove('bg-sky-600', 'text-white');
+                    btn.classList.add('bg-slate-800');
+                }
+            });
+            renderDegrees(deg);
+        }
+
+        function renderDegrees(filter) {
+            const container = document.getElementById('degreesContainer');
+            const filtered = filter === 'all' ? degreesData : degreesData.filter(d => d.deg === filter);
+
+            container.innerHTML = filtered.map(item => `
+                <div class="bg-slate-900 border ${item.borderColor} rounded-2xl p-5 space-y-3.5 shadow-md">
+                    <div class="flex items-center justify-between gap-2 border-b border-slate-800 pb-3">
+                        <h3 class="font-extrabold text-white text-base sm:text-lg">${item.title}</h3>
+                        <span class="text-xs font-bold px-2.5 py-1 rounded-lg border whitespace-nowrap ${item.badgeColor}">${item.deg}-дәреже</span>
+                    </div>
+                    <div class="space-y-2.5 text-xs sm:text-sm">
+                        <div class="bg-slate-800/50 p-3 rounded-xl">
+                            <span class="text-sky-400 font-bold block mb-0.5">❄ Жылытуға дейінгі көрінісі (Реактивті кезеңге дейін):</span>
+                            <p class="text-slate-300 leading-relaxed">${item.beforeWarm}</p>
+                        </div>
+                        <div class="bg-slate-800/50 p-3 rounded-xl">
+                            <span class="text-amber-400 font-bold block mb-0.5">🔥 Жылытудан кейінгі көрінісі (Реактивті кезең):</span>
+                            <p class="text-slate-300 leading-relaxed">${item.afterWarm}</p>
+                        </div>
+                        <div class="px-1">
+                            <span class="text-slate-400 font-semibold">Тіндердің зақымдану тереңдігі: </span>
+                            <span class="text-slate-200">${item.depth}</span>
+                        </div>
+                        <div class="bg-emerald-950/25 border border-emerald-800/40 p-3 rounded-xl">
+                            <span class="text-emerald-400 font-bold block mb-0.5">🩺 Емдеу тактикасы және эвакуация:</span>
+                            <p class="text-slate-200 leading-relaxed">${item.treatment}</p>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // --- МЕДИЦИНАЛЫҚ ЖИНАҚ ЧЕК-ЛИСТІ ---
+        function renderKitChecklist() {
+            const container = document.getElementById('kitChecklistContainer');
+            container.innerHTML = frostbiteKit.map(item => `
+                <label class="cursor-pointer block select-none">
+                    <input type="checkbox" class="kit-checkbox hidden" onchange="updateKitProgress()">
+                    <div class="bg-slate-900 border border-slate-800 hover:border-slate-700 rounded-xl p-4 transition flex items-start gap-3.5 h-full">
+                        <div class="check-icon w-6 h-6 rounded-lg border-2 border-slate-600 flex items-center justify-center flex-shrink-0 mt-0.5 text-transparent transition">
+                            <i data-lucide="check" class="w-4 h-4 stroke-[3]"></i>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-center justify-between gap-2 mb-1">
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-sky-400">${item.category}</span>
+                                <span class="text-xs font-extrabold text-white bg-slate-800 px-2.5 py-0.5 rounded-md border border-slate-700 whitespace-nowrap">${item.qty}</span>
+                            </div>
+                            <h4 class="item-title font-bold text-white text-sm mb-1 transition">${item.name}</h4>
+                            <p class="text-xs text-slate-400 leading-relaxed">${item.note}</p>
+                        </div>
+                    </div>
+                </label>
+            `).join('');
+            updateKitProgress();
+        }
+
+        function updateKitProgress() {
+            const checkboxes = document.querySelectorAll('.kit-checkbox');
+            const total = checkboxes.length;
+            let checkedCount = 0;
+            checkboxes.forEach(cb => { if (cb.checked) checkedCount++; });
+
+            const percent = Math.round((checkedCount / total) * 100);
+            document.getElementById('kitProgressText').textContent = `${checkedCount} / ${total} (${percent}%)`;
+            document.getElementById('kitProgressBar').style.width = `${percent}%`;
+
+            const readyAlert = document.getElementById('kitReadyAlert');
+            if (checkedCount === total) {
+                readyAlert.classList.remove('hidden');
+            } else {
+                readyAlert.classList.add('hidden');
+            }
+        }
+
+        function resetKitChecklist() {
+            document.querySelectorAll('.kit-checkbox').forEach(cb => cb.checked = false);
+            updateKitProgress();
+        }
+
+        // --- КЛИНИКАЛЫҚ ТРЕНАЖЕР ЛОГИКАСЫ ---
+        function renderQuiz() {
+            const box = document.getElementById('quizBox');
+            if (currentQ >= quizData.length) {
+                box.innerHTML = `
+                    <div class="text-center py-6 space-y-4">
+                        <div class="inline-flex p-3.5 rounded-full bg-sky-500/20 text-sky-400">
+                            <i data-lucide="award" class="w-10 h-10"></i>
+                        </div>
+                        <h4 class="text-xl font-bold text-white">Жаттығу аяқталды!</h4>
+                        <p class="text-sm text-slate-300">Дұрыс шешімдер саны: <strong class="text-sky-400 text-lg">${score} / ${quizData.length}</strong></p>
+                        <button onclick="restartQuiz()" class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-semibold text-xs sm:text-sm transition inline-flex items-center gap-2">
+                            <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                            <span>Есептерді қайта шығару</span>
+                        </button>
+                    </div>
+                `;
+                lucide.createIcons();
+                return;
+            }
+
+            const q = quizData[currentQ];
+            answered = false;
+
+            box.innerHTML = `
+                <div class="flex justify-between items-center text-xs text-slate-400 mb-3">
+                    <span class="font-bold text-sky-400">КЛИНИКАЛЫҚ ЕСЕП: ${currentQ + 1} / ${quizData.length}</span>
+                    <span>Ұпай: <strong class="text-white">${score}</strong></span>
+                </div>
+                <div class="bg-slate-800/70 border border-slate-700 rounded-xl p-4 mb-4 text-sm text-white font-medium leading-relaxed">
+                    ${q.question}
+                </div>
+                <div class="space-y-2.5">
+                    ${q.options.map((opt, idx) => `
+                        <button onclick="handleAnswer(${idx})" class="q-opt w-full text-left p-3.5 rounded-xl bg-slate-800/40 hover:bg-slate-800 border border-slate-700 text-xs sm:text-sm text-slate-200 transition flex items-start gap-3">
+                            <span class="w-6 h-6 rounded-full bg-slate-700 text-slate-300 font-bold text-xs flex items-center justify-center flex-shrink-0">${idx + 1}</span>
+                            <span>${opt}</span>
+                        </button>
+                    `).join('')}
+                </div>
+                <div id="qFeedback" class="hidden mt-4 p-4 rounded-xl text-xs sm:text-sm leading-relaxed"></div>
+                <div id="qNextWrap" class="hidden mt-4 flex justify-end">
+                    <button onclick="nextQ()" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-semibold text-xs sm:text-sm transition flex items-center gap-1.5">
+                        <span>${currentQ === quizData.length - 1 ? 'Нәтижені көру' : 'Келесі есеп'}</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            `;
+            lucide.createIcons();
+        }
+
+        function handleAnswer(idx) {
+            if (answered) return;
+            answered = true;
+            const q = quizData[currentQ];
+            const isCorrect = idx === q.correct;
+            if (isCorrect) score++;
+
+            document.querySelectorAll('.q-opt').forEach((btn, i) => {
+                btn.disabled = true;
+                if (i === q.correct) {
+                    btn.classList.remove('bg-slate-800/40', 'border-slate-700');
+                    btn.classList.add('bg-emerald-950/60', 'border-emerald-500', 'text-emerald-200');
+                } else if (i === idx && !isCorrect) {
+                    btn.classList.remove('bg-slate-800/40', 'border-slate-700');
+                    btn.classList.add('bg-red-950/60', 'border-red-500', 'text-red-200');
+                } else {
+                    btn.classList.add('opacity-50');
+                }
+            });
+
+            const fb = document.getElementById('qFeedback');
+            fb.classList.remove('hidden');
+            fb.classList.add(isCorrect ? 'bg-emerald-950/40' : 'bg-red-950/40', 'border', isCorrect ? 'border-emerald-700' : 'border-red-700', isCorrect ? 'text-emerald-200' : 'text-red-200');
+            fb.innerHTML = `<strong class="block mb-1 ${isCorrect ? 'text-emerald-400' : 'text-red-400'}">${isCorrect ? '✓ Дұрыс шешім!' : '✕ Тактикалық қателік!'}</strong>${q.explanation}`;
+
+            document.getElementById('qNextWrap').classList.remove('hidden');
+        }
+
+        function nextQ() {
+            currentQ++;
+            renderQuiz();
+        }
+
+        function restartQuiz() {
+            currentQ = 0;
+            score = 0;
+            renderQuiz();
+        }
+
+        window.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
