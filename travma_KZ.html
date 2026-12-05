@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Әскери-далалық травматология және шұғыл хирургия (ҚР хаттамалары)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Inter шрифті -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide белгішелері -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #080d1a;
+            color: #f1f5f9;
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 3px;
+        }
+        .fade-in {
+            animation: fadeIn 0.25s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Медициналық жинақ чекбокстары */
+        .kit-checkbox:checked + div {
+            background-color: rgba(14, 165, 233, 0.12);
+            border-color: rgba(56, 189, 248, 0.5);
+        }
+        .kit-checkbox:checked + div .check-icon {
+            background-color: #0284c7;
+            border-color: #38bdf8;
+            color: white;
+        }
+        .kit-checkbox:checked + div .item-title {
+            text-decoration: line-through;
+            color: #94a3b8;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Жоғарғы панель -->
+    <header class="bg-slate-900/95 backdrop-blur-md border-b border-slate-800 sticky top-0 z-30 shadow-xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="bg-red-600/20 border border-red-500/40 p-2.5 rounded-xl text-red-400">
+                    <i data-lucide="cross" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <h1 class="font-extrabold text-sm sm:text-base lg:text-lg tracking-tight text-white">ӘСКЕРИ-ДАЛАЛЫҚ ТРАВМАТОЛОГИЯ ЖӘНЕ ШҰҒЫЛ ХИРУРГИЯ</h1>
+                        <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-500/30">ҚР ДСМ Хаттамалары • TCCC</span>
+                    </div>
+                    <p class="text-xs text-slate-400">Шұғыл медициналық көмек көрсету алгоритмдері, калькуляторлар, шокқа қарсы жинақ және симулятор</p>
+                </div>
+            </div>
+
+            <!-- Оқу прогресін бақылау панелі -->
+            <div class="flex items-center gap-3 bg-slate-950/80 border border-slate-800 px-3.5 py-2 rounded-xl self-start md:self-auto">
+                <div class="text-right">
+                    <div class="text-[11px] text-slate-400">Оқу прогресі</div>
+                    <div id="globalProgressText" class="text-xs font-extrabold text-emerald-400">1 / 9 модуль (11%)</div>
+                </div>
+                <div class="w-24 bg-slate-800 rounded-full h-2.5 overflow-hidden">
+                    <div id="globalProgressBar" class="bg-gradient-to-r from-sky-500 to-emerald-500 h-2.5 rounded-full transition-all duration-300" style="width: 11%"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 9 модульге арналған навигация -->
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 flex overflow-x-auto gap-1.5 pb-2.5 pt-1" id="moduleNav">
+            <button onclick="switchModule(1)" data-mod="1" class="mod-btn px-3 py-2 rounded-xl text-xs font-semibold whitespace-nowrap bg-sky-600 text-white shadow-lg transition flex items-center gap-1.5">
+                <span class="bg-black/25 px-1.5 py-0.5 rounded text-[10px]">1</span> MARCH алгоритмі
+            </button>
+            <button onclick="switchModule(2)" data-mod="2" class="mod-btn px-3 py-2 rounded-xl text-xs font-semibold whitespace-nowrap bg-slate-800/80 text-slate-300 hover:bg-slate-800 transition flex items-center gap-1.5">
+                <span class="bg-black/25 px-1.5 py-0.5 rounded text-[10px]">2</span> Шок & Альговер
+            </button>
+            <button onclick="switchModule(3)" data-mod="3" class="mod-btn px-3 py-2 rounded-xl text-xs font-semibold whitespace-nowrap bg-slate-800/80 text-slate-300 hover:bg-slate-800 transition flex items-center gap-1.5">
+                <span class="bg-black/25 px-1.5 py-0.5 rounded text-[10px]">3</span> Краш-синдром
+            </button>
+            <button onclick="switchModule(4)" data-mod="4" class="mod-btn px-3 py-2 rounded-xl text-xs font-semibold whitespace-nowrap bg-slate-800/80 text-slate-300 hover:bg-slate-800 transition flex items-center gap-1.5">
+                <span class="bg-black/25 px-1.5 py-0.5 rounded text-[10px]">4</span> Қан тоқтату
+            </button>
+            <button onclick="switchModule(5)" data-mod="5" class="mod-btn px-3 py-2 rounded-xl text-xs font-semibold whitespace-nowrap bg-slate-800/80 text-slate-300 hover:bg-slate-800 transition flex items-center gap-1.5">
+                <span class="bg-black/25 px-1.5 py-0.5 rounded text-[10px]">5</span> БМЖ, Кеуде, Іш
+            </button>
+            <button onclick="switchModule(6)" data-mod="6" class="mod-btn px-3 py-2 rounded-xl text-xs font-semibold whitespace-nowrap bg-slate-800/80 text-slate-300 hover:bg-slate-800 transition flex items-center gap-1.5">
+                <span class="bg-black/25 px-1.5 py-0.5 rounded text-[10px]">6</span> «Жіті іш»
+            </button>
+            <button onclick="switchModule(7)" data-mod="7" class="mod-btn px-3 py-2 rounded-xl text-xs font-semibold whitespace-nowrap bg-slate-800/80 text-slate-300 hover:bg-slate-800 transition flex items-center gap-1.5">
+                <span class="bg-black/25 px-1.5 py-0.5 rounded text-[10px]">7</span> Күйіктер & Үсіктер
+            </button>
+            <button onclick="switchModule(8)" data-mod="8" class="mod-btn px-3 py-2 rounded-xl text-xs font-semibold whitespace-nowrap bg-slate-800/80 text-slate-300 hover:bg-slate-800 transition flex items-center gap-1.5">
+                <span class="bg-black/25 px-1.5 py-0.5 rounded text-[10px]">8</span> Медициналық жинақ
+            </button>
+            <button onclick="switchModule(9)" data-mod="9" class="mod-btn px-3 py-2 rounded-xl text-xs font-semibold whitespace-nowrap bg-slate-800/80 text-slate-300 hover:bg-slate-800 transition flex items-center gap-1.5">
+                <span class="bg-black/25 px-1.5 py-0.5 rounded text-[10px]">9</span> Клиникалық симулятор
+            </button>
+        </nav>
+    </header>
+
+    <!-- Негізгі контент аймағы -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6">
+
+        <!-- ==================== МОДУЛЬ 1: MARCH АЛГОРИТМІ ==================== -->
+        <section id="module-1" class="module-section space-y-6 fade-in">
+            <div class="bg-gradient-to-r from-slate-900 via-sky-950/40 to-slate-900 border border-sky-800/50 rounded-2xl p-5 sm:p-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-sky-400">Модуль 1 • Тактикалық медицина негіздері</span>
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-1">Әскери-далалық сұрыптау және MARCH алгоритмі</h2>
+                        <p class="text-xs sm:text-sm text-slate-300 mt-1 max-w-3xl">
+                            Ұрыс даласында және төтенше жағдайларда жаралыларға көмек көрсету өлімге әкелетін факторлардың жылдамдығына қарай қатаң басымдықпен (MARCH хаттамасы бойынша) жүргізіледі.
+                        </p>
+                    </div>
+                    <div class="bg-slate-950/70 border border-slate-800 p-3.5 rounded-xl text-xs space-y-1 flex-shrink-0">
+                        <div class="font-bold text-amber-400">Көмек көрсету аймақтары:</div>
+                        <div class="text-red-400">● Қызыл аймақ (Оқ астында)</div>
+                        <div class="text-amber-300">● Сары аймақ (Тасада / Бүркемеде)</div>
+                        <div class="text-emerald-400">● Жасыл аймақ (Тактикалық эвакуация)</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MARCH 5 кезеңі -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
+                <div class="bg-slate-900 border-t-4 border-red-600 border-x border-b border-slate-800 rounded-2xl p-4 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-2xl font-black text-red-500">M</span>
+                            <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-red-500/15 text-red-400">1-кезек</span>
+                        </div>
+                        <h3 class="font-bold text-white text-sm mb-1">Massive Hemorrhage</h3>
+                        <p class="text-xs font-semibold text-red-300 mb-2">Массивті қан кетуді тоқтату</p>
+                        <p class="text-xs text-slate-400 leading-relaxed">
+                            Аяқ-қолдардан артериялық қан кету кезінде дереу турникет (жгут) салу. Өтпелі аймақтарды (шап, қолтық, мойын) гемостатикалық бинтпен тығындау (тампонада) және қысып таңу.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="bg-slate-900 border-t-4 border-sky-500 border-x border-b border-slate-800 rounded-2xl p-4 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-2xl font-black text-sky-400">A</span>
+                            <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-sky-500/15 text-sky-300">2-кезек</span>
+                        </div>
+                        <h3 class="font-bold text-white text-sm mb-1">Airway Management</h3>
+                        <p class="text-xs font-semibold text-sky-300 mb-2">Тыныс алу жолдарының өткізгіштігі</p>
+                        <p class="text-xs text-slate-400 leading-relaxed">
+                            Ауыз қуысын тазарту, тілдің артқа кетуін болдырмау. Есінен танған жаралыға назофарингеальды ауа өткізгіш енгізу немесе тұрақты бүйірлік қалыпқа (қауіпсіз қалып) жатқызу.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="bg-slate-900 border-t-4 border-indigo-500 border-x border-b border-slate-800 rounded-2xl p-4 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-2xl font-black text-indigo-400">R</span>
+                            <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-indigo-500/15 text-indigo-300">3-кезек</span>
+                        </div>
+                        <h3 class="font-bold text-white text-sm mb-1">Respiration</h3>
+                        <p class="text-xs font-semibold text-indigo-300 mb-2">Тыныс алу және кеуде жарақаттары</p>
+                        <p class="text-xs text-slate-400 leading-relaxed">
+                            Ашық пневмоторакс кезінде клапанды окклюзиялық пластырь жапсыру. Кернеулі пневмоторакс дамығанда инелі декомпрессия (торакоцентез) жасау.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="bg-slate-900 border-t-4 border-amber-500 border-x border-b border-slate-800 rounded-2xl p-4 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-2xl font-black text-amber-400">C</span>
+                            <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-amber-500/15 text-amber-300">4-кезек</span>
+                        </div>
+                        <h3 class="font-bold text-white text-sm mb-1">Circulation</h3>
+                        <p class="text-xs font-semibold text-amber-300 mb-2">Қан айналымы және шокқа қарсы терапия</p>
+                        <p class="text-xs text-slate-400 leading-relaxed">
+                            Турникеттердің тиімділігін тексеру, көктамырға немесе сүйек ішіне қолжетімділік орнату. Транексам қышқылын енгізу, бақыланатын инфузиялық терапия (ҚР хаттамасы бойынша).
+                        </p>
+                    </div>
+                </div>
+
+                <div class="bg-slate-900 border-t-4 border-emerald-500 border-x border-b border-slate-800 rounded-2xl p-4 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-2xl font-black text-emerald-400">H</span>
+                            <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300">5-кезек</span>
+                        </div>
+                        <h3 class="font-bold text-white text-sm mb-1">Hypothermia / Head</h3>
+                        <p class="text-xs font-semibold text-emerald-300 mb-2">Гипотермияның алдын алу және БМЖ</p>
+                        <p class="text-xs text-slate-400 leading-relaxed">
+                            «Өлім триадасының» (гипотермия, ацидоз, коагулопатия) алдын алу үшін термокөрпемен орау, ылғал киімді ауыстыру. Бас-ми жарақатын (БМЖ) бағалау және адекватты жансыздандыру.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Әскери-далалық медициналық сұрыптау -->
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5">
+                <h3 class="font-bold text-white text-base mb-3 flex items-center gap-2">
+                    <i data-lucide="users" class="w-5 h-5 text-sky-400"></i>
+                    Жаппай санитарлық шығындар кезіндегі сұрыптау санаттары (Triage)
+                </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+                    <div class="bg-red-950/40 border border-red-700/60 p-3.5 rounded-xl">
+                        <span class="font-extrabold text-red-400 uppercase block mb-1">T1 — Шұғыл (Қызыл)</span>
+                        <p class="text-slate-300">Өмірге тікелей қауіп төндіретін, бірақ тез көмек көрсетілсе құтқаруға болатын жаралылар (сыртқы массивті қан кету, кернеулі пневмоторакс, асфиксия).</p>
+                    </div>
+                    <div class="bg-amber-950/40 border border-amber-700/60 p-3.5 rounded-xl">
+                        <span class="font-extrabold text-amber-400 uppercase block mb-1">T2 — Кезек күттіретін (Сары)</span>
+                        <p class="text-slate-300">Ауыр жарақаттар, бірақ жағдайы 2–4 сағат ішінде тұрақты болып қалады (жіліктердің ашық сынықтары, тұрақты гемодинамикамен іш жарақаттары).</p>
+                    </div>
+                    <div class="bg-emerald-950/40 border border-emerald-700/60 p-3.5 rounded-xl">
+                        <span class="font-extrabold text-emerald-400 uppercase block mb-1">T3 — Жеңіл (Жасыл)</span>
+                        <p class="text-slate-300">Өздігінен жүре алатын, өміріне қауіп төнбейтін жаралылар (беткей жаралар, соғылулар, жеңіл күйіктер).</p>
+                    </div>
+                    <div class="bg-slate-800/60 border border-slate-600 p-3.5 rounded-xl">
+                        <span class="font-extrabold text-slate-300 uppercase block mb-1">T4 — Агониялық / Күтуші (Қара/Көк)</span>
+                        <p class="text-slate-400">Өмірмен сыйыспайтын ауыр жарақаттар (ми затының ыдырауы, 80%-дан астам терең күйік). Жаппай түсім кезінде симптоматикалық жансыздандыру көрсетіледі.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== МОДУЛЬ 2: ТРАВМАТИКАЛЫҚ ЖӘНЕ ГЕМОРРАГИЯЛЫҚ ШОК ==================== -->
+        <section id="module-2" class="module-section hidden space-y-6 fade-in">
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 sm:p-6">
+                <span class="text-xs font-bold uppercase tracking-wider text-red-400">Модуль 2 • ҚР ДСМ Клиникалық хаттамалары</span>
+                <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-1">Травматикалық және геморрагиялық шок</h2>
+                <p class="text-xs sm:text-sm text-slate-300 mt-1">
+                    Ауыр механикалық жарақаттар мен массивті қан жоғалтуға (айналымдағы қан көлемінің — АҚК күрт төмендеуіне) жауап ретінде дамитын, тіндердің гипоперфузиясымен және жасушалық гипоксиямен сипатталатын өмірге қауіпті критикалық жағдай.
+                </p>
+            </div>
+
+            <!-- Интерактивті Альговер шок индексі калькуляторы -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                <div class="lg:col-span-5 bg-gradient-to-b from-slate-900 to-slate-950 border border-sky-700/60 rounded-2xl p-5 shadow-lg">
+                    <div class="flex items-center gap-2.5 mb-4">
+                        <div class="bg-sky-500/20 text-sky-400 p-2 rounded-lg">
+                            <i data-lucide="calculator" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-white text-base">Альговер шок индексі калькуляторы</h3>
+                            <p class="text-[11px] text-slate-400">Формула: ЖСЖ (пульс) / Систолалық АҚ (САҚ)</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 mb-1">Жүрек соғу жиілігі (ЖСЖ, соққы/мин):</label>
+                            <input type="number" id="hrInput" value="110" min="30" max="240" oninput="calcShockIndex()" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white font-bold text-sm focus:outline-none focus:border-sky-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 mb-1">Систолалық артериялық қысым (САҚ, мм сын. бағ.):</label>
+                            <input type="number" id="sbpInput" value="90" min="30" max="240" oninput="calcShockIndex()" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white font-bold text-sm focus:outline-none focus:border-sky-500">
+                        </div>
+
+                        <div id="shockResultBox" class="p-4 rounded-xl bg-amber-950/40 border border-amber-600/60 space-y-1.5">
+                            <div class="flex justify-between items-center">
+                                <span class="text-xs text-slate-300">Шок индексі (ШИ):</span>
+                                <span id="siValue" class="text-xl font-black text-amber-400">1.22</span>
+                            </div>
+                            <div id="siStage" class="text-sm font-bold text-white">II дәрежелі шок (Орташа ауырлықтағы)</div>
+                            <div id="siBloodLoss" class="text-xs text-slate-300">Болжамды қан жоғалту: <strong>АҚК-нің 20–30% (1000–1500 мл)</strong></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ҚР клиникалық хаттамалары бойынша шұғыл көмек тактикасы -->
+                <div class="lg:col-span-7 bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-4">
+                    <h3 class="font-bold text-white text-base flex items-center gap-2">
+                        <i data-lucide="file-check-2" class="w-5 h-5 text-emerald-400"></i>
+                        ҚР ДСМ хаттамалары бойынша госпитальға дейінгі тактика
+                    </h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-xs sm:text-sm">
+                        <div class="bg-slate-800/50 border border-slate-700/70 p-3.5 rounded-xl">
+                            <strong class="text-sky-400 block mb-1">1. Пермиссивті (рұқсат етілген) гипотензия</strong>
+                            <p class="text-slate-300 text-xs leading-relaxed">
+                                Ішкі қан кету толық тоқтатылғанға дейін САҚ-ты <strong>80–90 мм сын. бағ.</strong> деңгейінде ұстау (БМЖ болмаған жағдайда). Артық сұйықтық құю қалыптасқан тромбтарды шайып, қан кетуді күшейтеді. БМЖ кезінде САҚ ≥ 110 мм сын. бағ. ұсталады.
+                            </p>
+                        </div>
+                        <div class="bg-slate-800/50 border border-slate-700/70 p-3.5 rounded-xl">
+                            <strong class="text-amber-400 block mb-1">2. Жансыздандыру (Анальгезия)</strong>
+                            <p class="text-slate-300 text-xs leading-relaxed">
+                                Шоктық импульсацияны үзу үшін ҚР хаттамаларына сай: <strong>Кетамин</strong> (0.2–0.5 мг/кг в/і — қан қысымын түсірмейді!), <strong>Фентанил</strong> (50–100 мкг), <strong>Тримеперидин (Промедол)</strong> немесе <strong>Трамадол</strong>. <em>Ескерту: Ауыр БМЖ кезінде тыныс орталығын тежейтін опиоидтар абайлап қолданылады.</em>
+                            </p>
+                        </div>
+                        <div class="bg-slate-800/50 border border-slate-700/70 p-3.5 rounded-xl">
+                            <strong class="text-emerald-400 block mb-1">3. Инфузиялық-трансфузиялық терапия</strong>
+                            <p class="text-slate-300 text-xs leading-relaxed">
+                                Екі ірі перифериялық катетер (14G–16G) немесе сүйек ішілік қолжетімділік. Теңдестірілген кристаллоидтар (<strong>Рингер лактат, 0.9% NaCl</strong> — +37–39 °C дейін жылытылған). Госпитальдық кезеңде 1:1:1 қатынасында эритроциттік масса, ЖМҚ (СЗП) және тромбоконцентрат.
+                            </p>
+                        </div>
+                        <div class="bg-slate-800/50 border border-slate-700/70 p-3.5 rounded-xl">
+                            <strong class="text-red-400 block mb-1">4. Антифибринолитикалық қорғаныс</strong>
+                            <p class="text-slate-300 text-xs leading-relaxed">
+                                Жарақат алған сәттен бастап алғашқы 3 сағат ішінде (неғұрлым ерте, соғұрлым тиімді) <strong>Транексам қышқылы 1000 мг (1 г)</strong> 100 мл 0.9% NaCl ерітіндісінде 10 минут ішінде көктамырға баяу енгізіледі.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Шок дәрежелерінің кестесі -->
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 overflow-x-auto">
+                <h3 class="font-bold text-white text-base mb-3">Геморрагиялық шок дәрежелерінің клиникалық жіктелуі</h3>
+                <table class="w-full text-left text-xs sm:text-sm min-w-[650px]">
+                    <thead class="bg-slate-800 text-slate-200 uppercase text-xs">
+                        <tr>
+                            <th class="p-3 rounded-tl-lg">Көрсеткіштер</th>
+                            <th class="p-3 text-emerald-400">I дәреже (Жеңіл)</th>
+                            <th class="p-3 text-amber-400">II дәреже (Орташа)</th>
+                            <th class="p-3 text-orange-400">III дәреже (Ауыр)</th>
+                            <th class="p-3 text-red-400 rounded-tr-lg">IV дәреже (Терминалды)</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-800 text-slate-300">
+                        <tr>
+                            <td class="p-3 font-semibold text-white">Қан жоғалту (АҚК %)</td>
+                            <td class="p-3">15%-ға дейін (750 мл)</td>
+                            <td class="p-3">15–30% (750–1500 мл)</td>
+                            <td class="p-3">30–40% (1500–2000 мл)</td>
+                            <td class="p-3">&gt; 40% (&gt; 2000 мл)</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 font-semibold text-white">ЖСЖ (пульс/мин)</td>
+                            <td class="p-3">&lt; 100</td>
+                            <td class="p-3">100–120</td>
+                            <td class="p-3">120–140</td>
+                            <td class="p-3">&gt; 140 (жіп тәрізді)</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 font-semibold text-white">Систолалық АҚ</td>
+                            <td class="p-3">Қалыпты (&gt; 100)</td>
+                            <td class="p-3">90–100 мм сын. бағ.</td>
+                            <td class="p-3">70–90 мм сын. бағ.</td>
+                            <td class="p-3">&lt; 70 мм сын. бағ.</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 font-semibold text-white">Альговер индексі</td>
+                            <td class="p-3">0.8 – 1.0</td>
+                            <td class="p-3">1.0 – 1.4</td>
+                            <td class="p-3">1.5 – 2.0</td>
+                            <td class="p-3">&gt; 2.0</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 font-semibold text-white">Сана деңгейі</td>
+                            <td class="p-3">Анық, жеңіл үрей</td>
+                            <td class="p-3">Мазасыздық, шөлдеу</td>
+                            <td class="p-3">Тежелу, шатасу</td>
+                            <td class="p-3">Сопор / Кома</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ==================== МОДУЛЬ 3: ҰЗАҚ ЖАНШЫЛУ СИНДРОМЫ (КРАШ-СИНДРОМ) ==================== -->
+        <section id="module-3" class="module-section hidden space-y-6 fade-in">
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 sm:p-6">
+                <span class="text-xs font-bold uppercase tracking-wider text-orange-400">Модуль 3 • Травматикалық токсикоз</span>
+                <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-1">Ұзақ жаншылу синдромы (Краш-синдром) және позициялық жаншылу</h2>
+                <p class="text-xs sm:text-sm text-slate-300 mt-1">
+                    Ауыр заттардың (үйінділердің, техниканың) астында немесе өз денесінің салмағымен (позициялық жаншылу) жұмсақ тіндердің <strong>15–30 минуттан және 2–4 сағаттан</strong> астам уақыт бойы қысылуы нәтижесінде дамитын ауыр патологиялық жағдай.
+                </p>
+            </div>
+
+            <!-- СЫНИ ЕРЕЖЕ -->
+            <div class="bg-red-950/60 border-2 border-red-600 rounded-2xl p-5 flex items-start gap-4">
+                <div class="bg-red-600 text-white p-2.5 rounded-xl flex-shrink-0">
+                    <i data-lucide="alert-octagon" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <h3 class="font-extrabold text-red-400 text-base sm:text-lg uppercase">Реперфузиялық «залптық» токсикоз қаупі!</h3>
+                    <p class="text-xs sm:text-sm text-slate-200 mt-1 leading-relaxed">
+                        Жаншылған аяқ-қолды үйіндіден <strong>турникет салмай тұрып босатуға КАТЕГОРИЯЛЫҚ ТҮРДЕ ТЫЙЫМ САЛЫНАДЫ!</strong> Қысым алынған сәтте ишемияланған бұлшықеттерден жиналған <strong>миоглобин, калий иондары (гиперкалиемия), лактат және гистамин</strong> бір мезетте жүйелі қан айналымына түседі. Бұл жүректің кенеттен тоқтауына (асистолия/фибрилляция) және жедел бүйрек жеткіліксіздігіне (миоглобинуриялық нефроз) әкеледі.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Пошаговый алгоритм көмек көрсету -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5">
+                    <span class="px-2.5 py-1 rounded bg-orange-500/15 text-orange-400 font-bold text-xs">1-кезең: Декомпрессияға дейін</span>
+                    <h4 class="font-bold text-white text-base mt-3 mb-2">Қысымды алу алдындағы дайындық</h4>
+                    <ul class="space-y-2 text-xs sm:text-sm text-slate-300 list-disc pl-4">
+                        <li>Жаншылған аймақтан <strong>жоғары (проксимальды)</strong> жерге артериялық турникет (жгут) салу.</li>
+                        <li>Көктамырға катетер орнатып, үйіндіні көтермес бұрын <strong>инфузиялық терапияны бастау</strong> (0.9% NaCl 500–1000 мл).</li>
+                        <li>Адекватты жансыздандыру (Кетамин, наркотикалық анальгетиктер).</li>
+                    </ul>
+                </div>
+
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5">
+                    <span class="px-2.5 py-1 rounded bg-sky-500/15 text-sky-400 font-bold text-xs">2-кезең: Декомпрессиядан кейін</span>
+                    <h4 class="font-bold text-white text-base mt-3 mb-2">Босатылғаннан кейінгі жергілікті көмек</h4>
+                    <ul class="space-y-2 text-xs sm:text-sm text-slate-300 list-disc pl-4">
+                        <li>Аяқ-қолды үйіндіден мұқият босату, жараларға асептикалық таңғыш салу.</li>
+                        <li>Тіндердің айқын некрозы болмаса, турникетті біртіндеп босатып, аяқ-қолды түбінен бастап серпімді бинтпен <strong>тығыз орау (тугое бинтование)</strong>.</li>
+                        <li>Жергілікті <strong>салқындату</strong> (мұзды қапшықтар) және міндетті <strong>көліктік иммобилизация</strong> (Крамер шинасы).</li>
+                    </ul>
+                </div>
+
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5">
+                    <span class="px-2.5 py-1 rounded bg-emerald-500/15 text-emerald-400 font-bold text-xs">3-кезең: Бүйректі қорғау</span>
+                    <h4 class="font-bold text-white text-base mt-3 mb-2">Сілтілендіру және эвакуация</h4>
+                    <ul class="space-y-2 text-xs sm:text-sm text-slate-300 list-disc pl-4">
+                        <li>Миоглобиннің бүйрек өзекшелерінде тұнбаға түсуін болдырмау үшін зәрді сілтілендіру: <strong>Натрий гидрокарбонаты 4% (100–200 мл в/і)</strong>.</li>
+                        <li>Есі анық болса — мол сілтілі сусын беру (ас содасы ерітілген су, минералды су).</li>
+                        <li>Мамандандырылған хирургиялық және гемодиализ орталығына шұғыл эвакуация.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== МОДУЛЬ 4: МАССИВТІ ҚАН КЕТУЛЕРДІ ТОҚТАТУ ==================== -->
+        <section id="module-4" class="module-section hidden space-y-6 fade-in">
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 sm:p-6">
+                <span class="text-xs font-bold uppercase tracking-wider text-red-400">Модуль 4 • Гемостаз әдістері</span>
+                <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-1">Массивті қан кетулерді уақытша тоқтату әдістері</h2>
+                <p class="text-xs sm:text-sm text-slate-300 mt-1">
+                    Артериялық, паренхиматозды және ішкі қан кетулердің белгілері мен заманауи гемостатикалық құралдарды қолдану техникасы.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <!-- Турникет -->
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold uppercase px-2.5 py-1 rounded bg-red-500/15 text-red-400">1. Аяқ-қолдар</span>
+                        <i data-lucide="disc" class="w-5 h-5 text-red-400"></i>
+                    </div>
+                    <h3 class="font-bold text-white text-base">Турникет салу (CAT, SOFTT-W, Эсмарх)</h3>
+                    <ul class="space-y-2 text-xs text-slate-300 list-disc pl-4 leading-relaxed">
+                        <li><strong>Қызыл аймақта:</strong> Киімнің сыртынан барынша жоғары (сан немесе иық жоғарғы үштен біріне) салынады.</li>
+                        <li><strong>Сары аймақта:</strong> Жарадан <strong>5–7 см жоғары</strong>, буындарға (тізе, шынтақ) салуға болмайды.</li>
+                        <li><strong>Өлшемдері:</strong> Қан тоқтағанша және перифериялық пульс жоғалғанша бұрау.</li>
+                        <li><strong>Уақыты:</strong> Салынған уақытты (сағат:минут) міндетті түрде маңдайға және турникетке жазу. Максималды уақыты — <strong>2 сағаттан аспауы тиіс</strong>.</li>
+                    </ul>
+                </div>
+
+                <!-- Тампонада -->
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold uppercase px-2.5 py-1 rounded bg-amber-500/15 text-amber-400">2. Өтпелі аймақтар</span>
+                        <i data-lucide="layers" class="w-5 h-5 text-amber-400"></i>
+                    </div>
+                    <h3 class="font-bold text-white text-base">Гемостатикалық бинтпен тығындау (Тампонада)</h3>
+                    <ul class="space-y-2 text-xs text-slate-300 list-disc pl-4 leading-relaxed">
+                        <li><strong>Қолдану аймағы:</strong> Турникет салу мүмкін емес жерлер — <strong>шап қатпары, қолтық асты, бөксе, мойын</strong>.</li>
+                        <li><strong>Техникасы:</strong> Каолин немесе хитозан сіңірілген Z-бүктелген гемостатикалық бинтті (QuikClot, Celox) тікелей қан ағып жатқан тамыр көзіне дейін тығыздап кіргізу.</li>
+                        <li><strong>Экспозиция:</strong> Жараны толтырған соң, екі қолмен үстінен <strong>кемінде 3 минут</strong> (қарапайым бинт болса 10 мин) үздіксіз басып тұру.</li>
+                        <li>Соңында Израиль бандажымен (Emergency Bandage) қысып таңу.</li>
+                    </ul>
+                </div>
+
+                <!-- Ішкі және паренхиматозды -->
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold uppercase px-2.5 py-1 rounded bg-sky-500/15 text-sky-400">3. Ішкі қан кету</span>
+                        <i data-lucide="activity" class="w-5 h-5 text-sky-400"></i>
+                    </div>
+                    <h3 class="font-bold text-white text-base">Паренхиматозды және ішкі қан кетулер</h3>
+                    <ul class="space-y-2 text-xs text-slate-300 list-disc pl-4 leading-relaxed">
+                        <li><strong>Себептері:</strong> Бауыр, көкбауыр, бүйрек жыртылуы, жамбас сүйектерінің сынуы, гемоторакс.</li>
+                        <li><strong>Белгілері:</strong> Сыртқы жарасыз үдемелі шок, терінің бозаруы, суық тер, тахикардия, іштің кебуі.</li>
+                        <li><strong>Тактикасы:</strong> Жамбас сынығына күдік болса — <strong>жамбас белбеуін (Pelvic Binder)</strong> салу.</li>
+                        <li><strong>Транексам қышқылы 1 г в/і</strong>, пермиссивті гипотензия және шұғыл түрде хирургиялық стационарға («Damage Control Surgery») эвакуациялау.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== МОДУЛЬ 5: АУЫР ҚОСАРЛАНҒАН ЖАРАҚАТТАР ==================== -->
+        <section id="module-5" class="module-section hidden space-y-6 fade-in">
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 sm:p-6">
+                <span class="text-xs font-bold uppercase tracking-wider text-indigo-400">Модуль 5 • Политравма және қуыстық жарақаттар</span>
+                <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-1">Бас-ми жарақаты (БМЖ), кеуде және іш жарақаттары</h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+                <!-- БМЖ -->
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-3">
+                    <div class="bg-indigo-500/20 text-indigo-400 w-10 h-10 rounded-xl flex items-center justify-center">
+                        <i data-lucide="brain" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-bold text-white text-base">Бас-ми жарақаты (БМЖ / ЧМТ)</h3>
+                    <p class="text-xs text-slate-400">Екіншілік ми зақымдануының басты жаулары — <strong>гипоксия</strong> және <strong>гипотензия</strong>.</p>
+                    <ul class="space-y-2 text-xs text-slate-300 list-disc pl-4">
+                        <li>Сана деңгейін Глазго кома шкаласы (ГКШ) немесе AVPU бойынша бағалау, қарашық реакциясын (анизокория) тексеру.</li>
+                        <li>Тыныс жолдарының өткізгіштігін қамтамасыз ету (құсық массаларының аспирациясын болдырмау үшін тұрақты бүйірлік қалып).</li>
+                        <li>Мидың перфузиялық қысымын ұстау үшін САҚ-ты <strong>110 мм сын. бағ. төмен түсірмеу</strong>.</li>
+                        <li>Эвакуация кезінде зембілдің бас жағын <strong>15–30° көтеру</strong> (мойын омыртқасы зақымдалмаса).</li>
+                    </ul>
+                </div>
+
+                <!-- Кеуде жарақаттары -->
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-3">
+                    <div class="bg-sky-500/20 text-sky-400 w-10 h-10 rounded-xl flex items-center justify-center">
+                        <i data-lucide="wind" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-bold text-white text-base">Кеуде жарақаттары және Пневмоторакс</h3>
+                    <ul class="space-y-2 text-xs text-slate-300 list-disc pl-4">
+                        <li><strong>Ашық пневмоторакс («сорушы» жара):</strong> Дем шығару сәтінде жараны герметизациялау — клапанды <strong>окклюзиялық пластырь (Chest Seal)</strong> жапсыру (кіру және шығу тесіктеріне).</li>
+                        <li><strong>Кернеулі пневмоторакс белгілері:</strong> Үдемелі ентігу, цианоз, мойын көктамырларының ісінуі, зақымдалған жақта тыныс естілмеуі, перкуторлы қорапты дыбыс, кеңірдектің сау жаққа ығысуы.</li>
+                        <li><strong>Торакоцентез (Инелі декомпрессия):</strong> 14G (ұзындығы 8 см) катетерлі инемен <strong>2-қабырға аралықта ортаңғы бұғана сызығы бойымен</strong> немесе <strong>4–5-қабырға аралықта алдыңғы қолтық сызығы бойымен</strong> (қабырғаның жоғарғы қырымен!) плевра қуысын тесу.</li>
+                    </ul>
+                </div>
+
+                <!-- Іш жарақаттары -->
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-3">
+                    <div class="bg-amber-500/20 text-amber-400 w-10 h-10 rounded-xl flex items-center justify-center">
+                        <i data-lucide="shield-alert" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-bold text-white text-base">Іш жарақаттары және Эвентрация</h3>
+                    <ul class="space-y-2 text-xs text-slate-300 list-disc pl-4">
+                        <li><strong>Ішкі мүшелердің эвентрациясы (сыртқа шығуы):</strong> Түскен ішек ілмектерін <strong>ІШКЕ ҚАЙТА САЛУҒА ҚАТАҢ ТЫЙЫМ САЛЫНАДЫ!</strong></li>
+                        <li>Шыққан мүшелерді жылы физиологиялық ерітіндіге (0.9% NaCl) малынған стерильді салфеткалармен жауып, үстінен кеуіп кетуден сақтайтын ылғал өткізбейтін таңғышпен бекіту.</li>
+                        <li><strong>Кірген бөгде заттар (пышақ, жарықшақ):</strong> Госпитальға дейінгі кезеңде суырып алуға болмайды — айналасын валикпен бекіту.</li>
+                        <li>Ішуге және тамақтануға тыйым салынады.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== МОДУЛЬ 6: «ЖІТІ ІШ» СИНДРОМЫ ==================== -->
+        <section id="module-6" class="module-section hidden space-y-6 fade-in">
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 sm:p-6">
+                <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Модуль 6 • Шұғыл абдоминальды хирургия</span>
+                <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-1">«Жіті іш» синдромы (Шұғыл эвакуацияны қажет ететін жағдайлар)</h2>
+                <p class="text-xs sm:text-sm text-slate-300 mt-1">
+                    Әскери қызметшілер арасында далалық жағдайларда кездесетін, жедел хирургиялық араласуды талап ететін және перитонитпен асқынатын аурулар тобы.
+                </p>
+            </div>
+
+            <!-- 4 негізгі нозология -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5">
+                    <h3 class="font-bold text-white text-base mb-2 flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span> 1. Жіті аппендицит
+                    </h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">
+                        Эпигастрий аймағында басталып, кейін <strong>оң жақ мықын аймағына</strong> ауысатын ауырсыну (Кохер-Волкович симптомы). Дене қызуының субфебрильді көтерілуі, жүрек айну, бір реттік құсу. Щеткин-Блюмберг, Ровзинг, Ситковский симптомдары оң.
+                    </p>
+                </div>
+
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5">
+                    <h3 class="font-bold text-white text-base mb-2 flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-red-500"></span> 2. Асқазан мен 12-елі ішектің тесілген жарасы
+                    </h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">
+                        Эпигастрийде кенеттен пайда болатын өте қатты <strong>«қанжар сұққандай»</strong> ауырсыну. Іштің алдыңғы қабырғасының <strong>«тақтай тәрізді»</strong> қатаюы, мәжбүрлі қалып (аяқтарын ішіне бүгіп жату), бауыр тұйықтығының жоғалуы.
+                    </p>
+                </div>
+
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5">
+                    <h3 class="font-bold text-white text-base mb-2 flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-orange-400"></span> 3. Қысылған жарық (Ущемленная грыжа)
+                    </h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">
+                        Физикалық жүктемеден кейін жарық қақпасында (шап, сан, кіндік) пайда болған ісіктің қатты ауырсынуы, кернелуі, <strong>құрсақ қуысына қайта кірмеуі</strong> және «жөтел түрткісі» симптомының теріс болуы.
+                    </p>
+                </div>
+
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5">
+                    <h3 class="font-bold text-white text-base mb-2 flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-sky-400"></span> 4. Жіті ішек өтімсіздігі
+                    </h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">
+                        Толғақ тәрізді күшті ауырсыну, көп реттік құсу, нәжіс пен газдың жүрмеуі, іштің асимметриялы кебуі, «шалпыл шуы» (Скляров симптомы) және тез дамитын сусыздану.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Госпитальға дейінгі кезеңдегі ҚАТАҢ ТЫЙЫМДАР -->
+            <div class="bg-red-950/50 border-2 border-red-600/80 rounded-2xl p-5">
+                <h3 class="font-extrabold text-red-400 text-base uppercase mb-3 flex items-center gap-2">
+                    <i data-lucide="ban" class="w-5 h-5"></i>
+                    «Жіті іш» кезінде госпитальға дейінгі кезеңде ҚАТАҢ ТЫЙЫМ САЛЫНАДЫ:
+                </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+                    <div class="bg-slate-950/80 border border-red-800/60 p-3.5 rounded-xl">
+                        <strong class="text-red-400 block mb-1">1. Анальгетиктер мен спазмолитиктер</strong>
+                        <span class="text-slate-300">Хирург қарағанға дейін ауырсынуды басатын дәрілер беруге болмайды — олар клиникалық көріністі бүркемелеп, перитонитті өткізіп алуға әкеледі!</span>
+                    </div>
+                    <div class="bg-slate-950/80 border border-red-800/60 p-3.5 rounded-xl">
+                        <strong class="text-red-400 block mb-1">2. Ішке жылытқыш (грелка) басу</strong>
+                        <span class="text-slate-300">Жылу қабыну процесін күшейтіп, деструкция мен перфорацияны жеделдетеді. Тек суық (мұзды қапшық) рұқсат етіледі.</span>
+                    </div>
+                    <div class="bg-slate-950/80 border border-red-800/60 p-3.5 rounded-xl">
+                        <strong class="text-red-400 block mb-1">3. Тамақ және су беру</strong>
+                        <span class="text-slate-300">Шұғыл наркоз кезінде регургитация мен аспирация қаупін тудырады және асқазан-ішек жолдарының перистальтикасын күшейтеді.</span>
+                    </div>
+                    <div class="bg-slate-950/80 border border-red-800/60 p-3.5 rounded-xl">
+                        <strong class="text-red-400 block mb-1">4. Іш жүргізетін дәрілер және клизма</strong>
+                        <span class="text-slate-300">Ішектің жыртылуына және нәжістің құрсақ қуысына төгілуіне әкеледі. Қысылған жарықты күштеп орнына салуға болмайды!</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== МОДУЛЬ 7: ТЕРМИЯЛЫҚ ЗАҚЫМДАНУЛАР (КҮЙІКТЕР МЕН ҮСІКТЕР) ==================== -->
+        <section id="module-7" class="module-section hidden space-y-6 fade-in">
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 sm:p-6">
+                <span class="text-xs font-bold uppercase tracking-wider text-orange-400">Модуль 7 • Термиялық жарақаттар</span>
+                <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-1">Ауыр дәрежедегі күйіктер мен үсіктер</h2>
+            </div>
+
+            <!-- «Тоғыздық» ережесі бойынша күйік алаңын есептеу калькуляторы -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                <div class="lg:col-span-6 bg-slate-900 border border-orange-700/50 rounded-2xl p-5 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h3 class="font-bold text-white text-base">«Тоғыздық» ережесі (Уоллес) калькуляторы</h3>
+                            <p class="text-xs text-slate-400">Зақымдалған дене аймақтарын таңдаңыз:</p>
+                        </div>
+                        <button onclick="resetBurnCalc()" class="text-xs px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300">Тазарту</button>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2 text-xs">
+                        <label class="flex items-center gap-2 bg-slate-800/60 p-2.5 rounded-xl border border-slate-700 cursor-pointer">
+                            <input type="checkbox" class="burn-area accent-orange-500" value="9" onchange="calcBurnArea()">
+                            <span>Бас және мойын (9%)</span>
+                        </label>
+                        <label class="flex items-center gap-2 bg-slate-800/60 p-2.5 rounded-xl border border-slate-700 cursor-pointer">
+                            <input type="checkbox" class="burn-area accent-orange-500" value="18" onchange="calcBurnArea()">
+                            <span>Кеуде және іш (18%)</span>
+                        </label>
+                        <label class="flex items-center gap-2 bg-slate-800/60 p-2.5 rounded-xl border border-slate-700 cursor-pointer">
+                            <input type="checkbox" class="burn-area accent-orange-500" value="18" onchange="calcBurnArea()">
+                            <span>Арқа және бел (18%)</span>
+                        </label>
+                        <label class="flex items-center gap-2 bg-slate-800/60 p-2.5 rounded-xl border border-slate-700 cursor-pointer">
+                            <input type="checkbox" class="burn-area accent-orange-500" value="9" onchange="calcBurnArea()">
+                            <span>Оң қол (9%)</span>
+                        </label>
+                        <label class="flex items-center gap-2 bg-slate-800/60 p-2.5 rounded-xl border border-slate-700 cursor-pointer">
+                            <input type="checkbox" class="burn-area accent-orange-500" value="9" onchange="calcBurnArea()">
+                            <span>Сол қол (9%)</span>
+                        </label>
+                        <label class="flex items-center gap-2 bg-slate-800/60 p-2.5 rounded-xl border border-slate-700 cursor-pointer">
+                            <input type="checkbox" class="burn-area accent-orange-500" value="18" onchange="calcBurnArea()">
+                            <span>Оң аяқ (18%)</span>
+                        </label>
+                        <label class="flex items-center gap-2 bg-slate-800/60 p-2.5 rounded-xl border border-slate-700 cursor-pointer">
+                            <input type="checkbox" class="burn-area accent-orange-500" value="18" onchange="calcBurnArea()">
+                            <span>Сол аяқ (18%)</span>
+                        </label>
+                        <label class="flex items-center gap-2 bg-slate-800/60 p-2.5 rounded-xl border border-slate-700 cursor-pointer">
+                            <input type="checkbox" class="burn-area accent-orange-500" value="1" onchange="calcBurnArea()">
+                            <span>Шап аймағы (1%)</span>
+                        </label>
+                    </div>
+
+                    <div id="burnResultBox" class="p-4 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-between">
+                        <div>
+                            <div class="text-xs text-slate-400">Жалпы күйік алаңы:</div>
+                            <div id="burnShockStatus" class="text-xs font-semibold text-emerald-400 mt-0.5">Күйік шогы қаупі төмен (&lt; 15%)</div>
+                        </div>
+                        <div id="burnPercentText" class="text-2xl font-black text-orange-400">0%</div>
+                    </div>
+                </div>
+
+                <!-- Күйіктер мен Үсіктер кезіндегі алғашқы көмек -->
+                <div class="lg:col-span-6 space-y-4">
+                    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5">
+                        <h3 class="font-bold text-orange-400 text-base mb-2 flex items-center gap-2">
+                            <i data-lucide="flame" class="w-5 h-5"></i> Ауыр күйіктер кезіндегі көмек (I–IV дәреже)
+                        </h3>
+                        <ul class="space-y-1.5 text-xs text-slate-300 list-disc pl-4 leading-relaxed">
+                            <li>Термиялық агентті тоқтату, жануды сөндіру. Жараға жабысқан киімді <strong>жұлып алуға болмайды</strong> — айналасын қайшымен қию.</li>
+                            <li><strong>Көпіршіктерді (пузыри) жаруға және май/крем жағуға тыйым салынады!</strong></li>
+                            <li>Күйік бетіне <strong>гидрогельді күйікке қарсы таңғыштар (BurnTec)</strong> немесе құрғақ стерильді таңғыш салу.</li>
+                            <li>Ауырсынуды басу (Кетамин, Фентанил), 15–20%-дан астам күйік кезінде — <strong>күйік шогына қарсы инфузиялық терапия</strong> (Паркланд формуласы бойынша: 4 мл × салмақ (кг) × күйік % Рингер лактат) және гипотермиядан қорғау.</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5">
+                        <h3 class="font-bold text-sky-400 text-base mb-2 flex items-center gap-2">
+                            <i data-lucide="snowflake" class="w-5 h-5"></i> Үсіктер (Холодовая травма) кезіндегі көмек
+                        </h3>
+                        <ul class="space-y-1.5 text-xs text-slate-300 list-disc pl-4 leading-relaxed">
+                            <li><strong>Басты ереже:</strong> Далада (аязда) үсіген аяқ-қолды қайта мұздау қаупі бар болса, ерітуге болмайды!</li>
+                            <li><strong>Қармен, спиртпен ысқылауға және отқа/пешке жақындатуға қатаң тыйым салынады.</strong></li>
+                            <li>Позицияда — қалың <strong>жылу оқшаулағыш мақта-дәке таңғыш («кокон»)</strong> салу, термокөрпемен орау, шинамен иммобилизациялау және жылы орынға эвакуациялау.</li>
+                            <li>Жылы ғимаратта — іштен жылыту (жылы тәтті шай), су ваннасында (+20 °C-тан +38 °C дейін біртіндеп) жылыту, анальгетиктер мен спазмолитиктер.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== МОДУЛЬ 8: МЕДИЦИНАЛЫҚ ЖИНАҚ / УКЛАДКА ==================== -->
+        <section id="module-8" class="module-section hidden space-y-6 fade-in">
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 sm:p-6">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Модуль 8 • ҚР ДСМ стандарттары және TCCC</span>
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-1">Шокқа қарсы мамандандырылған медициналық жинақ (Укладка)</h2>
+                        <p class="text-xs sm:text-sm text-slate-400 mt-1">MARCH кезеңдері бойынша сүзгілеңіз және жинақтың жинақталуын тексеріңіз</p>
+                    </div>
+                    <button onclick="resetMedicalKit()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 border border-slate-700 self-start md:self-auto">
+                        Тексеруді тазарту
+                    </button>
+                </div>
+
+                <!-- Сүзгі түймелері -->
+                <div class="flex flex-wrap gap-1.5 mt-4 pt-4 border-t border-slate-800" id="kitFilters">
+                    <button onclick="filterKit('ALL')" data-cat="ALL" class="kit-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-sky-600 text-white">Барлығы (14)</button>
+                    <button onclick="filterKit('M')" data-cat="M" class="kit-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-red-400 hover:bg-slate-700">M — Қан тоқтату</button>
+                    <button onclick="filterKit('AR')" data-cat="AR" class="kit-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-sky-400 hover:bg-slate-700">A/R — Тыныс алу</button>
+                    <button onclick="filterKit('C')" data-cat="C" class="kit-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-amber-400 hover:bg-slate-700">C — Инфузия және Шок</button>
+                    <button onclick="filterKit('H')" data-cat="H" class="kit-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-emerald-400 hover:bg-slate-700">H — Жансыздандыру & Термия</button>
+                </div>
+
+                <!-- Жинақ прогресс-бары -->
+                <div class="mt-4 bg-slate-950/70 border border-slate-800 rounded-xl p-3.5">
+                    <div class="flex justify-between text-xs mb-1.5">
+                        <span class="text-slate-400">Жинақтың дайындық деңгейі:</span>
+                        <span id="kitReadyCount" class="font-bold text-sky-400">0 / 14 (0%)</span>
+                    </div>
+                    <div class="w-full bg-slate-800 rounded-full h-2.5 overflow-hidden">
+                        <div id="kitReadyBar" class="bg-gradient-to-r from-sky-500 to-emerald-500 h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Жинақ элементтерінің тізімі -->
+            <div id="medicalKitGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                <!-- JS арқылы толтырылады -->
+            </div>
+        </section>
+
+        <!-- ==================== МОДУЛЬ 9: КЛИНИКАЛЫҚ СИМУЛЯТОР ==================== -->
+        <section id="module-9" class="module-section hidden space-y-6 fade-in">
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 sm:p-6">
+                <span class="text-xs font-bold uppercase tracking-wider text-purple-400">Модуль 9 • Практикалық тестілеу</span>
+                <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-1">Әскери-далалық клиникалық симулятор</h2>
+                <p class="text-xs sm:text-sm text-slate-400 mt-1">ҚР ДСМ хаттамалары мен MARCH алгоритмі бойынша 5 күрделі ситуациалық есепті шешіңіз</p>
+            </div>
+
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 sm:p-6" id="simulatorContainer">
+                <!-- JS арқылы толтырылады -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Төменгі деректеме -->
+    <footer class="border-t border-slate-800/80 bg-slate-900/50 py-4 px-4 sm:px-6 mt-8">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+            <span>Әскери-далалық травматология және шұғыл хирургия • Оқу модулі</span>
+            <span>ҚР ДСМ клиникалық хаттамалары мен TCCC стандарттары негізінде әзірленген</span>
+        </div>
+    </footer>
+
+    <script>
+        // --- ОҚУ ПРОГРЕСІН БАҚЫЛАУ ---
+        const visitedModules = new Set([1]);
+
+        function switchModule(modNum) {
+            visitedModules.add(modNum);
+            updateGlobalProgress();
+
+            document.querySelectorAll('.module-section').forEach(sec => sec.classList.add('hidden'));
+            const activeSec = document.getElementById(`module-${modNum}`);
+            activeSec.classList.remove('hidden');
+            activeSec.classList.remove('fade-in');
+            void activeSec.offsetWidth;
+            activeSec.classList.add('fade-in');
+
+            document.querySelectorAll('.mod-btn').forEach(btn => {
+                const isSelected = Number(btn.dataset.mod) === modNum;
+                if (isSelected) {
+                    btn.classList.remove('bg-slate-800/80', 'text-slate-300');
+                    btn.classList.add('bg-sky-600', 'text-white', 'shadow-lg');
+                } else {
+                    btn.classList.add('bg-slate-800/80', 'text-slate-300');
+                    btn.classList.remove('bg-sky-600', 'text-white', 'shadow-lg');
+                }
+            });
+            lucide.createIcons();
+        }
+
+        function updateGlobalProgress() {
+            const count = visitedModules.size;
+            const pct = Math.round((count / 9) * 100);
+            document.getElementById('globalProgressText').textContent = `${count} / 9 модуль (${pct}%)`;
+            document.getElementById('globalProgressBar').style.width = `${pct}%`;
+        }
+
+        // --- МОДУЛЬ 2: АЛЬГОВЕР ШОК ИНДЕКСІ КАЛЬКУЛЯТОРЫ ---
+        function calcShockIndex() {
+            const hr = parseFloat(document.getElementById('hrInput').value);
+            const sbp = parseFloat(document.getElementById('sbpInput').value);
+            const box = document.getElementById('shockResultBox');
+            const siVal = document.getElementById('siValue');
+            const siStage = document.getElementById('siStage');
+            const siLoss = document.getElementById('siBloodLoss');
+
+            if (!hr || !sbp || sbp <= 0) {
+                siVal.textContent = '—';
+                siStage.textContent = 'Дұрыс мәндерді енгізіңіз';
+                return;
+            }
+
+            const si = (hr / sbp).toFixed(2);
+            siVal.textContent = si;
+
+            box.className = 'p-4 rounded-xl border space-y-1.5 ';
+            if (si <= 0.7) {
+                box.className += 'bg-emerald-950/40 border-emerald-600/60';
+                siVal.className = 'text-xl font-black text-emerald-400';
+                siStage.textContent = 'Қалыпты көрсеткіш (Шок жоқ)';
+                siLoss.innerHTML = 'АҚК тапшылығы жоқ (қалыпты мән: <strong>0.54 – 0.7</strong>)';
+            } else if (si <= 1.0) {
+                box.className += 'bg-sky-950/40 border-sky-600/60';
+                siVal.className = 'text-xl font-black text-sky-400';
+                siStage.textContent = 'I дәрежелі шок (Жеңіл дәреже)';
+                siLoss.innerHTML = 'Болжамды қан жоғалту: <strong>АҚК-нің 15–20% (750–1000 мл)</strong>';
+            } else if (si <= 1.4) {
+                box.className += 'bg-amber-950/40 border-amber-600/60';
+                siVal.className = 'text-xl font-black text-amber-400';
+                siStage.textContent = 'II дәрежелі шок (Орташа ауырлықтағы)';
+                siLoss.innerHTML = 'Болжамды қан жоғалту: <strong>АҚК-нің 20–30% (1000–1500 мл)</strong>';
+            } else if (si <= 2.0) {
+                box.className += 'bg-orange-950/40 border-orange-600/60';
+                siVal.className = 'text-xl font-black text-orange-400';
+                siStage.textContent = 'III дәрежелі шок (Ауыр дәреже)';
+                siLoss.innerHTML = 'Болжамды қан жоғалту: <strong>АҚК-нің 30–40% (1500–2000 мл)</strong>';
+            } else {
+                box.className += 'bg-red-950/50 border-red-600';
+                siVal.className = 'text-xl font-black text-red-400';
+                siStage.textContent = 'IV дәрежелі шок (Терминалды жағдай!)';
+                siLoss.innerHTML = 'Болжамды қан жоғалту: <strong>АҚК-нің &gt; 40% (&gt; 2000 мл)</strong>';
+            }
+        }
+
+        // --- МОДУЛЬ 7: КҮЙІК АЛАҢЫ КАЛЬКУЛЯТОРЫ ---
+        function calcBurnArea() {
+            let total = 0;
+            document.querySelectorAll('.burn-area:checked').forEach(cb => {
+                total += parseInt(cb.value, 10);
+            });
+            document.getElementById('burnPercentText').textContent = `${total}%`;
+            const statusEl = document.getElementById('burnShockStatus');
+            if (total === 0) {
+                statusEl.textContent = 'Аймақтарды таңдаңыз';
+                statusEl.className = 'text-xs font-semibold text-slate-400 mt-0.5';
+            } else if (total < 15) {
+                statusEl.textContent = 'Жеңіл/орташа күйік (Күйік шогы қаупі төмен)';
+                statusEl.className = 'text-xs font-semibold text-emerald-400 mt-0.5';
+            } else if (total < 30) {
+                statusEl.textContent = 'Күйік шогы даму қаупі жоғары! Инфузия қажет';
+                statusEl.className = 'text-xs font-semibold text-amber-400 mt-0.5';
+            } else {
+                statusEl.textContent = 'АУЫР КҮЙІК ШОГЫ! Шұғыл реанимациялық терапия';
+                statusEl.className = 'text-xs font-bold text-red-400 mt-0.5';
+            }
+        }
+
+        function resetBurnCalc() {
+            document.querySelectorAll('.burn-area').forEach(cb => cb.checked = false);
+            calcBurnArea();
+        }
+
+        // --- МОДУЛЬ 8: МЕДИЦИНАЛЫҚ ЖИНАҚ (УКЛАДКА) ---
+        const medicalKitItems = [
+            { id: 'k1', cat: 'M', badge: 'M • Қан тоқтату', name: 'Қан тоқтатқыш турникет (CAT Gen 7 / SOFTT-W)', qty: '3–4 дана', desc: 'Аяқ-қолдардағы массивті артериялық қан кетуді тоқтату үшін. Салынған уақыт міндетті түрде жазылады.' },
+            { id: 'k2', cat: 'M', badge: 'M • Қан тоқтату', name: 'Гемостатикалық бинт Z-fold (QuikClot / Celox)', qty: '2–3 қапт.', desc: 'Каолин немесе хитозан сіңірілген бинт. Шап, қолтық, мойын жараларын 3 минуттық басумен тығындау үшін.' },
+            { id: 'k3', cat: 'M', badge: 'M • Қан тоқтату', name: 'Израиль компрессиялық бандажы (4" және 6")', qty: '3 дана', desc: 'Тампонаданы бекіту және күшті қысып таңу үшін арналған қысқышы бар стерильді таңғыш.' },
+            { id: 'k4', cat: 'M', badge: 'M • Қан тоқтату', name: 'Жамбас бекіткіш белбеуі (Pelvic Binder)', qty: '1 дана', desc: 'Жамбас сүйектері сынған кезде ішкі веноздық және сүйектік қан кетуді азайту үшін.' },
+            { id: 'k5', cat: 'AR', badge: 'A/R • Тыныс алу', name: 'Назофарингеальды ауа өткізгіш (лубрикантпен)', qty: '2 дана', desc: 'Есінен танған жаралыларда (бас сүйек негізі сынығы болмаса) тілдің артқа кетуін болдырмау үшін.' },
+            { id: 'k6', cat: 'AR', badge: 'A/R • Тыныс алу', name: 'Клапанды окклюзиялық пластырь (Chest Seal)', qty: '2 жұп (4 дана)', desc: 'Кеуде қуысының тесілген жараларында (ашық пневмоторакс) кіру және шығу тесіктерін герметизациялау үшін.' },
+            { id: 'k7', cat: 'AR', badge: 'A/R • Тыныс алу', name: 'Декомпрессиялық ине-катетер (14G × 8 см)', qty: '2 дана', desc: 'Кернеулі пневмоторакс кезінде 2-қабырға аралықта (ортаңғы бұғана сызығымен) торакоцентез жасау үшін.' },
+            { id: 'k8', cat: 'C', badge: 'C • Шок және Инфузия', name: 'Транексам қышқылы (ерітінді 500 мг/5 мл)', qty: '4 ампула (2 г)', desc: 'Жарақаттан кейінгі алғашқы 3 сағатта 1000 мг (1 г) в/і баяу енгізу (ерте коагулопатия профилактикасы).' },
+            { id: 'k9', cat: 'C', badge: 'C • Шок және Инфузия', name: 'Теңдестірілген кристаллоидтар (Рингер лактат / 0.9% NaCl)', qty: '2 × 500 мл', desc: 'Жылытылған күйде (+37–39 °C) пермиссивті гипотензия хаттамасы бойынша АҚК толтыру үшін.' },
+            { id: 'k10', cat: 'C', badge: 'C • Шок және Инфузия', name: 'Натрий гидрокарбонаты 4% (200 мл)', qty: '1–2 құты', desc: 'Ұзақ жаншылу синдромы (краш-синдром) кезінде зәрді сілтілендіру және бүйректі миоглобиннен қорғау үшін.' },
+            { id: 'k11', cat: 'C', badge: 'C • Шок және Инфузия', name: 'Перифериялық катетерлер (14G, 16G, 18G) + Инфузиялық жүйе + Сүйек ішілік қолжетімділік (EZ-IO)', qty: '1 жиынтық', desc: 'Шок кезінде тамырлар спазмға ұшырағанда жылдам тамырлық немесе сүйек ішілік қолжетімділік орнату.' },
+            { id: 'k12', cat: 'H', badge: 'H • Анальгезия', name: 'Анальгетиктер (Кетамин 50 мг/мл, Фентанил / Трамадол — ҚР хаттамасы бойынша)', qty: 'Табель бойынша', desc: 'Шоктық ауырсыну импульсациясын үзу үшін (Кетамин 0.2–0.5 мг/кг в/і).' },
+            { id: 'k13', cat: 'H', badge: 'H • Термия', name: 'Гидрогельді күйікке қарсы таңғыштар (BurnTec)', qty: '2–3 дана', desc: 'Ауыр термиялық күйіктерде салқындату, ауырсынуды басу және инфекциядан қорғау үшін.' },
+            { id: 'k14', cat: 'H', badge: 'H • Гипотермия & Құрал', name: 'Фольгирленген термокөрпе + Атравматикалық қайшы + Бүктелмелі шина (SAM Splint) + Маркер', qty: '1 жиынтық', desc: 'Гипотермияның алдын алу («өлім триадасы»), киімді кесу, сынықтарды иммобилизациялау және уақытты белгілеу.' }
+        ];
+
+        const checkedKitIds = new Set();
+        let currentKitFilter = 'ALL';
+
+        function filterKit(cat) {
+            currentKitFilter = cat;
+            document.querySelectorAll('.kit-filter-btn').forEach(btn => {
+                if (btn.dataset.cat === cat) {
+                    btn.classList.add('bg-sky-600', 'text-white');
+                    btn.classList.remove('bg-slate-800');
+                } else {
+                    btn.classList.remove('bg-sky-600', 'text-white');
+                    btn.classList.add('bg-slate-800');
+                }
+            });
+            renderMedicalKit();
+        }
+
+        function renderMedicalKit() {
+            const grid = document.getElementById('medicalKitGrid');
+            const items = currentKitFilter === 'ALL'
+                ? medicalKitItems
+                : medicalKitItems.filter(i => i.cat === currentKitFilter);
+
+            grid.innerHTML = items.map(item => {
+                const isChecked = checkedKitIds.has(item.id);
+                return `
+                <label class="cursor-pointer block select-none">
+                    <input type="checkbox" class="kit-checkbox hidden" ${isChecked ? 'checked' : ''} onchange="toggleKitItem('${item.id}')">
+                    <div class="bg-slate-900 border border-slate-800 hover:border-slate-700 rounded-xl p-4 transition flex items-start gap-3 h-full">
+                        <div class="check-icon w-6 h-6 rounded-lg border-2 border-slate-600 flex items-center justify-center flex-shrink-0 mt-0.5 text-transparent transition">
+                            <i data-lucide="check" class="w-4 h-4 stroke-[3]"></i>
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex items-center justify-between gap-2 mb-1">
+                                <span class="text-[11px] font-bold text-sky-400">${item.badge}</span>
+                                <span class="text-xs font-extrabold text-white bg-slate-800 px-2 py-0.5 rounded border border-slate-700">${item.qty}</span>
+                            </div>
+                            <h4 class="item-title font-bold text-white text-sm mb-1 transition">${item.name}</h4>
+                            <p class="text-xs text-slate-400 leading-relaxed">${item.desc}</p>
+                        </div>
+                    </div>
+                </label>
+                `;
+            }).join('');
+            updateKitStats();
+            lucide.createIcons();
+        }
+
+        function toggleKitItem(id) {
+            if (checkedKitIds.has(id)) checkedKitIds.delete(id);
+            else checkedKitIds.add(id);
+            updateKitStats();
+        }
+
+        function updateKitStats() {
+            const total = medicalKitItems.length;
+            const count = checkedKitIds.size;
+            const pct = Math.round((count / total) * 100);
+            document.getElementById('kitReadyCount').textContent = `${count} / ${total} (${pct}%)`;
+            document.getElementById('kitReadyBar').style.width = `${pct}%`;
+        }
+
+        function resetMedicalKit() {
+            checkedKitIds.clear();
+            renderMedicalKit();
+        }
+
+        // --- МОДУЛЬ 9: КЛИНИКАЛЫҚ СИМУЛЯТОР ---
+        const simCases = [
+            {
+                title: "1-есеп: Ұзақ жаншылу синдромы (Краш-синдром)",
+                scenario: "Жарылыс салдарынан бетон плитаның астында сарбаздың оң аяғы 3 сағат бойы жаншылып қалған. Құтқарушылар плитаны көтеруге дайын. Сарбаз есін біледі, АҚ 105/70 мм сын. бағ., ЖСЖ 108/мин. Сіздің ең бірінші және критикалық маңызды әрекетіңіз қандай?",
+                options: [
+                    "Плитаны дереу көтеріп, аяғын босатып, қан айналымын қалпына келтіру үшін массаж жасау",
+                    "Плитаны көтермес бұрын жаншылған жерден жоғары артериялық турникет салып, көктамырға инфузия бастау",
+                    "Ауырсынуды басатын дәрі беріп, плитаны көтерген соң аяғына ыстық грелка басу",
+                    "Плитаны көтеріп, сарбазды өз аяғымен санитарлық көлікке дейін жүргізіп апару"
+                ],
+                correct: 1,
+                explanation: "Дұрыс! Жаншылу 15–30 минуттан асса, декомпрессияға ДЕЙІН жоғары жаққа турникет салынуы тиіс. Әйтпесе миоглобин мен калийдің қанға бірден құйылуы (реперфузиялық токсикоз) жүректің тоқтауына және жедел бүйрек жеткіліксіздігіне әкеледі."
+            },
+            {
+                title: "2-есеп: Кернеулі пневмоторакс",
+                scenario: "Кеуде қуысының оң жағынан жараланған жаралыда 15 минуттан кейін ентігу күрт күшейді, еріндері көгерді (цианоз), мойын көктамырлары ісінді. Аускультацияда оң жақта тыныс естілмейді, САҚ 75/40 мм сын. бағ. Қандай шұғыл манипуляция жасалады?",
+                options: [
+                    "Оң жақтағы 2-қабырға аралықта ортаңғы бұғана сызығы бойымен 14G инемен торакоцентез (декомпрессия) жасау",
+                    "Жараға қарапайым дәке таңғыш салып, 1500 мл физиологиялық ерітіндіні тез құю",
+                    "Кеуде қуысын серпімді бинтпен айналдыра тығыз орап тастау",
+                    "Жаралыны шалқасынан жатқызып, аяқтарын жоғары көтеру"
+                ],
+                correct: 0,
+                explanation: "Дұрыс! Бұл — кернеулі пневмоторакстың классикалық көрінісі. Плевра қуысындағы ауа қысымы өкпе мен жүректі қысып тұр. Шұғыл инелі декомпрессия (2-қабырға аралықта ортаңғы бұғана сызығымен немесе 4–5-қабырға аралықта алдыңғы қолтық сызығымен) өмірді құтқарады."
+            },
+            {
+                title: "3-есеп: Шап аймағынан массивті қан кету",
+                scenario: "Сарбаздың сол жақ шап қатпарына жарықшақ тиіп, алқызыл қан атқылап ағып жатыр. Анатомиялық орналасуына байланысты бұл жерге турникет салу мүмкін емес. MARCH алгоритмі бойынша дұрыс әрекет:",
+                options: [
+                    "Жараның шеттерін лейкопластырьмен желімдеп тастау",
+                    "Гемостатикалық бинтпен (QuikClot/Celox) жараны тамыр көзіне дейін тығындап, кемінде 3 минут басып тұру және қысып таңу",
+                    "Тек транексам қышқылын бұлшықетке салып, эвакуацияны күту",
+                    "Тізе буынынан жоғары турникет салу"
+                ],
+                correct: 1,
+                explanation: "Дұрыс! Өтпелі аймақтарда (шап, қолтық, мойын) гемостатикалық бинтпен тығыз тампонада жасау, 3 минут үздіксіз тікелей қысым түсіру және Израиль бандажымен бекіту — жалғыз тиімді әдіс."
+            },
+            {
+                title: "4-есеп: Геморрагиялық шок және ҚР хаттамасы",
+                scenario: "Іш қуысының жабық жарақаты бар науқаста (БМЖ жоқ) ЖСЖ 128/мин, АҚ 80/50 мм сын. бағ. (Альговер индексі 1.6). Ішкі қан кетуге күдік бар. ҚР клиникалық хаттамасы бойынша инфузиялық терапияның мақсатты САҚ деңгейі қандай?",
+                options: [
+                    "САҚ-ты дереу 140/90 мм сын. бағ. дейін көтеру үшін 3 литр ерітінді құю",
+                    "Пермиссивті гипотензия: хирургиялық гемостазға дейін САҚ-ты 80–90 мм сын. бағ. деңгейінде ұстау және 1 г транексам қышқылын енгізу",
+                    "Инфузиялық терапия мүлдем жүргізілмейді",
+                    "Тек 5% глюкоза ерітіндісін құю"
+                ],
+                correct: 1,
+                explanation: "Дұрыс! Ішкі қан кету тоқтатылмаған жағдайда артық инфузия гидростатикалық қысымды арттырып, бастапқы тромбтарды жұлып кетеді және сұйылту коагулопатиясын тудырады. Сондықтан САҚ 80–90 мм сын. бағ. деңгейінде ұсталады."
+            },
+            {
+                title: "5-есеп: Далалық жағдайдағы «Жіті іш»",
+                scenario: "Далалық бекеттегі сарбазда 4 сағат бұрын эпигастрийде ауырсыну басталып, қазір оң жақ мықын аймағына ауысты. Дене қызуы 37.6 °C, тілі құрғақ, Щеткин-Блюмберг симптомы оң. Госпитальға дейін 1.5 сағат жол. Сіздің тактикаңыз:",
+                options: [
+                    "Ауырсынуды басу үшін кеторолак пен но-шпа егіп, таңертеңге дейін бақылау",
+                    "Ішіне жылы грелка басып, көп мөлшерде шай беру",
+                    "Анальгетиктер беруге, тамақ пен су ішуге қатаң тыйым салу, ішке суық басу және жатқан күйде хирургиялық стационарға шұғыл эвакуациялау",
+                    "Асқазанды жуып, іш жүргізетін дәрі беру"
+                ],
+                correct: 2,
+                explanation: "Дұрыс! Бұл — жіті аппендицит көрінісі. Хирург қарағанға дейін ауырсынуды басатын дәрілер беруге, тамақ/су ішуге және жылытуға қатаң тыйым салынады. Шұғыл эвакуация қажет."
+            }
+        ];
+
+        let simIndex = 0;
+        let simScore = 0;
+        let simAnswered = false;
+
+        function renderSimulator() {
+            const box = document.getElementById('simulatorContainer');
+            if (simIndex >= simCases.length) {
+                box.innerHTML = `
+                    <div class="text-center py-8 space-y-4">
+                        <div class="inline-flex p-4 rounded-full bg-emerald-500/20 text-emerald-400">
+                            <i data-lucide="award" class="w-12 h-12"></i>
+                        </div>
+                        <h3 class="text-2xl font-extrabold text-white">Клиникалық симулятор аяқталды!</h3>
+                        <p class="text-sm text-slate-300">Сіздің нәтижеңіз: <strong class="text-emerald-400 text-xl">${simScore} / ${simCases.length}</strong> дұрыс шешім</p>
+                        <button onclick="restartSim()" class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-semibold text-xs sm:text-sm transition inline-flex items-center gap-2">
+                            <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                            <span>Қайта тапсыру</span>
+                        </button>
+                    </div>
+                `;
+                lucide.createIcons();
+                return;
+            }
+
+            const item = simCases[simIndex];
+            simAnswered = false;
+
+            box.innerHTML = `
+                <div class="flex items-center justify-between text-xs text-slate-400 mb-3">
+                    <span class="font-bold text-purple-400 uppercase">Ситуациалық есеп ${simIndex + 1} / ${simCases.length}</span>
+                    <span>Ұпай: <strong class="text-white">${simScore}</strong></span>
+                </div>
+                <h3 class="font-bold text-white text-base sm:text-lg mb-2">${item.title}</h3>
+                <div class="bg-slate-800/70 border border-slate-700 rounded-xl p-4 mb-4 text-xs sm:text-sm text-slate-200 leading-relaxed">
+                    ${item.scenario}
+                </div>
+                <div class="space-y-2.5">
+                    ${item.options.map((opt, idx) => `
+                        <button onclick="answerSim(${idx})" class="sim-opt w-full text-left p-3.5 rounded-xl bg-slate-800/40 hover:bg-slate-800 border border-slate-700 text-xs sm:text-sm text-slate-200 transition flex items-start gap-3">
+                            <span class="w-6 h-6 rounded-full bg-slate-700 text-slate-300 font-bold text-xs flex items-center justify-center flex-shrink-0">${idx + 1}</span>
+                            <span>${opt}</span>
+                        </button>
+                    `).join('')}
+                </div>
+                <div id="simFeedback" class="hidden mt-4 p-4 rounded-xl text-xs sm:text-sm leading-relaxed"></div>
+                <div id="simNextWrap" class="hidden mt-4 flex justify-end">
+                    <button onclick="nextSim()" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-semibold text-xs sm:text-sm transition flex items-center gap-1.5">
+                        <span>${simIndex === simCases.length - 1 ? 'Нәтижені көру' : 'Келесі есеп'}</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            `;
+            lucide.createIcons();
+        }
+
+        function answerSim(idx) {
+            if (simAnswered) return;
+            simAnswered = true;
+            const item = simCases[simIndex];
+            const isCorrect = idx === item.correct;
+            if (isCorrect) simScore++;
+
+            document.querySelectorAll('.sim-opt').forEach((btn, i) => {
+                btn.disabled = true;
+                if (i === item.correct) {
+                    btn.classList.remove('bg-slate-800/40', 'border-slate-700');
+                    btn.classList.add('bg-emerald-950/60', 'border-emerald-500', 'text-emerald-200');
+                } else if (i === idx && !isCorrect) {
+                    btn.classList.remove('bg-slate-800/40', 'border-slate-700');
+                    btn.classList.add('bg-red-950/60', 'border-red-500', 'text-red-200');
+                } else {
+                    btn.classList.add('opacity-50');
+                }
+            });
+
+            const fb = document.getElementById('simFeedback');
+            fb.classList.remove('hidden');
+            fb.classList.add(isCorrect ? 'bg-emerald-950/40' : 'bg-red-950/40', 'border', isCorrect ? 'border-emerald-700' : 'border-red-700', isCorrect ? 'text-emerald-200' : 'text-red-200');
+            fb.innerHTML = `<strong class="block mb-1 ${isCorrect ? 'text-emerald-400' : 'text-red-400'}">${isCorrect ? '✓ Дұрыс тактика!' : '✕ Қате шешім!'}</strong>${item.explanation}`;
+
+            document.getElementById('simNextWrap').classList.remove('hidden');
+        }
+
+        function nextSim() {
+            simIndex++;
+            renderSimulator();
+        }
+
+        function restartSim() {
+            simIndex = 0;
+            simScore = 0;
+            renderSimulator();
+        }
+
+        // --- ІСКЕ ҚОСУ ---
+        window.addEventListener('DOMContentLoaded', () => {
+            calcShockIndex();
+            renderMedicalKit();
+            renderSimulator();
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
