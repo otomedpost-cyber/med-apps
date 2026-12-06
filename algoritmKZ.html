@@ -1,0 +1,1510 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Анафилаксиялық шок: Жинақ, Алгоритм және Тест • ҚР ДСМ КП № 109</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Inter шрифті (кириллица + қазақ әліпбиіне толық бейімделген) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Басып шығару (Печать) режиміне арналған стильдер */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        padding-bottom: 0 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-only {
+        display: block !important;
+      }
+      #sectionKit {
+        display: block !important;
+      }
+      #sectionAlgo,
+      #sectionQuiz {
+        display: none !important;
+      }
+      .card-shadow {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+        break-inside: avoid;
+      }
+      input[type="text"],
+      input[type="date"] {
+        border: none !important;
+        background: transparent !important;
+        padding: 0 !important;
+        font-weight: 600 !important;
+      }
+      .checkbox-custom {
+        border: 1.5px solid #000000 !important;
+      }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.25s ease forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col pb-12">
+
+  <!-- Жоғарғы басқару панелі (Header) -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm no-print">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5 flex flex-col md:flex-row md:items-center md:justify-between gap-3.5">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#0f766e] to-[#0d9488] text-white flex items-center justify-center shrink-0 shadow-md shadow-teal-900/20">
+          <!-- Медициналық қалқан және крест SVG -->
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="M12 8v8"/>
+            <path d="M8 12h8"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-lg sm:text-xl font-extrabold text-slate-900 leading-tight">
+            Анафилаксиялық шок
+          </h1>
+          <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+            Шұғыл көмек алгоритмі, жинақ аудиті және тест-тренажер • ҚР ДСМ КП № 109
+          </p>
+        </div>
+      </div>
+
+      <!-- 3 негізгі бөлімнің навигациясы -->
+      <nav class="grid grid-cols-3 gap-1 bg-slate-100 p-1 rounded-2xl border border-slate-200/80 w-full md:w-auto" role="tablist" aria-label="Негізгі бөлімдер">
+        <button type="button" id="btnTabKit" onclick="switchMainTab('kit')" class="px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-[#0f766e] text-white shadow-sm cursor-pointer">
+          Жинақты тексеру
+        </button>
+        <button type="button" id="btnTabAlgo" onclick="switchMainTab('algo')" class="px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900 cursor-pointer">
+          Көмек алгоритмі
+        </button>
+        <button type="button" id="btnTabQuiz" onclick="switchMainTab('quiz')" class="px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900 cursor-pointer">
+          Тест-тренажер
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Басып шығару нұсқасының тақырыбы -->
+  <div class="hidden print-only max-w-5xl mx-auto w-full px-6 pt-6 pb-3 border-b-2 border-slate-400">
+    <h1 class="text-xl font-bold text-black">Шокқа қарсы жинақты тексеру актісі (Анафилаксиялық шок)</h1>
+    <p class="text-sm text-slate-700 mt-1">
+      ҚР ДСМ № 109 клиникалық хаттамасына сәйкес • Тексеру күні: <span id="printDate" class="font-bold"></span>
+    </p>
+    <p id="printAuditorLine" class="text-sm text-slate-700 mt-0.5"></p>
+  </div>
+
+  <!-- Негізгі мазмұн контейнері -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+    <!-- ===================================================================== -->
+    <!-- 1-БӨЛІМ: ЖИНАҚТЫ ТЕКСЕРУ (ШОКҚА ҚАРСЫ ЖИНАҚ АУДИТІ)                   -->
+    <!-- ===================================================================== -->
+    <section id="sectionKit" class="space-y-6">
+
+      <!-- Жиынтық мәртебе, реквизиттер және прогресс шкаласы -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 card-shadow">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
+          <div>
+            <div class="flex items-center gap-2.5 flex-wrap">
+              <h2 class="text-lg font-bold text-slate-900">Шокқа қарсы жинақ аудиті</h2>
+              <span id="kitStatusBadge" class="px-3 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-800">
+                Тексеру қажет
+              </span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-500 mt-1 no-print">
+              Дәрілік заттар мен медициналық бұйымдардың бар-жоғын, қаптамасының бүтіндігін және жарамдылық мерзімін белгілеңіз.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 no-print">
+            <button type="button" onclick="checkAllItems()" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-teal-50 text-[#0f766e] hover:bg-teal-100 border border-teal-200 transition active:scale-95 cursor-pointer">
+              Барлығын белгілеу
+            </button>
+            <button type="button" onclick="resetKit()" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200 transition active:scale-95 cursor-pointer">
+              Тексеруді тазалау
+            </button>
+            <button type="button" onclick="printReport()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-800 text-white hover:bg-slate-900 transition flex items-center gap-1.5 active:scale-95 cursor-pointer">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
+              </svg>
+              Басып шығару / Есеп
+            </button>
+          </div>
+        </div>
+
+        <!-- Тексерушінің аты-жөні және өңделетін тексеру күні -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 mb-4">
+          <div class="sm:col-span-2">
+            <label for="auditorNameInput" class="block text-[11px] font-semibold text-slate-500 uppercase tracking-wide mb-1">
+              Тексерушінің Т.А.Ә. / бөлімше атауы
+            </label>
+            <input
+              type="text"
+              id="auditorNameInput"
+              oninput="saveKitMeta()"
+              placeholder="Мысалы: аға медбике Ахметова А.С., емшара кабинеті"
+              class="w-full px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm text-slate-900 focus:outline-none focus:border-[#0f766e]"
+            >
+          </div>
+          <div>
+            <label for="auditDateInput" class="block text-[11px] font-semibold text-slate-500 uppercase tracking-wide mb-1">
+              Тексеру күні
+            </label>
+            <input
+              type="date"
+              id="auditDateInput"
+              onchange="handleAuditDateChange(this.value)"
+              oninput="handleAuditDateChange(this.value)"
+              class="w-full px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm font-bold text-slate-800 focus:outline-none focus:border-[#0f766e]"
+            >
+          </div>
+        </div>
+
+        <!-- Жинақталу прогресс шкаласы -->
+        <div class="space-y-2">
+          <div class="flex justify-between text-xs sm:text-sm font-medium">
+            <span class="text-slate-600">Жинақталу деңгейі: <strong id="checkedCount" class="text-slate-900">0</strong> / <strong id="totalCount" class="text-slate-900">18</strong> позиция</span>
+            <span id="progressPercent" class="text-[#0f766e] font-bold">0%</span>
+          </div>
+          <div class="w-full bg-slate-100 rounded-full h-3 overflow-hidden border border-slate-200">
+            <div id="progressBar" class="bg-[#0f766e] h-full rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- Жетіспейтін / тексерілмеген позициялар туралы ескерту -->
+        <div id="missingAlert" class="mt-4 p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs sm:text-sm text-amber-900 hidden">
+          <span class="font-bold">Тексерілмеген / жоқ позициялар:</span> <span id="missingListText"></span>
+        </div>
+      </div>
+
+      <!-- 1-блок: Дәрілік заттар (ДЗ) — 7 позиция -->
+      <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden card-shadow">
+        <div class="bg-slate-50 px-5 py-3.5 border-b border-slate-200 flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#0f766e]"></span>
+            <h3 class="font-bold text-slate-800 text-sm sm:text-base">1. Дәрілік заттар (ДЗ)</h3>
+          </div>
+          <span id="medsCounter" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-slate-700">0 / 7</span>
+        </div>
+        <div id="medsContainer" class="divide-y divide-slate-100"></div>
+      </div>
+
+      <!-- 2-блок: Медициналық бұйымдар (МБ) — 11 позиция -->
+      <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden card-shadow">
+        <div class="bg-slate-50 px-5 py-3.5 border-b border-slate-200 flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-indigo-600"></span>
+            <h3 class="font-bold text-slate-800 text-sm sm:text-base">2. Медициналық бұйымдар және шығын материалдары (МБ)</h3>
+          </div>
+          <span id="devicesCounter" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-slate-700">0 / 11</span>
+        </div>
+        <div id="devicesContainer" class="divide-y divide-slate-100"></div>
+      </div>
+
+      <!-- Жауапты тұлғаның қолы (тек басып шығару кезінде көрінеді) -->
+      <div class="hidden print-only pt-8 grid grid-cols-2 gap-8 text-sm text-black">
+        <div>Жауапты тұлға (Т.А.Ә., лауазымы): _______________________</div>
+        <div>Қолы: _______________________</div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 2-БӨЛІМ: КӨМЕК АЛГОРИТМІ (ТАЙМЕР, ЭКСПРЕСС-ЖАДЫНАМА ЖӘНЕ ABCDE)       -->
+    <!-- ===================================================================== -->
+    <section id="sectionAlgo" class="hidden space-y-6">
+
+      <!-- Интерактивті клиникалық таймер: Эпинефринді қайта енгізу (5–15 мин) -->
+      <div class="bg-gradient-to-r from-slate-900 to-slate-800 text-white rounded-2xl p-5 sm:p-6 shadow-md">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div class="space-y-1">
+            <div class="flex items-center gap-2">
+              <span class="inline-block w-2.5 h-2.5 rounded-full bg-rose-500 animate-pulse"></span>
+              <h2 class="font-bold text-base sm:text-lg">Эпинефринді қайта енгізу таймері (5–15 мин)</h2>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              Шок басталған немесе алғашқы инъекция жасалған сәттен бастап уақытты белгілеңіз. Әсері болмаса, әр 5–15 минут сайын қайталаңыз.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 bg-slate-950/60 p-3.5 rounded-xl border border-slate-700 shrink-0">
+            <div class="px-2">
+              <div class="text-[11px] uppercase tracking-wider text-slate-400">Өткен уақыт</div>
+              <div id="timerDisplay" class="text-2xl sm:text-3xl font-mono font-bold text-teal-400">00:00</div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" id="btnTimerToggle" onclick="toggleTimer()" class="px-4 py-2.5 rounded-xl bg-[#0f766e] hover:bg-teal-600 text-white text-xs sm:text-sm font-semibold transition active:scale-95 cursor-pointer">
+                Бастау
+              </button>
+              <button type="button" onclick="logDose()" class="px-3.5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs sm:text-sm font-semibold transition active:scale-95 cursor-pointer">
+                + Доза енгізілді
+              </button>
+              <button type="button" onclick="resetTimer()" class="px-3 py-2.5 rounded-xl bg-slate-700 hover:bg-slate-600 text-slate-200 text-xs sm:text-sm font-medium transition active:scale-95 cursor-pointer">
+                Тазалау
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Енгізілген дозалар журналы -->
+        <div id="doseLogContainer" class="mt-3.5 pt-3 border-t border-slate-700/80 hidden">
+          <div class="text-xs text-slate-400 mb-1.5">Эпинефрин енгізу журналы:</div>
+          <div id="doseLogList" class="flex flex-wrap gap-2"></div>
+        </div>
+      </div>
+
+      <!-- Экспресс-жадынама: Bento-карточкалар (жылдам клиникалық бағдар) -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 card-shadow space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+          <div>
+            <h3 class="text-base sm:text-lg font-extrabold text-slate-900">ШҰҒЫЛ КӨМЕК ЭКСПРЕСС-ЖАДЫНАМАСЫ</h3>
+            <p class="text-xs text-slate-500">ҚР ДСМ № 109 клиникалық хаттамасы бойынша негізгі бағдарлар</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 text-xs font-bold">
+            Алтын минуттар
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+          <!-- Bento 1: Бірінші қатардағы препарат -->
+          <div class="md:col-span-2 p-4 rounded-xl bg-rose-50 border border-rose-300">
+            <h4 class="font-extrabold text-rose-800 text-sm sm:text-base mb-1.5 flex items-center gap-2">
+              <span>🚨</span> 1-ҚАДАМ: БІРІНШІ ҚАТАРДАҒЫ ПРЕПАРАТ
+            </h4>
+            <ul class="list-disc pl-5 space-y-1 text-xs sm:text-sm text-rose-950">
+              <li><strong>Эпинефрин (Адреналин) 0,18%</strong> — дереу <strong>санның алдыңғы-бүйір бетіне бұлшықет ішіне (б/і)</strong> енгізу.</li>
+              <li><strong>Дозалау:</strong> 0,01 мг/кг (ересектерге әдетте <strong>0,3–0,5 мл</strong>).</li>
+              <li><strong>Қайталау:</strong> Артериялық гипотензия сақталған жағдайда әр <strong>5–15 минут</strong> сайын қайталау.</li>
+            </ul>
+          </div>
+
+          <!-- Bento 2: Дене қалпы -->
+          <div class="p-4 rounded-xl bg-sky-50 border border-sky-200">
+            <h4 class="font-bold text-sky-900 text-sm sm:text-base mb-1.5">🛏️ 2-ҚАДАМ: ДЕНЕ ҚАЛПЫ ЖӘНЕ ТЫНЫС ЖОЛДАРЫ</h4>
+            <ul class="list-disc pl-5 space-y-1 text-xs sm:text-sm text-sky-950">
+              <li><strong>Стандартты:</strong> Аяқ жағын көтеріп көлденең жатқызу (<strong>Тренделенбург қалпы</strong>).</li>
+              <li><strong>Ерекшелік:</strong> Көмейдің айқын ісінуі мен тұншығуда — <strong>жартылай отырғызу қалпы</strong>.</li>
+              <li>Аспирацияның алдын алу үшін басын бүйірге бұру, төменгі жақты алға жылжыту.</li>
+            </ul>
+          </div>
+
+          <!-- Bento 3: Жергілікті реакция -->
+          <div class="p-4 rounded-xl bg-amber-50 border border-amber-200">
+            <h4 class="font-bold text-amber-900 text-sm sm:text-base mb-1.5">💉 3-ҚАДАМ: ИНЪЕКЦИЯ / ЖӘНДІК ШАҚҚАНДА</h4>
+            <ul class="list-disc pl-5 space-y-1 text-xs sm:text-sm text-amber-950">
+              <li>Препаратты енгізуді дереу тоқтату / жәндік шаншуын алып тастау.</li>
+              <li>Енгізілген жерден проксималды веналық бұрау салу (30 мин дейін, әр 10 мин сайын 1–2 мин босату).</li>
+              <li>Айнала <strong>0,18% эпинефринмен</strong> (0,3–0,5 мл + 5,0 мл 0,9% NaCl) егу және суық басу.</li>
+            </ul>
+          </div>
+
+          <!-- Bento 4: Инфузия және оттегі -->
+          <div class="p-4 rounded-xl bg-teal-50/70 border border-teal-200">
+            <h4 class="font-bold text-teal-900 text-sm sm:text-base mb-1.5">💧 4-ҚАДАМ: ИНФУЗИЯ ЖӘНЕ ОКСИГЕНОТЕРАПИЯ</h4>
+            <ul class="list-disc pl-5 space-y-1 text-xs sm:text-sm text-teal-950">
+              <li>Шеткері веналық қолжетімділікті қамтамасыз ету (№ 16–18 перифериялық катетер).</li>
+              <li>Шұғыл инфузия: <strong>0,9% натрий хлориді ерітіндісі</strong> (1000 мл және одан көп сорғалатып/жылдам).</li>
+              <li>Ылғалдандырылған оттегі беру (оксигенотерапия).</li>
+            </ul>
+          </div>
+
+          <!-- Bento 5: Екінші қатардағы терапия -->
+          <div class="p-4 rounded-xl bg-amber-50 border border-amber-200">
+            <h4 class="font-bold text-amber-900 text-sm sm:text-base mb-1.5">💊 5-ҚАДАМ: ЕКІНШІ ҚАТАРДАҒЫ ТЕРАПИЯ</h4>
+            <ul class="list-disc pl-5 space-y-1 text-xs sm:text-sm text-amber-950">
+              <li><strong>ГКС (в/і сорғалатып):</strong> Преднизолон <strong>90–150 мг</strong> (немесе Дексаметазон 8–32 мг, Гидрокортизон 150–300 мг).</li>
+              <li><strong>Антигистаминдік дәрілер:</strong> Хлоропирамин (Супрастин) 2% — 2–4 мл б/і немесе в/і.</li>
+              <li><strong>Қатаң тыйым:</strong> Прометазин (Пипольфен) ҚОЛДАНЫЛМАЙДЫ (АҚ күрт төмендетеді!).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="p-3.5 rounded-xl bg-slate-900 text-white text-xs sm:text-sm font-semibold text-center">
+          ⚠️ БАРЛЫҚ ПАЦИЕНТТЕР ЕКІ ФАЗАЛЫ РЕАКЦИЯЛАР ҚАУПІНЕ БАЙЛАНЫСТЫ АРҚТБ-ҒА (ОРИТ) 24–48 САҒАТҚА МІНДЕТТІ ТҮРДЕ ЕМДЕУГЕ ЖАТҚЫЗЫЛАДЫ
+        </div>
+      </div>
+
+      <!-- Егжей-тегжейлі қадамдық алгоритм (ABCDE, Қадам 1–5) -->
+      <div class="space-y-4">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 px-1">
+          Қадамдық клиникалық алгоритм (ABCDE хаттамасы)
+        </h3>
+
+        <!-- Қадам 1 -->
+        <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 card-shadow">
+          <div class="flex items-start gap-3.5">
+            <div class="px-3 py-1.5 rounded-xl bg-teal-100 text-teal-900 font-bold text-xs sm:text-sm shrink-0">
+              Қадам 1
+            </div>
+            <div class="space-y-2.5 flex-1">
+              <h4 class="font-bold text-slate-900 text-base">Аллергеннің түсуін тоқтату және бастапқы бағалау (ABCDE)</h4>
+              <ul class="list-disc pl-5 space-y-1.5 text-xs sm:text-sm text-slate-700">
+                <li><strong>Дәрілік препаратты енгізуді дереу тоқтату</strong> немесе аллергенмен жанасуды үзу.</li>
+                <li>Ес-түсін, тыныс жолдарының өткізгіштігін, тыныс алу жиілігін және гемодинамиканы (АҚ, пульс, SpO₂) бағалау.</li>
+                <li><strong>Пациенттің қалпы:</strong> веналық қайтымды жақсарту үшін аяқ жағын көтеріп көлденең жатқызу (<strong>Тренделенбург қалпы</strong>). Аспирация мен тілдің артқа кетуін болдырмау үшін басын бүйірге бұрып, төменгі жағын алға жылжыту.</li>
+              </ul>
+              <div class="p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs sm:text-sm text-rose-900">
+                <strong>Маңызды ерекшелік:</strong> Көмейдің айқын ісінуі немесе ауыр ентігу/тұншығу кезінде пациентті көлденең жатқызуға тыйым салынады — тыныс алуды жеңілдету үшін <strong>жартылай отырғызу қалпына</strong> ауыстырыңыз!
+              </div>
+              <p class="text-xs sm:text-sm text-slate-700">
+                Таза ауа ағынын қамтамасыз ету және <strong>оксигенотерапияны</strong> (ылғалдандырылған оттегі) бастау.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Қадам 2 -->
+        <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 card-shadow">
+          <div class="flex items-start gap-3.5">
+            <div class="px-3 py-1.5 rounded-xl bg-teal-100 text-teal-900 font-bold text-xs sm:text-sm shrink-0">
+              Қадам 2
+            </div>
+            <div class="space-y-2 flex-1">
+              <h4 class="font-bold text-slate-900 text-base">Жергілікті ем (парентералды енгізу немесе жәндік шаққан кезде)</h4>
+              <ul class="list-disc pl-5 space-y-1.5 text-xs sm:text-sm text-slate-700">
+                <li>Егер аллерген аяқ-қолға түссе (инъекция / жәндік шағуы) — енгізілген жерден проксималды (жоғары) <strong>веналық бұрау салу</strong> (артерияны қыспай!) 30 минутқа дейін, әр 10 минут сайын 1–2 минутқа босатып тұру.</li>
+                <li>Инъекция/шағу орнын айнала 5,0 мл 0,9% натрий хлориді ерітіндісінде сұйылтылған <strong>0,3–0,5 мл 0,18% эпинефрин ерітіндісімен</strong> егу және суық басу.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Қадам 3 -->
+        <div class="bg-white rounded-2xl p-5 sm:p-6 border-2 border-[#0f766e]/40 card-shadow">
+          <div class="flex items-start gap-3.5">
+            <div class="px-3 py-1.5 rounded-xl bg-[#0f766e] text-white font-bold text-xs sm:text-sm shrink-0">
+              Қадам 3
+            </div>
+            <div class="space-y-3 flex-1">
+              <div class="flex items-center justify-between flex-wrap gap-2">
+                <h4 class="font-bold text-slate-900 text-base">Базалық дәрі-дәрмектік терапия (Негізгі басымдықтар)</h4>
+                <span class="px-2.5 py-0.5 rounded-lg bg-rose-100 text-rose-800 text-xs font-bold">Өмірлік маңызды</span>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-teal-50 border border-teal-200 space-y-1.5">
+                <div class="font-bold text-teal-950 text-sm">1. Эпинефрин (Адреналин) — бірінші қатардағы препарат!</div>
+                <p class="text-xs sm:text-sm text-teal-900">
+                  <strong>Санның алдыңғы-бүйір бетіне бұлшықет ішіне (б/і)</strong> 0,01 мг/кг дозада (ересектерге <strong>0,3–0,5 мл 0,18% ерітінді</strong>) енгізу. Әсері жеткіліксіз болса, әр <strong>5–15 минут</strong> сайын қайталау.
+                </p>
+                <p class="text-xs text-teal-800">
+                  *Вена ішіне болюсті енгізу тек реанимация/АРҚТБ жағдайында ЭКГ мен АҚ тұрақты мониторингі кезінде ғана рұқсат етіледі.
+                </p>
+              </div>
+
+              <ul class="list-disc pl-5 space-y-1.5 text-xs sm:text-sm text-slate-700">
+                <li><strong>2. Веналық қолжетімділік және инфузия:</strong> перифериялық венаны пункциялау (катетер № 16–18), АҚК (айналымдағы қан көлемін) толтыру үшін <strong>0,9% натрий хлориді ерітіндісін</strong> 1000 мл және одан көп көлемде жылдам инфузиялауды бастау.</li>
+                <li><strong>3. Глюкокортикостероидтар (екінші қатар):</strong> созылмалы/екі фазалы реакциялардың алдын алу үшін в/і сорғалатып <strong>Преднизолон 90–150 мг</strong> (немесе Дексаметазон 8–32 мг, Гидрокортизон 150–300 мг) енгізу.</li>
+                <li><strong>4. Антигистаминдік препараттар:</strong> б/і немесе в/і <strong>Хлоропирамин (Супрастин) 2% — 2–4 мл</strong> немесе Дифенгидрамин (Димедрол) 1% — 1–2 мл. <em>(Коллапс қаупіне байланысты Прометазин / Пипольфен қолдануға қатаң тыйым салынады).</em></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Қадам 4 -->
+        <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 card-shadow">
+          <div class="flex items-start gap-3.5">
+            <div class="px-3 py-1.5 rounded-xl bg-teal-100 text-teal-900 font-bold text-xs sm:text-sm shrink-0">
+              Қадам 4
+            </div>
+            <div class="space-y-2 flex-1">
+              <h4 class="font-bold text-slate-900 text-base">Симптоматикалық терапия және реанимациялық шаралар</h4>
+              <ul class="list-disc pl-5 space-y-1.5 text-xs sm:text-sm text-slate-700">
+                <li><strong>Бронхоспазм сақталған кезде:</strong> небулайзер арқылы <strong>Сальбутамол</strong> ингаляциясы немесе 10 мл 0,9% NaCl ерітіндісінде сұйылтылған <strong>Аминофиллин (Эуфиллин) 2,4% — 10 мл</strong> в/і баяу енгізу.</li>
+                <li><strong>Клиникалық өлім дамыған кезде:</strong> дереу базалық жүрек-өкпе реанимациясын (ЖӨР) бастау (кеуде қуысына компрессия 30:2 + Амбу қабымен ӨЖЖ).</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Қадам 5 -->
+        <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 card-shadow">
+          <div class="flex items-start gap-3.5">
+            <div class="px-3 py-1.5 rounded-xl bg-indigo-100 text-indigo-900 font-bold text-xs sm:text-sm shrink-0">
+              Қадам 5
+            </div>
+            <div class="space-y-2 flex-1">
+              <h4 class="font-bold text-slate-900 text-base">Шұғыл эвакуация және стационарлық бақылау</h4>
+              <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                Жедел медициналық жәрдемнің реанимациялық бригадасын дереу шақыру. Анафилаксиялық шокты бастан өткерген барлық пациенттер (тіпті симптомдары толық басылғаннан кейін де) екі фазалы (кешіктірілген) анафилаксия даму қаупінің жоғары болуына байланысты <strong>анестезиология, реанимация және қарқынды терапия бөлімшесіне (АРҚТБ / ОРИТ) кемінде 24–48 сағатқа міндетті түрде шұғыл емдеуге жатқызылуы тиіс</strong>.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 3-БӨЛІМ: ТЕСТ-ТРЕНАЖЕР (15 КЛИНИКАЛЫҚ СҰРАҚ • ҚР ДСМ КП № 109)       -->
+    <!-- ===================================================================== -->
+    <section id="sectionQuiz" class="hidden space-y-6">
+
+      <!-- Режимді таңдау панелі, прогресс және 15 сұрақтың навигациялық торы -->
+      <div id="quizStatusSection" class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 card-shadow">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+          <div class="grid grid-cols-2 gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200 w-full sm:w-auto">
+            <button type="button" id="btnModeTraining" onclick="setQuizMode('training')" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition bg-[#0f766e] text-white shadow-sm cursor-pointer">
+              Оқыту режимі
+            </button>
+            <button type="button" id="btnModeExam" onclick="setQuizMode('exam')" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition text-slate-600 hover:text-slate-900 cursor-pointer">
+              Емтихан режимі
+            </button>
+          </div>
+
+          <span id="modeDescriptionBadge" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-teal-50 text-[#0f766e] border border-teal-200 self-start sm:self-auto">
+            Оқыту: жауаптан кейін бірден талдау
+          </span>
+        </div>
+
+        <div class="flex justify-between items-center text-xs sm:text-sm font-semibold text-slate-700 mb-2">
+          <span id="quizProgressText">Жауап берілді: 0 / 15</span>
+          <span id="quizProgressPercent" class="text-[#0f766e] font-bold">0%</span>
+        </div>
+
+        <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden border border-slate-200 mb-4">
+          <div id="quizProgressFill" class="h-full bg-gradient-to-r from-[#0f766e] to-[#14b8a6] rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+
+        <!-- 1–15 сұрақтардың жылдам өту торы -->
+        <div id="qNavGrid" class="grid grid-cols-5 sm:grid-cols-15 gap-1.5" aria-label="Сұрақтар бойынша навигация"></div>
+      </div>
+
+      <!-- Ағымдағы сұрақ карточкасы -->
+      <div id="quizQuestionCard" class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 card-shadow">
+        <div class="flex items-center justify-between gap-2 mb-3 flex-wrap">
+          <span id="qCategory" class="text-xs font-bold uppercase tracking-wider text-[#0f766e] bg-teal-50 border border-teal-200 px-2.5 py-1 rounded-lg">
+            Санат
+          </span>
+          <span id="qNumber" class="text-xs sm:text-sm font-semibold text-slate-500">
+            Сұрақ 1 / 15
+          </span>
+        </div>
+
+        <h2 id="qText" class="text-base sm:text-lg font-bold text-slate-900 leading-snug mb-5">
+          Сұрақ мәтіні
+        </h2>
+
+        <div id="optionsList" class="space-y-2.5"></div>
+
+        <!-- Клиникалық негіздеме блогы -->
+        <div id="explanationBox" class="hidden mt-5 p-4 rounded-xl text-xs sm:text-sm leading-relaxed animate-fade-in">
+          <div id="explanationTitle" class="font-bold mb-1"></div>
+          <div id="explanationText"></div>
+        </div>
+
+        <!-- Төменгі басқару батырмалары -->
+        <div class="mt-6 pt-4 border-t border-slate-100 flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-3">
+          <button type="button" onclick="restartAndShuffle()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-semibold border border-slate-200 transition inline-flex items-center justify-center gap-2 cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+              <polyline points="23 4 23 10 17 10"></polyline>
+              <polyline points="1 20 1 14 7 14"></polyline>
+              <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+            </svg>
+            Араластыру / Қайта бастау
+          </button>
+
+          <div class="flex items-center gap-2.5 w-full sm:w-auto">
+            <button type="button" id="btnPrev" onclick="prevQuestion()" class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-semibold border border-slate-200 disabled:opacity-45 disabled:cursor-not-allowed transition cursor-pointer">
+              ← Артқа
+            </button>
+            <button type="button" id="btnNext" onclick="nextQuestion()" class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-[#0f766e] hover:bg-teal-800 text-white text-xs sm:text-sm font-semibold transition cursor-pointer">
+              Келесі →
+            </button>
+            <button type="button" id="btnFinish" onclick="finishQuiz()" class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold transition cursor-pointer">
+              Тестті аяқтау
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Қорытынды нәтижелер экраны -->
+      <div id="quizResultsCard" class="hidden bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 card-shadow animate-fade-in">
+        <div class="text-center p-6 rounded-2xl bg-slate-50 border border-slate-200 mb-6">
+          <div id="scoreCircle" class="w-28 h-28 rounded-full mx-auto mb-4 flex flex-col items-center justify-center font-extrabold border-4 bg-white">
+            <span id="scorePercent" class="text-2xl sm:text-3xl leading-none">0%</span>
+            <span id="scoreFraction" class="text-xs font-semibold text-slate-500 mt-1">0 / 15</span>
+          </div>
+          <div id="verdictBadge" class="inline-block px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold mb-2">
+            Нәтиже
+          </div>
+          <p id="verdictDesc" class="text-xs sm:text-sm text-slate-600 max-w-xl mx-auto leading-relaxed"></p>
+        </div>
+
+        <div class="flex flex-wrap justify-center gap-3 mb-8">
+          <button type="button" onclick="restartAndShuffle()" class="px-5 py-2.5 rounded-xl bg-[#0f766e] hover:bg-teal-800 text-white text-xs sm:text-sm font-semibold transition inline-flex items-center gap-2 cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+              <polyline points="23 4 23 10 17 10"></polyline>
+              <polyline points="1 20 1 14 7 14"></polyline>
+              <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+            </svg>
+            Қайта өту / Сұрақтарды араластыру
+          </button>
+          <button type="button" onclick="switchModeAndRestart()" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-semibold border border-slate-200 transition cursor-pointer">
+            Режимді ауыстырып қайта бастау
+          </button>
+        </div>
+
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 pb-3 mb-4 border-b border-slate-200">
+          Барлық 15 сұрақтың егжей-тегжейлі клиникалық талдауы
+        </h3>
+        <div id="reviewList" class="space-y-3.5"></div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Қалқымалы хабарлама (Toast) -->
+  <div id="toast" role="status" class="fixed bottom-6 left-1/2 -translate-x-1/2 translate-y-24 opacity-0 bg-slate-900 text-white px-5 py-3 rounded-xl text-xs sm:text-sm font-medium shadow-xl z-50 transition-all duration-300 text-center max-w-[90vw] pointer-events-none"></div>
+
+  <script>
+    // =========================================================================
+    // 1. ШОКҚА ҚАРСЫ ЖИНАҚ ДЕРЕКТЕР БАЗАСЫ (ҚР ДСМ № 109 КЛИНИКАЛЫҚ ХАТТАМАСЫ)
+    // =========================================================================
+    const kitData = {
+      meds: [
+        {
+          id: 'm1',
+          name: 'Эпинефрин (Адреналин) 0,18% — 1,0 мл',
+          spec: 'Бірнеше ампула. Бірінші қатардағы препарат!',
+          badge: 'Препарат № 1',
+          badgeColor: 'bg-rose-100 text-rose-800'
+        },
+        {
+          id: 'm2',
+          name: 'Глюкокортикостероидтар (Преднизолон 30 мг / Дексаметазон 4–8 мг / Гидрокортизон)',
+          spec: 'Парентералды енгізуге арналған ампулалар / құтылар',
+          badge: 'Екінші қатар',
+          badgeColor: 'bg-teal-50 text-teal-800'
+        },
+        {
+          id: 'm3',
+          name: 'Хлоропирамин (Супрастин) 2% — 1,0 мл',
+          spec: 'Парентералды енгізілетін антигистаминдік препарат',
+          badge: null
+        },
+        {
+          id: 'm4',
+          name: 'Дифенгидрамин (Димедрол) 1% — 1,0 мл / Клемастин (Тавегил) 0,1% — 2,0 мл',
+          spec: 'Назар аударыңыз: Айқын гипотензивті әсеріне байланысты Пипольфен қолданылмайды!',
+          badge: 'Пипольфенсіз',
+          badgeColor: 'bg-amber-100 text-amber-800'
+        },
+        {
+          id: 'm5',
+          name: 'Аминофиллин (Эуфиллин) 2,4% — 5,0 немесе 10,0 мл',
+          spec: 'Бронхоспазм кезінде в/і енгізуге арналған бронхолитик',
+          badge: null
+        },
+        {
+          id: 'm6',
+          name: 'Сальбутамол (небулайзерге арналған ерітінді немесе дозаланған ингалятор)',
+          spec: 'Ингаляциялық бета-2-агонист',
+          badge: null
+        },
+        {
+          id: 'm7',
+          name: 'Натрий хлориді 0,9% — 400–500 мл',
+          spec: 'Инфузиялық терапияға арналған құтылар немесе пластик контейнерлер',
+          badge: 'Инфузия',
+          badgeColor: 'bg-indigo-50 text-indigo-800'
+        }
+      ],
+      devices: [
+        {
+          id: 'd1',
+          name: 'Бір реттік шприцтер: 2,0 мл, 5,0 мл, 10,0 мл, 20,0 мл',
+          spec: 'Стерильді қаптамада әр көлемнен 5 данадан'
+        },
+        {
+          id: 'd2',
+          name: 'Перифериялық веналық катетерлер (вазофикстер) № 16–18 (2 дана) және в/і инфузия жүйелері (2 дана)',
+          spec: 'Шұғыл веналық қолжетімділік және сорғалатып инфузия жасау үшін'
+        },
+        {
+          id: 'd3',
+          name: 'Қан тоқтататын бұрау, медициналық пластырь (Тегадерм), спирттік сулықтар (немесе 70% спирт)',
+          spec: 'Венепункцияға және катетерді бекітуге арналған шығын материалдары'
+        },
+        {
+          id: 'd4',
+          name: 'Стерильді медициналық қолғаптар',
+          spec: 'Әртүрлі өлшемдегі 2–3 жұп'
+        },
+        {
+          id: 'd5',
+          name: 'Қолмен тыныс алдыру қабы (Амбу қабы) бет маскаларымен',
+          spec: 'Өкпені жасанды желдету (ӨЖЖ) жүргізу үшін'
+        },
+        {
+          id: 'd6',
+          name: 'Стерильді ауыз-жұтқыншақ ауа өткізгіштері (воздуховодтар)',
+          spec: 'Тыныс жолдарының өткізгіштігін қамтамасыз етуге арналған әртүрлі өлшемдер'
+        },
+        {
+          id: 'd7',
+          name: 'Ауыз кеңейткіш, тіл ұстағыш, бір реттік шпательдер',
+          spec: 'Ауыз-жұтқыншақты тексеруге арналған құралдар'
+        },
+        {
+          id: 'd8',
+          name: 'Шырыш пен құсық массаларын сорып алатын алмұртша / сорғыш',
+          spec: 'Аспирацияның алдын алу'
+        },
+        {
+          id: 'd9',
+          name: 'Оттегі жастықшасы немесе орталықтандырылған оттегі көзі',
+          spec: 'Оксигенотерапия жүргізу үшін'
+        },
+        {
+          id: 'd10',
+          name: 'Тонометр және фонендоскоп',
+          spec: 'АҚ, пульсті бақылау және өкпе аускультациясы үшін'
+        },
+        {
+          id: 'd11',
+          name: 'Фолей катетері № 20–22 және несеп жинағыш',
+          spec: 'Ауыр шок кезінде сағаттық диурезді бақылау үшін'
+        }
+      ]
+    };
+
+    const KIT_STORAGE_KEY = 'rk_anaphylaxis_kit_kz_v1';
+    let kitState = {};
+    let kitMeta = {
+      auditor: '',
+      date: new Date().toISOString().split('T')[0]
+    };
+
+    function initKit() {
+      try {
+        const saved = localStorage.getItem(KIT_STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed.items) {
+            kitState = parsed.items;
+            kitMeta.auditor = parsed.auditor || '';
+            kitMeta.date = parsed.date || kitMeta.date;
+          } else {
+            kitState = parsed;
+          }
+        }
+      } catch (e) {
+        kitState = {};
+      }
+
+      document.getElementById('auditorNameInput').value = kitMeta.auditor;
+      document.getElementById('auditDateInput').value = kitMeta.date;
+      syncPrintHeader();
+
+      renderKitList('meds', 'medsContainer');
+      renderKitList('devices', 'devicesContainer');
+      updateKitProgress();
+    }
+
+    function saveKitState() {
+      try {
+        localStorage.setItem(KIT_STORAGE_KEY, JSON.stringify({
+          auditor: kitMeta.auditor,
+          date: kitMeta.date,
+          items: kitState
+        }));
+      } catch (e) {}
+    }
+
+    function saveKitMeta() {
+      kitMeta.auditor = document.getElementById('auditorNameInput').value;
+      saveKitState();
+      syncPrintHeader();
+    }
+
+    function handleAuditDateChange(val) {
+      if (val) {
+        kitMeta.date = val;
+        saveKitState();
+        syncPrintHeader();
+      }
+    }
+
+    function syncPrintHeader() {
+      let formattedDate = kitMeta.date;
+      if (/^\d{4}-\d{2}-\d{2}$/.test(kitMeta.date)) {
+        const [y, m, d] = kitMeta.date.split('-');
+        formattedDate = `${d}.${m}.${y}`;
+      }
+      document.getElementById('printDate').textContent = formattedDate;
+      const auditorLine = document.getElementById('printAuditorLine');
+      auditorLine.textContent = kitMeta.auditor
+        ? `Тексеруші: ${kitMeta.auditor}`
+        : '';
+    }
+
+    function renderKitList(category, containerId) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = '';
+
+      kitData[category].forEach(item => {
+        const state = kitState[item.id] || { checked: false, note: '' };
+        const row = document.createElement('div');
+        row.className = `p-4 sm:px-5 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${
+          state.checked ? 'bg-teal-50/40' : 'hover:bg-slate-50'
+        }`;
+
+        row.innerHTML = `
+          <label class="flex items-start gap-3.5 cursor-pointer flex-1 select-none">
+            <input type="checkbox" ${state.checked ? 'checked' : ''} onchange="toggleKitItem('${item.id}')"
+              class="mt-1 w-5 h-5 rounded border-slate-300 accent-[#0f766e] cursor-pointer shrink-0 checkbox-custom">
+            <div class="space-y-1">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="font-semibold text-xs sm:text-sm ${state.checked ? 'text-slate-900' : 'text-slate-800'}">${item.name}</span>
+                ${item.badge ? `<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold ${item.badgeColor}">${item.badge}</span>` : ''}
+              </div>
+              <p class="text-[11px] sm:text-xs text-slate-500">${item.spec}</p>
+            </div>
+          </label>
+          <div class="sm:w-56 shrink-0 pl-8 sm:pl-0">
+            <input type="text" value="${escapeHtml(state.note)}" oninput="updateKitNote('${item.id}', this.value)"
+              placeholder="Жарамдылық мерзімі / ескертпе..."
+              class="w-full text-xs px-3 py-1.5 rounded-lg border border-slate-200 bg-white focus:outline-none focus:border-[#0f766e] text-slate-700 placeholder-slate-400">
+          </div>
+        `;
+        container.appendChild(row);
+      });
+    }
+
+    function toggleKitItem(id) {
+      if (!kitState[id]) kitState[id] = { checked: false, note: '' };
+      kitState[id].checked = !kitState[id].checked;
+      saveKitState();
+      renderKitList('meds', 'medsContainer');
+      renderKitList('devices', 'devicesContainer');
+      updateKitProgress();
+    }
+
+    function updateKitNote(id, value) {
+      if (!kitState[id]) kitState[id] = { checked: false, note: '' };
+      kitState[id].note = value;
+      saveKitState();
+    }
+
+    function checkAllItems() {
+      [...kitData.meds, ...kitData.devices].forEach(item => {
+        if (!kitState[item.id]) kitState[item.id] = { checked: true, note: '' };
+        else kitState[item.id].checked = true;
+      });
+      saveKitState();
+      renderKitList('meds', 'medsContainer');
+      renderKitList('devices', 'devicesContainer');
+      updateKitProgress();
+      showToast('Барлық 18 позиция белгіленді');
+    }
+
+    function resetKit() {
+      kitState = {};
+      saveKitState();
+      renderKitList('meds', 'medsContainer');
+      renderKitList('devices', 'devicesContainer');
+      updateKitProgress();
+      showToast('Тексеру нәтижелері тазаланды');
+    }
+
+    function updateKitProgress() {
+      const medsChecked = kitData.meds.filter(i => kitState[i.id]?.checked).length;
+      const devicesChecked = kitData.devices.filter(i => kitState[i.id]?.checked).length;
+      const totalChecked = medsChecked + devicesChecked;
+      const totalAll = kitData.meds.length + kitData.devices.length;
+      const percent = Math.round((totalChecked / totalAll) * 100);
+
+      document.getElementById('medsCounter').textContent = `${medsChecked} / ${kitData.meds.length}`;
+      document.getElementById('devicesCounter').textContent = `${devicesChecked} / ${kitData.devices.length}`;
+      document.getElementById('checkedCount').textContent = totalChecked;
+      document.getElementById('totalCount').textContent = totalAll;
+      document.getElementById('progressPercent').textContent = `${percent}%`;
+      document.getElementById('progressBar').style.width = `${percent}%`;
+
+      const badge = document.getElementById('kitStatusBadge');
+      const missingAlert = document.getElementById('missingAlert');
+
+      if (percent === 100) {
+        badge.textContent = 'Жинақ толық жасақталған (100%)';
+        badge.className = 'px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800';
+        missingAlert.classList.add('hidden');
+      } else if (totalChecked === 0) {
+        badge.textContent = 'Тексеру қажет';
+        badge.className = 'px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700';
+        missingAlert.classList.add('hidden');
+      } else {
+        badge.textContent = `Толық емес (${totalAll - totalChecked} поз.)`;
+        badge.className = 'px-3 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-800';
+
+        const missingNames = [...kitData.meds, ...kitData.devices]
+          .filter(i => !kitState[i.id]?.checked)
+          .map(i => i.name.split('—')[0].trim());
+        document.getElementById('missingListText').textContent = missingNames.join(', ');
+        missingAlert.classList.remove('hidden');
+      }
+    }
+
+    function printReport() {
+      window.print();
+    }
+
+    function escapeHtml(text) {
+      if (!text) return '';
+      return text
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // =========================================================================
+    // 2. ЭПИНЕФРИНДІ ҚАЙТА ЕНГІЗУ ТАЙМЕРІ (5–15 МИН)
+    // =========================================================================
+    let timerInterval = null;
+    let secondsElapsed = 0;
+    let doseLogs = [];
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60).toString().padStart(2, '0');
+      const s = (sec % 60).toString().padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function toggleTimer() {
+      const btn = document.getElementById('btnTimerToggle');
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        btn.textContent = 'Жалғастыру';
+        btn.className = 'px-4 py-2.5 rounded-xl bg-[#0f766e] hover:bg-teal-600 text-white text-xs sm:text-sm font-semibold transition active:scale-95 cursor-pointer';
+      } else {
+        timerInterval = setInterval(() => {
+          secondsElapsed++;
+          const display = document.getElementById('timerDisplay');
+          display.textContent = formatTime(secondsElapsed);
+          if (secondsElapsed >= 300 && secondsElapsed < 900) {
+            display.className = 'text-2xl sm:text-3xl font-mono font-bold text-amber-400';
+          } else if (secondsElapsed >= 900) {
+            display.className = 'text-2xl sm:text-3xl font-mono font-bold text-rose-400';
+          }
+        }, 1000);
+        btn.textContent = 'Кідірту';
+        btn.className = 'px-4 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs sm:text-sm font-semibold transition active:scale-95 cursor-pointer';
+      }
+    }
+
+    function logDose() {
+      const now = new Date();
+      const clockTime = now.toLocaleTimeString('kk-KZ', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      doseLogs.push(`Доза №${doseLogs.length + 1}: ${clockTime} (таймер ${formatTime(secondsElapsed)})`);
+
+      const container = document.getElementById('doseLogContainer');
+      const list = document.getElementById('doseLogList');
+      container.classList.remove('hidden');
+      list.innerHTML = doseLogs.map(log =>
+        `<span class="px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-600 text-xs text-teal-300 font-mono">${log}</span>`
+      ).join('');
+      showToast(`Эпинефрин дозасы №${doseLogs.length} журналға тіркелді`);
+    }
+
+    function resetTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      secondsElapsed = 0;
+      doseLogs = [];
+      const display = document.getElementById('timerDisplay');
+      display.textContent = '00:00';
+      display.className = 'text-2xl sm:text-3xl font-mono font-bold text-teal-400';
+      const btn = document.getElementById('btnTimerToggle');
+      btn.textContent = 'Бастау';
+      btn.className = 'px-4 py-2.5 rounded-xl bg-[#0f766e] hover:bg-teal-600 text-white text-xs sm:text-sm font-semibold transition active:scale-95 cursor-pointer';
+      document.getElementById('doseLogContainer').classList.add('hidden');
+      document.getElementById('doseLogList').innerHTML = '';
+    }
+
+    // =========================================================================
+    // 3. ТЕСТ-ТРЕНАЖЕР: 15 КЛИНИКАЛЫҚ СҰРАҚ (ҚР ДСМ КП № 109)
+    // =========================================================================
+    const ORIGINAL_QUESTIONS = [
+      {
+        id: 1,
+        category: "Бірінші қатардағы препарат",
+        question: "Анафилаксиялық шок кезінде шұғыл көмек көрсетудің бірінші қатардағы негізгі препараты қандай?",
+        options: [
+          "Преднизолон",
+          "Эпинефрин (Адреналин) 0,18%",
+          "Хлоропирамин (Супрастин)",
+          "Аминофиллин (Эуфиллин)"
+        ],
+        correctIndex: 1,
+        explanation: "ҚР ДСМ № 109 клиникалық хаттамасына сәйкес Эпинефрин (Адреналин) — бірінші қатардағы жалғыз препарат. Ол альфа- және бета-адренорецепторларды ынталандырып, вазодилатацияны, тамыр коллапсын, бронхоспазмды және шырышты қабаттардың ісінуін жылдам жояды."
+      },
+      {
+        id: 2,
+        category: "Енгізу жолы және дозасы",
+        question: "Ересек пациентке 0,18% Эпинефрин ерітіндісі бірінші кезекте қай жерге және қандай бір реттік дозада енгізіледі?",
+        options: [
+          "Вена ішіне сұйылтпай 1,0 мл сорғалатып",
+          "Санның алдыңғы-бүйір бетіне бұлшықет ішіне (б/і) 0,3–0,5 мл (0,01 мг/кг) дозада",
+          "Иық аймағына тері астына 0,1 мл дозада",
+          "Бөксенің жоғарғы-сыртқы квадрантына бұлшықет ішіне 1,0 мл дозада"
+        ],
+        correctIndex: 1,
+        explanation: "Санның алдыңғы-бүйір бетіне бұлшықет ішіне енгізу (0,01 мг/кг, ересектерге 0,3–0,5 мл 0,18% ерітінді) шок және шеткері вазоспазм жағдайында препараттың барынша жылдам әрі сенімді сіңуін қамтамасыз етеді."
+      },
+      {
+        id: 3,
+        category: "Терапия уақыты (Тайминг)",
+        question: "Артериялық гипотензия сақталғанда және әсері болмаған кезде Эпинефринді қайталап бұлшықет ішіне енгізуге қандай уақыт аралығында рұқсат етіледі?",
+        options: [
+          "Әр 1–2 минут сайын",
+          "Әр 5–15 минут сайын",
+          "Глюкокортикостероидтар енгізілгеннен кейін 30–40 минуттан соң",
+          "Реанимациялық бригада келгенге дейін қайта енгізуге тыйым салынады"
+        ],
+        correctIndex: 1,
+        explanation: "Клиникалық әсер жеткіліксіз болса және артериялық гипотензия сақталса, Эпинефринді бұлшықет ішіне енгізу АҚ мен ЖСЖ бақылауымен әр 5–15 минут сайын қайталанады."
+      },
+      {
+        id: 4,
+        category: "Пациенттің дене қалпы",
+        question: "Артериялық гипотензиямен өтетін анафилаксиялық шоктың стандартты жағдайында пациентке қандай қалып беру қажет?",
+        options: [
+          "Денесін алға еңкейтіп отырғызу",
+          "Аяқ жағын көтеріп көлденең жатқызу (Тренделенбург қалпы), басын бүйірге бұру",
+          "Қатаң түрде етпетінен жатқызу",
+          "Аяғын төмен түсіріп жартылай отырғызу"
+        ],
+        correctIndex: 1,
+        explanation: "Тренделенбург қалпы (аяғын көтеріп көлденең жатқызу) жүрекке веналық қан қайтымын және мидың қанмен қамтамасыз етілуін жақсартады. Басын бүйірге бұру және төменгі жақты алға жылжыту аспирация мен тілдің артқа кетуінің алдын алады."
+      },
+      {
+        id: 5,
+        category: "Ерекше клиникалық жағдайлар",
+        question: "Егер клиникалық көріністе көмейдің айқын ісінуі және ауыр тұншығу басым болса, пациентті қандай қалыпта орналастыру және тасымалдау керек?",
+        options: [
+          "Бас жағын төмен түсіріп қатаң көлденең қалыпта",
+          "Жартылай отырғызу қалпында",
+          "Тізесін ішіне бүгіп сол бүйірімен жатқызып",
+          "Пациенттің қалпы тыныс жолдарының өткізгіштігіне әсер етпейді"
+        ],
+        correctIndex: 1,
+        explanation: "Тренделенбург қалпы ережесінен ерекшелік: көмейдің айқын ісінуі және ауыр тыныс жеткіліксіздігі кезінде пациентті көлденең жатқызуға тыйым салынады — тыныс алуды жеңілдету үшін жартылай отырғызу қалпын беру қажет."
+      },
+      {
+        id: 6,
+        category: "Жинақ құрамы және фармакология",
+        question: "Шокқа қарсы жинақта және анафилаксиялық шок терапиясында қандай антигистаминдік препаратты қолдануға ҚАТАҢ ТЫЙЫМ САЛЫНАДЫ?",
+        options: [
+          "Хлоропирамин (Супрастин) 2%",
+          "Дифенгидрамин (Димедрол) 1%",
+          "Прометазин (Пипольфен)",
+          "Клемастин (Тавегил) 0,1%"
+        ],
+        correctIndex: 2,
+        explanation: "Прометазин (Пипольфен) айқын альфа-адренобөгегіш және гипотензивті әсерге ие, бұл анафилаксиялық шок кезінде тамыр коллапсын күрт ушықтырады."
+      },
+      {
+        id: 7,
+        category: "Инфузиялық терапия",
+        question: "Айналымдағы қан көлемін (АҚК) шұғыл толтыру үшін қандай ерітінді және қандай бастапқы көлемде қолданылады?",
+        options: [
+          "5% декстроза (глюкоза) ерітіндісі — 200 мл тамшылатып",
+          "0,9% натрий хлориді ерітіндісі — 1000 мл және одан көп көлемде жылдам сорғалатып/тамшылатып",
+          "10% кальций хлориді ерітіндісі — 10 мл вена ішіне",
+          "Инъекцияға арналған су — 400 мл"
+        ],
+        correctIndex: 1,
+        explanation: "Анафилаксиялық шок кезінде жаппай вазодилатация мен тамыр өткізгіштігінің артуына байланысты салыстырмалы гиповолемия дамиды. Дереу 1 литр және одан көп көлемде 0,9% натрий хлориді ерітіндісін жылдам инфузиялау басталады."
+      },
+      {
+        id: 8,
+        category: "Жергілікті терапия",
+        question: "Егер аллерген аяқ-қолға түссе (препарат инъекциясы немесе жәндік шағуы), дұрыс жергілікті тактика қандай?",
+        options: [
+          "2 сағатқа артериялық бұрау салып, жылытқыш басу",
+          "Енгізілген жерден проксималды веналық бұрау салу (30 мин дейін, әр 10 мин сайын босатумен), сұйылтылған эпинефринмен айнала егу және суық басу",
+          "Айқастырып тілік жасап, қанды сорып алу",
+          "Қыздыратын жақпамай жағып, аяқ-қолды таңып тастау"
+        ],
+        correctIndex: 1,
+        explanation: "Аллергеннің сіңуін баяулату үшін енгізілген жерден жоғары (артерияларды қыспай!) 30 минутқа дейін бұрау салынады (әр 10 мин сайын 1–2 минутқа босатылады), орнын 5 мл 0,9% NaCl ерітіндісіндегі 0,3–0,5 мл 0,18% эпинефринмен айнала егіп, суық басылады."
+      },
+      {
+        id: 9,
+        category: "Емдеуге жатқызу және бақылау",
+        question: "Анафилаксиялық шокты бастан өткергеннен кейін пациентті АРҚТБ (ОРИТ) жағдайында міндетті бақылаудың ең аз ұзақтығы қандай?",
+        options: [
+          "Емшара кабинетінде 2 сағат",
+          "Қабылдау бөлімінде 6 сағат",
+          "Анестезиология, реанимация және қарқынды терапия бөлімшесінде (АРҚТБ) 24–48 сағат",
+          "Артериялық қысым қалыпқа келсе, бақылау қажет емес"
+        ],
+        correctIndex: 2,
+        explanation: "Анафилаксиялық шокты бастан өткерген барлық пациенттер екі фазалы (кешіктірілген) анафилаксиялық реакцияның даму қаупі жоғары болғандықтан, АРҚТБ-ға кемінде 24–48 сағатқа міндетті түрде шұғыл емдеуге жатқызылады."
+      },
+      {
+        id: 10,
+        category: "Екінші қатардағы терапия",
+        question: "Анафилаксиялық шок кезінде екінші қатардағы терапия ретінде ересектерге Преднизолонды вена ішіне сорғалатып енгізудің ұсынылатын бастапқы дозасы қандай?",
+        options: [
+          "15–30 мг бұлшықет ішіне",
+          "90–150 мг вена ішіне сорғалатып",
+          "500 мг таблетка түрінде ішке",
+          "Анафилаксиялық шок кезінде глюкокортикостероидтар қолданылмайды"
+        ],
+        correctIndex: 1,
+        explanation: "Глюкокортикостероидтар (Преднизолон 90–150 мг в/і сорғалатып немесе Дексаметазон 8–32 мг, Гидрокортизон 150–300 мг) терапияның екінші қатарына жатады және ұзаққа созылатын әрі екі фазалы аллергиялық реакциялардың алдын алу үшін тағайындалады."
+      },
+      {
+        id: 11,
+        category: "Бронхоспазмды басу",
+        question: "Эпинефрин енгізу аясында бронхоспазм сақталған жағдайда шокқа қарсы жинақтан қандай препараттар қолданылады?",
+        options: [
+          "Небулайзер арқылы Сальбутамол ингаляциясы немесе физиологиялық ерітіндіде Аминофиллин (Эуфиллин) 2,4% — 10 мл в/і баяу",
+          "Морфин 1% — 1,0 мл вена ішіне",
+          "Атропин 0,1% — 1,0 мл тері астына",
+          "Фуросемид 40 мг вена ішіне"
+        ],
+        correctIndex: 0,
+        explanation: "Резистентті бронхоспазм кезінде ингаляциялық бета-2-агонистер (небулайзер арқылы Сальбутамол) немесе 10 мл 0,9% NaCl ерітіндісінде сұйылтылған Аминофиллин (Эуфиллин) 2,4% 10 мл в/і баяу енгізіледі."
+      },
+      {
+        id: 12,
+        category: "Жинақты жабдықтау (МБ)",
+        question: "Талаптарға сәйкес шокқа қарсы жинақта перифериялық веналық катетерлердің (вазофикстердің) қандай өлшемі болуы тиіс?",
+        options: [
+          "Тек жіңішке педиатриялық катетерлер № 24–26",
+          "Үлкен диаметрлі катетерлер № 16–18 (кемінде 2 дана) және в/і инфузия жүйелері",
+          "Веналық катетерлер жинаққа кірмейді",
+          "Тек бұғанаасты катетерлері"
+        ],
+        correctIndex: 1,
+        explanation: "Коллапс кезінде кристаллоидты ерітінділерді сорғалатып инфузиялаудың жоғары жылдамдығын қамтамасыз ету үшін жинақ үлкен диаметрлі перифериялық веналық катетерлермен (№ 16–18 — 2 дана) және инфузиялық жүйелермен жабдықталады."
+      },
+      {
+        id: 13,
+        category: "Антигистаминдік дәрілерді дозалау",
+        question: "Анафилаксиялық шок кезінде Хлоропирамин (Супрастин) 2% қандай дозада және қандай жолмен енгізіледі?",
+        options: [
+          "2–4 мл бұлшықет ішіне немесе вена ішіне (гемодинамика тұрақтанғаннан кейін)",
+          "0,1 мл тері астына",
+          "2 секунд ішінде вена ішіне болюсті 10 мл",
+          "Тек таблетка түрінде ішке"
+        ],
+        correctIndex: 0,
+        explanation: "Хлоропирамин (Супрастин) 2% парентералды түрде (б/і немесе в/і) 2–4 мл дозада (немесе Дифенгидрамин 1% — 1–2 мл) эпинефрин енгізіліп, инфузиялық терапия басталғаннан кейін қосымша дәрі ретінде енгізіледі."
+      },
+      {
+        id: 14,
+        category: "Эпинефринді вена ішіне енгізу",
+        question: "Анафилаксиялық шок кезінде Эпинефринді вена ішіне енгізуге қандай жағдайда ғана рұқсат етіледі?",
+        options: [
+          "Барлық пациенттерге бірден емшара кабинетінде сұйылтпай",
+          "Тек реанимация/АРҚТБ жағдайында ауыр гипоперфузия кезінде және ЭКГ мен АҚ тұрақты мониторингі астында",
+          "Эпинефринді вена ішіне енгізуге тіпті реанимацияда да тыйым салынған",
+          "Тек АҚ төмендеуінсіз жеңіл есекжем кезінде"
+        ],
+        correctIndex: 1,
+        explanation: "Эпинефринді в/і болюсті енгізу өмірге қауіпті аритмиялар мен гипертониялық криз қаупімен байланысты, сондықтан оған тек реанимация бөлімшесі жағдайында тұрақты кардиомониторинг бақылауымен ғана рұқсат етіледі."
+      },
+      {
+        id: 15,
+        category: "Тыныс жолдарының өткізгіштігін қамтамасыз ету",
+        question: "ҚР стандарты бойынша ауыр шок кезінде респираторлық қолдау мен диурезді бақылауға арналған қандай медициналық бұйымдар жинаққа кіреді?",
+        options: [
+          "Тек дәке таңғыштар мен тамызғыштар",
+          "Маскалары бар Амбу қабы, ауыз-жұтқыншақ ауа өткізгіштері, ауыз кеңейткіш, тіл ұстағыш, сорғыш/алмұртша, оттегі көзі және несеп жинағышы бар № 20–22 Фолей катетері",
+          "Сараптамалық кластағы ӨЖЖ аппараты және диализатор",
+          "Тек жылытқыш пен мұзға арналған қуық"
+        ],
+        correctIndex: 1,
+        explanation: "Толық жинақ тыныс жолдарының өткізгіштігін қалпына келтіру құралдарын (Амбу қабы, ауа өткізгіштер, ауыз кеңейткіш, тіл ұстағыш, алмұртша/сорғыш, оттегі), фонендоскопы бар тонометрді, сондай-ақ диурезді бақылау үшін несеп жинағышы бар № 20–22 Фолей катетерін қамтиды."
+      }
+    ];
+
+    let quizMode = 'training'; // 'training' | 'exam'
+    let questions = [];
+    let currentIndex = 0;
+    let userAnswers = {}; // { questionIndex: selectedOptionIndex }
+    let isFinished = false;
+
+    function initQuiz() {
+      questions = [...ORIGINAL_QUESTIONS];
+      renderQuizAll();
+    }
+
+    function setQuizMode(newMode) {
+      if (quizMode === newMode && !isFinished) return;
+      quizMode = newMode;
+
+      const btnTrain = document.getElementById('btnModeTraining');
+      const btnExam = document.getElementById('btnModeExam');
+
+      if (quizMode === 'training') {
+        btnTrain.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition bg-[#0f766e] text-white shadow-sm cursor-pointer';
+        btnExam.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition text-slate-600 hover:text-slate-900 cursor-pointer';
+      } else {
+        btnExam.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition bg-[#0f766e] text-white shadow-sm cursor-pointer';
+        btnTrain.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition text-slate-600 hover:text-slate-900 cursor-pointer';
+      }
+
+      document.getElementById('modeDescriptionBadge').textContent = quizMode === 'training'
+        ? 'Оқыту: жауаптан кейін бірден талдау'
+        : 'Емтихан: барлық сұрақтан кейін қорытынды нәтиже';
+
+      currentIndex = 0;
+      userAnswers = {};
+      isFinished = false;
+
+      document.getElementById('quizResultsCard').classList.add('hidden');
+      document.getElementById('quizStatusSection').classList.remove('hidden');
+      document.getElementById('quizQuestionCard').classList.remove('hidden');
+
+      renderQuizAll();
+      showToast(quizMode === 'training' ? 'Оқыту режимі қосылды' : 'Емтихан режимі қосылды');
+    }
+
+    function restartAndShuffle() {
+      const shuffled = ORIGINAL_QUESTIONS.map(q => {
+        const paired = q.options.map((opt, idx) => ({
+          text: opt,
+          isCorrect: idx === q.correctIndex
+        }));
+
+        for (let i = paired.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [paired[i], paired[j]] = [paired[j], paired[i]];
+        }
+
+        return {
+          ...q,
+          options: paired.map(p => p.text),
+          correctIndex: paired.findIndex(p => p.isCorrect)
+        };
+      });
+
+      for (let i = shuffled.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+      }
+
+      questions = shuffled;
+      currentIndex = 0;
+      userAnswers = {};
+      isFinished = false;
+
+      document.getElementById('quizResultsCard').classList.add('hidden');
+      document.getElementById('quizStatusSection').classList.remove('hidden');
+      document.getElementById('quizQuestionCard').classList.remove('hidden');
+
+      renderQuizAll();
+      showToast('Сұрақтар мен жауап нұсқалары араластырылды');
+    }
+
+    function switchModeAndRestart() {
+      setQuizMode(quizMode === 'training' ? 'exam' : 'training');
+    }
+
+    function renderQuizAll() {
+      renderQuizProgressAndNav();
+      renderQuestionCard();
+    }
+
+    function renderQuizProgressAndNav() {
+      const total = questions.length;
+      const answeredCount = Object.keys(userAnswers).length;
+      const percent = Math.round((answeredCount / total) * 100);
+
+      document.getElementById('quizProgressText').textContent = `Жауап берілді: ${answeredCount} / ${total}`;
+      document.getElementById('quizProgressPercent').textContent = `${percent}%`;
+      document.getElementById('quizProgressFill').style.width = `${percent}%`;
+
+      const grid = document.getElementById('qNavGrid');
+      grid.innerHTML = '';
+
+      questions.forEach((q, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        let classes = 'h-8 rounded-lg border text-xs font-bold transition flex items-center justify-center cursor-pointer ';
+
+        if (idx === currentIndex) {
+          classes += 'ring-2 ring-[#0f766e] border-[#0f766e] ';
+        } else {
+          classes += 'border-slate-200 ';
+        }
+
+        if (userAnswers[idx] !== undefined) {
+          if (quizMode === 'training') {
+            const isRight = userAnswers[idx] === q.correctIndex;
+            classes += isRight
+              ? 'bg-emerald-50 border-emerald-500 text-emerald-800'
+              : 'bg-rose-50 border-rose-500 text-rose-800';
+          } else {
+            classes += 'bg-sky-50 border-sky-400 text-sky-900';
+          }
+        } else {
+          classes += 'bg-slate-50 text-slate-700 hover:border-[#0f766e]';
+        }
+
+        btn.className = classes;
+        btn.textContent = idx + 1;
+        btn.title = `${idx + 1}-сұраққа өту`;
+        btn.onclick = () => {
+          currentIndex = idx;
+          renderQuizAll();
+        };
+        grid.appendChild(btn);
+      });
+    }
+
+    function renderQuestionCard() {
+      const q = questions[currentIndex];
+      const total = questions.length;
+      const selectedOpt = userAnswers[currentIndex];
+      const hasAnswered = selectedOpt !== undefined;
+
+      document.getElementById('qCategory').textContent = q.category;
+      document.getElementById('qNumber').textContent = `Сұрақ ${currentIndex + 1} / ${total}`;
+      document.getElementById('qText').textContent = q.question;
+
+      const optionsList = document.getElementById('optionsList');
+      optionsList.innerHTML = '';
+      const letters = ['А', 'Б', 'В', 'Г'];
+
+      q.options.forEach((optText, optIdx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+
+        let btnClass = 'w-full text-left p-3.5 rounded-xl border text-xs sm:text-sm transition flex items-start gap-3 leading-relaxed ';
+        let letterClass = 'w-7 h-7 rounded-full border font-bold text-xs flex items-center justify-center shrink-0 mt-0.5 transition ';
+
+        if (quizMode === 'training' && hasAnswered) {
+          btn.disabled = true;
+          if (optIdx === q.correctIndex) {
+            btnClass += 'border-emerald-500 bg-emerald-50 text-emerald-950 font-semibold';
+            letterClass += 'border-emerald-600 bg-emerald-600 text-white';
+          } else if (optIdx === selectedOpt) {
+            btnClass += 'border-rose-500 bg-rose-50 text-rose-950';
+            letterClass += 'border-rose-600 bg-rose-600 text-white';
+          } else {
+            btnClass += 'border-slate-200 bg-white text-slate-400 opacity-60';
+            letterClass += 'border-slate-200 text-slate-400';
+          }
+        } else if (quizMode === 'exam' && hasAnswered && optIdx === selectedOpt) {
+          btnClass += 'border-sky-600 bg-sky-50 text-sky-950 font-medium cursor-pointer';
+          letterClass += 'border-sky-600 bg-sky-600 text-white';
+        } else {
+          btnClass += 'border-slate-200 bg-white text-slate-800 hover:border-[#0f766e] hover:bg-slate-50 cursor-pointer';
+          letterClass += 'border-slate-300 bg-slate-100 text-slate-700';
+        }
+
+        btn.className = btnClass;
+        btn.innerHTML = `
+          <span class="${letterClass}">${letters[optIdx]}</span>
+          <span>${optText}</span>
+        `;
+        btn.onclick = () => handleSelectOption(optIdx);
+        optionsList.appendChild(btn);
+      });
+
+      const expBox = document.getElementById('explanationBox');
+      const expTitle = document.getElementById('explanationTitle');
+      const expText = document.getElementById('explanationText');
+
+      if (quizMode === 'training' && hasAnswered) {
+        const isRight = selectedOpt === q.correctIndex;
+        expBox.className = `mt-5 p-4 rounded-xl text-xs sm:text-sm leading-relaxed animate-fade-in border ${
+          isRight
+            ? 'bg-emerald-50 border-emerald-200 text-emerald-950'
+            : 'bg-rose-50 border-rose-200 text-rose-950'
+        }`;
+        expTitle.textContent = isRight
+          ? '✓ Дұрыс! Клиникалық негіздеме:'
+          : '✕ Қате. Клиникалық негіздеме:';
+        expText.textContent = q.explanation;
+      } else {
+        expBox.className = 'hidden';
+      }
+
+      document.getElementById('btnPrev').disabled = currentIndex === 0;
+      const btnNext = document.getElementById('btnNext');
+      btnNext.style.display = currentIndex === total - 1 ? 'none' : 'inline-flex';
+    }
+
+    function handleSelectOption(optIdx) {
+      if (quizMode === 'training' && userAnswers[currentIndex] !== undefined) return;
+      userAnswers[currentIndex] = optIdx;
+      renderQuizAll();
+    }
+
+    function prevQuestion() {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderQuizAll();
+      }
+    }
+
+    function nextQuestion() {
+      if (currentIndex < questions.length - 1) {
+        currentIndex++;
+        renderQuizAll();
+      }
+    }
+
+    function finishQuiz() {
+      const total = questions.length;
+      const answeredCount = Object.keys(userAnswers).length;
+
+      if (answeredCount < total) {
+        const firstUnanswered = questions.findIndex((_, idx) => userAnswers[idx] === undefined);
+        if (firstUnanswered !== -1) {
+          currentIndex = firstUnanswered;
+          renderQuizAll();
+          showToast(`Барлық сұрақтарға жауап беріңіз (қалғаны: ${total - answeredCount}). №${firstUnanswered + 1}-сұраққа өту`);
+          return;
+        }
+      }
+
+      isFinished = true;
+      document.getElementById('quizStatusSection').classList.add('hidden');
+      document.getElementById('quizQuestionCard').classList.add('hidden');
+
+      const resultsCard = document.getElementById('quizResultsCard');
+      resultsCard.classList.remove('hidden');
+
+      let correctCount = 0;
+      questions.forEach((q, idx) => {
+        if (userAnswers[idx] === q.correctIndex) correctCount++;
+      });
+
+      const percent = Math.round((correctCount / total) * 100);
+      const isPassed = percent >= 80; // Өту шегі 80% (12 / 15)
+
+      const scoreCircle = document.getElementById('scoreCircle');
+      scoreCircle.className = `w-28 h-28 rounded-full mx-auto mb-4 flex flex-col items-center justify-center font-extrabold border-4 bg-white ${
+        isPassed ? 'border-emerald-500 text-emerald-800' : 'border-rose-500 text-rose-800'
+      }`;
+      document.getElementById('scorePercent').textContent = `${percent}%`;
+      document.getElementById('scoreFraction').textContent = `${correctCount} / ${total}`;
+
+      const verdictBadge = document.getElementById('verdictBadge');
+      verdictBadge.className = `inline-block px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold mb-2 border ${
+        isPassed
+          ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
+          : 'bg-rose-50 text-rose-800 border-rose-200'
+      }`;
+      verdictBadge.textContent = isPassed
+        ? 'Сынақ тапсырылды (ҚР ДСМ КП № 109)'
+        : 'Хаттаманы қайталау қажет';
+
+      const verdictDesc = document.getElementById('verdictDesc');
+      if (percent === 100) {
+        verdictDesc.textContent = 'Мінсіз нәтиже! Сіз анафилаксиялық шок кезіндегі шұғыл көмек алгоритмі мен жинақ талаптарын өте жақсы меңгергенсіз.';
+      } else if (isPassed) {
+        verdictDesc.textContent = 'Жақсы дайындық деңгейі (өту шегі 80% еңсерілді). Төменде жіберілген дәлсіздіктердің клиникалық талдауымен танысыңыз.';
+      } else {
+        verdictDesc.textContent = 'Сенімді өту үшін кемінде 80% (15 сұрақтың 12-сіне дұрыс жауап) жинау ұсынылады. Төмендегі егжей-тегжейлі талдауды оқып шығыңыз.';
+      }
+
+      const reviewList = document.getElementById('reviewList');
+      reviewList.innerHTML = '';
+      const letters = ['А', 'Б', 'В', 'Г'];
+
+      questions.forEach((q, idx) => {
+        const uAns = userAnswers[idx];
+        const isRight = uAns === q.correctIndex;
+
+        const item = document.createElement('div');
+        item.className = `p-4 rounded-xl border bg-white border-l-4 ${
+          isRight ? 'border-slate-200 border-l-emerald-500' : 'border-slate-200 border-l-rose-500'
+        }`;
+
+        const userText = uAns !== undefined
+          ? `${letters[uAns]}) ${q.options[uAns]}`
+          : 'Жауап берілмеген';
+        const correctText = `${letters[q.correctIndex]}) ${q.options[q.correctIndex]}`;
+
+        item.innerHTML = `
+          <div class="font-bold text-xs sm:text-sm text-slate-900 mb-2">${idx + 1}. ${q.question}</div>
+          <div class="text-xs sm:text-sm font-semibold mb-1 ${isRight ? 'text-emerald-700' : 'text-rose-700'}">
+            Сіздің жауабыңыз: ${userText} ${isRight ? '✓' : '✕'}
+          </div>
+          ${!isRight ? `<div class="text-xs sm:text-sm font-semibold text-emerald-700 mb-1">Дұрыс жауап: ${correctText}</div>` : ''}
+          <div class="mt-2 pt-2 border-t border-dashed border-slate-200 text-xs text-slate-600 leading-relaxed">
+            <strong class="text-slate-800">Клиникалық негіздеме:</strong> ${q.explanation}
+          </div>
+        `;
+        reviewList.appendChild(item);
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================================
+    // 4. НЕГІЗГІ ҚОЙЫНДЫЛАРДЫ АУЫСТЫРУ ЖӘНЕ ХАБАРЛАМАЛАР
+    // =========================================================================
+    function switchMainTab(tab) {
+      const map = {
+        kit: { btn: 'btnTabKit', sec: 'sectionKit' },
+        algo: { btn: 'btnTabAlgo', sec: 'sectionAlgo' },
+        quiz: { btn: 'btnTabQuiz', sec: 'sectionQuiz' }
+      };
+
+      Object.keys(map).forEach(key => {
+        const btnEl = document.getElementById(map[key].btn);
+        const secEl = document.getElementById(map[key].sec);
+
+        if (key === tab) {
+          btnEl.className = 'px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-[#0f766e] text-white shadow-sm cursor-pointer';
+          secEl.classList.remove('hidden');
+        } else {
+          btnEl.className = 'px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900 cursor-pointer';
+          secEl.classList.add('hidden');
+        }
+      });
+    }
+
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.remove('translate-y-24', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('translate-y-0', 'opacity-100');
+        toast.classList.add('translate-y-24', 'opacity-0');
+      }, 3200);
+    }
+
+    // Бет жүктелгенде барлық модульдерді іске қосу
+    window.addEventListener('DOMContentLoaded', () => {
+      initKit();
+      initQuiz();
+    });
+  </script>
+</body>
+</html>
