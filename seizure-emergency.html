@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Неотложная помощь • Судорожный синдром (Протоколы МЗ РК)</title>
+  <style>
+    /* Основные цветовые токены и переменные темы */
+    :root {
+      --bg: #0b1117;
+      --bg-card: #121b24;
+      --bg-card-alt: #16222e;
+      --border: #233344;
+      --text: #e6edf3;
+      --text-muted: #8b9bb0;
+      --accent: #10b981;
+      --accent-soft: rgba(16, 185, 129, 0.14);
+      --warn: #f59e0b;
+      --warn-soft: rgba(245, 158, 11, 0.14);
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.14);
+      --info: #38bdf8;
+      --info-soft: rgba(56, 189, 248, 0.14);
+      --purple: #a855f7;
+      --purple-soft: rgba(168, 85, 247, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding-bottom: 56px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Шапка с навигацией */
+    header {
+      background-color: #0d151e;
+      border-bottom: 1px solid var(--border);
+      padding: 14px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-inner {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 8px 13px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #05140e;
+      box-shadow: 0 2px 10px rgba(16, 185, 129, 0.25);
+    }
+
+    /* Основной контейнер */
+    main {
+      max-width: 1000px;
+      margin: 20px auto 0;
+      padding: 0 16px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #121e2b 0%, #0d1620 100%);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .module-tag {
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .hero h1 {
+      font-size: 21px;
+      line-height: 1.32;
+      margin-bottom: 8px;
+      color: #ffffff;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    /* Переключение вкладок */
+    .section {
+      display: none;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Сетка и карточки приоритетов */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.2px;
+    }
+
+    .pill-danger {
+      background: var(--danger-soft);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.4);
+    }
+
+    .pill-warn {
+      background: var(--warn-soft);
+      color: #fcd34d;
+      border: 1px solid rgba(245, 158, 11, 0.4);
+    }
+
+    .pill-info {
+      background: var(--info-soft);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+    }
+
+    .pill-purple {
+      background: var(--purple-soft);
+      color: #d8b4fe;
+      border: 1px solid rgba(168, 85, 247, 0.4);
+    }
+
+    .pill-accent {
+      background: var(--accent-soft);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.4);
+    }
+
+    .card h3 {
+      font-size: 16px;
+      margin-bottom: 8px;
+      color: #f8fafc;
+    }
+
+    .card p, .card li {
+      font-size: 14px;
+      color: #cbd5e1;
+    }
+
+    .card ul {
+      padding-left: 18px;
+      margin-top: 6px;
+    }
+
+    .card li {
+      margin-bottom: 6px;
+    }
+
+    .alert-box {
+      background: var(--warn-soft);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      border-radius: 11px;
+      padding: 13px 15px;
+      font-size: 13.5px;
+      color: #fde68a;
+      margin-bottom: 16px;
+    }
+
+    /* Чек-лист укладки */
+    .checklist-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .progress-wrap {
+      background: #090e14;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      height: 10px;
+      width: 100%;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.25s ease;
+    }
+
+    .kit-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: var(--bg-card-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 13px 14px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .kit-item:hover {
+      border-color: var(--accent);
+    }
+
+    .kit-item.checked {
+      border-color: rgba(16, 185, 129, 0.55);
+      background: rgba(16, 185, 129, 0.08);
+    }
+
+    .kit-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--accent);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .kit-info {
+      flex: 1;
+    }
+
+    .kit-title {
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--text);
+    }
+
+    .kit-meta {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .kit-qty {
+      font-size: 12px;
+      font-weight: 700;
+      background: #0b1117;
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 8px;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    /* Кнопки действий */
+    .btn {
+      background: var(--accent);
+      color: #05140e;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 9px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+
+    .btn:hover {
+      opacity: 0.92;
+    }
+
+    .btn-secondary {
+      background: var(--bg-card-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+    }
+
+    /* Тест-самопроверка */
+    .quiz-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .q-title {
+      font-weight: 700;
+      font-size: 15px;
+      margin-bottom: 12px;
+      color: #f8fafc;
+    }
+
+    .q-options {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .q-opt {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: var(--bg-card-alt);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 10px 12px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: all 0.15s ease;
+    }
+
+    .q-opt:hover {
+      border-color: var(--info);
+    }
+
+    .q-opt input[type="radio"] {
+      margin-top: 3px;
+      accent-color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .q-opt.correct {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .q-opt.wrong {
+      border-color: var(--danger);
+      background: var(--danger-soft);
+    }
+
+    .q-feedback {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      display: none;
+    }
+
+    .q-feedback.show {
+      display: block;
+    }
+
+    .q-feedback.ok {
+      background: var(--accent-soft);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: #a7f3d0;
+    }
+
+    .q-feedback.err {
+      background: var(--danger-soft);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #fecaca;
+    }
+
+    .score-box {
+      background: var(--bg-card);
+      border: 1px solid var(--accent);
+      border-radius: 12px;
+      padding: 16px;
+      margin-top: 16px;
+      display: none;
+    }
+
+    .score-box.show {
+      display: block;
+    }
+
+    /* Экзаменационные билеты (аккордеон) */
+    .exam-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+
+    .exam-q {
+      width: 100%;
+      text-align: left;
+      background: none;
+      border: none;
+      color: var(--text);
+      padding: 15px 16px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .exam-q:hover {
+      background: rgba(255, 255, 255, 0.025);
+    }
+
+    .exam-a {
+      display: none;
+      padding: 0 16px 16px;
+      border-top: 1px solid var(--border);
+      color: #cbd5e1;
+      font-size: 14px;
+    }
+
+    .exam-a.open {
+      display: block;
+      padding-top: 12px;
+    }
+
+    .exam-a ul {
+      padding-left: 18px;
+      margin-top: 6px;
+    }
+
+    .exam-a li {
+      margin-bottom: 6px;
+    }
+
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 18px; }
+      .tab-btn { font-size: 12px; padding: 7px 10px; }
+      .kit-item { flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-badge">+</div>
+      <div>
+        <div class="brand-title">Неотложная помощь • Протоколы МЗ РК</div>
+        <div class="brand-sub">Модуль: Судорожный синдром и контроль укладки</div>
+      </div>
+    </div>
+    <nav class="nav-tabs" id="navTabs">
+      <button type="button" class="tab-btn active" data-target="sec-algo">1. Алгоритм РК</button>
+      <button type="button" class="tab-btn" data-target="sec-kit">2. Чек-лист укладки</button>
+      <button type="button" class="tab-btn" data-target="sec-test">3. Тест-самопроверка</button>
+      <button type="button" class="tab-btn" data-target="sec-exam">4. Экзаменационные вопросы</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="module-tag">Учебный модуль • Экстренная и неотложная помощь</div>
+    <h1>Судорожный синдром: неотложная помощь по клиническим протоколам МЗ РК и контроль укладки</h1>
+    <p>Интерактивный справочник для личного состава и медицинского персонала: пошаговый алгоритм ABCDE и купирования приступа, ревизия штатной укладки, тестирование с разбором ошибок и экзаменационные билеты.</p>
+  </div>
+
+  <!-- ВКЛАДКА 1: АЛГОРИТМ ПО ПРОТОКОЛАМ МЗ РК -->
+  <section id="sec-algo" class="section active">
+    <div class="alert-box">
+      <strong>Критическое правило (Протоколы МЗ РК / принцип ABCDE):</strong> При генерализованном судорожном приступе главная угроза жизни — обструкция верхних дыхательных путей, гипоксия и аспирация. Любые медикаменты вводятся только после обеспечения базовой безопасности и контроля проходимости дыхательных путей.
+    </div>
+
+    <div class="grid-2">
+      <!-- Этап 1 -->
+      <div class="card">
+        <div class="card-header">
+          <span class="pill pill-danger">Этап 1 • 0–1 мин</span>
+          <span class="pill pill-accent">Безопасность</span>
+        </div>
+        <h3>Защита от травм и барьерная защита</h3>
+        <ul>
+          <li>Надеть <strong>медицинские перчатки</strong> из штатной укладки (2 пары в комплекте).</li>
+          <li>Зафиксировать точное время начала судорог (критерий эпилептического статуса — приступ <strong>&gt; 5 минут</strong> или серия приступов без восстановления сознания).</li>
+          <li>Убрать твёрдые и острые предметы вокруг пациента, подложить мягкий валик или одежду под голову.</li>
+          <li><strong>Категорически запрещено:</strong> насильно разжимать челюсти, вставлять ложки/шпатели между зубов и жёстко удерживать конечности.</li>
+        </ul>
+      </div>
+
+      <!-- Этап 2 -->
+      <div class="card">
+        <div class="card-header">
+          <span class="pill pill-warn">Этап 2 • 1–2 мин</span>
+          <span class="pill pill-info">Airway / Breathing</span>
+        </div>
+        <h3>Проходимость дыхательных путей</h3>
+        <ul>
+          <li>При отсутствии подозрения на травму шейного отдела позвоночника перевести пациента в <strong>устойчивое боковое положение</strong> для профилактики аспирации слюной или рвотными массами.</li>
+          <li>Оценить частоту дыхания, цвет кожных покровов, при наличии пульсоксиметра — SpO₂ и подачу кислорода.</li>
+          <li><strong>Воздуховод ротовой (1 уп.):</strong> устанавливать только после прекращения тризма жевательной мускулатуры при угнетении сознания и отсутствии рвотного/кашлевого рефлекса.</li>
+        </ul>
+      </div>
+
+      <!-- Этап 3 -->
+      <div class="card">
+        <div class="card-header">
+          <span class="pill pill-purple">Этап 3 • 2–5 мин</span>
+          <span class="pill pill-accent">Первая линия РК</span>
+        </div>
+        <h3>Купирование приступа: Диазепам</h3>
+        <ul>
+          <li><strong>Диазепам 0,5% — 2 мл (10 мг в ампуле):</strong> препарат первой линии по клиническим протоколам МЗ РК при затяжном (&gt; 5 мин) или повторяющемся судорожном приступе.</li>
+          <li>Набор и введение выполняются стерильными <strong>шприцами 2,0 мл или 5,0 мл</strong> строго по назначению врача / протоколу неотложной помощи.</li>
+          <li>Вводить медленно (при в/в доступе) с обязательным контролем <strong>частоты дыхания и АД</strong> из-за риска угнетения дыхательного центра и артериальной гипотензии.</li>
+        </ul>
+      </div>
+
+      <!-- Этап 4 -->
+      <div class="card">
+        <div class="card-header">
+          <span class="pill pill-info">Этап 4 • Особые показания</span>
+          <span class="pill pill-warn">Контроль и госпитализация</span>
+        </div>
+        <h3>Магния сульфат и показания к эвакуации</h3>
+        <ul>
+          <li><strong>Магния сульфат 25% — 5 мл (1,25 г в ампуле):</strong> применяется по показаниям при судорожном синдроме на фоне эклампсии / тяжёлой преэклампсии или гипертензивного криза строго по назначению врача.</li>
+          <li>При введении магния сульфата обязательно контролировать коленные рефлексы, АД и <strong>ЧДД ≥ 16/мин</strong>.</li>
+          <li><strong>Экстренная госпитализация:</strong> впервые возникший приступ, эпилептический статус, серия судорог, ЧМТ, беременность или отсутствие восстановления сознания.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ВКЛАДКА 2: ЧЕК-ЛИСТ УКЛАДКИ -->
+  <section id="sec-kit" class="section">
+    <div class="card">
+      <div class="checklist-header">
+        <div>
+          <h3>Штатная укладка «При судорожном синдроме»</h3>
+          <p style="font-size:13px; color:var(--text-muted);">Отметьте позиции при ревизии комплектности, герметичности упаковок и сроков годности.</p>
+        </div>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <span id="kitCounter" class="pill pill-accent">Проверено: 0 из 6</span>
+          <button type="button" class="btn btn-secondary" onclick="resetKit()">Сбросить</button>
+        </div>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-bar" id="kitProgress"></div>
+      </div>
+
+      <div id="kitList">
+        <label class="kit-item">
+          <input type="checkbox" onchange="updateKit()">
+          <div class="kit-info">
+            <div class="kit-title">1. Диазепам 0,5% — 2 мл</div>
+            <div class="kit-meta">Противосудорожное средство первой линии (бензодиазепин, 10 мг в 1 ампуле). Проверить целостность ампул, срок годности и предметно-количественный учёт.</div>
+          </div>
+          <div class="kit-qty">5 ампул</div>
+        </label>
+
+        <label class="kit-item">
+          <input type="checkbox" onchange="updateKit()">
+          <div class="kit-info">
+            <div class="kit-title">2. Магния сульфат 25% — 5 мл</div>
+            <div class="kit-meta">Противосудорожное и гипотензивное средство (1,25 г активного вещества в 1 ампуле). Проверить прозрачность раствора и срок годности.</div>
+          </div>
+          <div class="kit-qty">5 ампул</div>
+        </label>
+
+        <label class="kit-item">
+          <input type="checkbox" onchange="updateKit()">
+          <div class="kit-info">
+            <div class="kit-title">3. Воздуховод ротовой</div>
+            <div class="kit-meta">Орофарингеальный воздуховод для поддержания проходимости ВДП. Проверить герметичность упаковки и срок стерильности.</div>
+          </div>
+          <div class="kit-qty">1 упаковка</div>
+        </label>
+
+        <label class="kit-item">
+          <input type="checkbox" onchange="updateKit()">
+          <div class="kit-info">
+            <div class="kit-title">4. Шприц для инъекций 2,0 мл</div>
+            <div class="kit-meta">Одноразовый стерильный с инъекционной иглой (для набора диазепама). Проверить целостность блистера и срок годности.</div>
+          </div>
+          <div class="kit-qty">5 штук</div>
+        </label>
+
+        <label class="kit-item">
+          <input type="checkbox" onchange="updateKit()">
+          <div class="kit-info">
+            <div class="kit-title">5. Шприц для инъекций 5,0 мл</div>
+            <div class="kit-meta">Одноразовый стерильный с инъекционной иглой (для набора магния сульфата и разведения). Проверить упаковку и срок годности.</div>
+          </div>
+          <div class="kit-qty">5 штук</div>
+        </label>
+
+        <label class="kit-item">
+          <input type="checkbox" onchange="updateKit()">
+          <div class="kit-info">
+            <div class="kit-title">6. Перчатки медицинские</div>
+            <div class="kit-meta">Индивидуальная барьерная защита персонала при оказании неотложной помощи. Проверить целостность упаковки и срок годности.</div>
+          </div>
+          <div class="kit-qty">2 пары</div>
+        </label>
+      </div>
+    </div>
+  </section>
+
+  <!-- ВКЛАДКА 3: ТЕСТ-САМОПРОВЕРКА -->
+  <section id="sec-test" class="section">
+    <div class="card" style="margin-bottom:14px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <div>
+          <h3>Тест-самопроверка (10 вопросов)</h3>
+          <p style="font-size:13px; color:var(--text-muted);">Выберите один правильный вариант в каждом вопросе, затем нажмите «Проверить тест» для расчёта баллов и разбора ошибок.</p>
+        </div>
+        <button type="button" class="btn btn-secondary" onclick="resetQuiz()">Пройти заново</button>
+      </div>
+    </div>
+
+    <div id="quizContainer"></div>
+
+    <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:14px;">
+      <button type="button" class="btn" onclick="checkQuiz()">Проверить тест</button>
+      <button type="button" class="btn btn-secondary" onclick="resetQuiz()">Очистить ответы</button>
+    </div>
+
+    <div id="scoreBox" class="score-box"></div>
+  </section>
+
+  <!-- ВКЛАДКА 4: ЭКЗАМЕНАЦИОННЫЕ ВОПРОСЫ -->
+  <section id="sec-exam" class="section">
+    <div class="card" style="margin-bottom:14px;">
+      <h3>Экзаменационные билеты для зачёта (5 билетов с эталонами ответов)</h3>
+      <p style="font-size:13px; color:var(--text-muted);">Нажмите на любой экзаменационный билет, чтобы раскрыть полный эталон ответа по протоколам МЗ РК и штатной укладке.</p>
+    </div>
+    <div id="examContainer"></div>
+  </section>
+</main>
+
+<script>
+  // Переключение вкладок приложения
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      btn.classList.add('active');
+      const targetEl = document.getElementById(btn.dataset.target);
+      if (targetEl) targetEl.classList.add('active');
+    });
+  });
+
+  // Интерактивный подсчёт прогресса в чек-листе укладки
+  function updateKit() {
+    const items = document.querySelectorAll('#kitList .kit-item');
+    let checkedCount = 0;
+    items.forEach(item => {
+      const cb = item.querySelector('input[type="checkbox"]');
+      if (cb && cb.checked) {
+        checkedCount++;
+        item.classList.add('checked');
+      } else {
+        item.classList.remove('checked');
+      }
+    });
+    document.getElementById('kitCounter').textContent = `Проверено: ${checkedCount} из ${items.length}`;
+    document.getElementById('kitProgress').style.width = `${(checkedCount / items.length) * 100}%`;
+  }
+
+  function resetKit() {
+    document.querySelectorAll('#kitList input[type="checkbox"]').forEach(cb => {
+      cb.checked = false;
+    });
+    updateKit();
+  }
+
+  // База из 10 тестовых вопросов
+  const quizData = [
+    {
+      q: "1. Какое действие при оказании неотложной помощи во время активной фазы генерализованных тонико-клонических судорог является КАТЕГОРИЧЕСКИ ЗАПРЕЩЁННЫМ?",
+      options: [
+        "Зафиксировать время начала судорог и убрать твёрдые предметы вокруг пострадавшего",
+        "Насильно разжимать челюсти твёрдым предметом и пытаться вставить воздуховод на пике спазма",
+        "Надеть медицинские перчатки и защитить голову пострадавшего от ударов",
+        "Перевести пострадавшего в устойчивое боковое положение после окончания судорог"
+      ],
+      correct: 1,
+      exp: "Во время активной фазы судорог насильственное разжатие челюстей и введение воздуховода приводят к перелому зубов, травмам ротовой полости, аспирации и ларингоспазму."
+    },
+    {
+      q: "2. Какая дозировка и количество ампул Диазепама входят в штатную укладку «При судорожном синдроме»?",
+      options: [
+        "0,5% — 2 мл (10 мг в ампуле), 5 ампул",
+        "1,0% — 5 мл (50 мг в ампуле), 2 ампулы",
+        "0,1% — 1 мл (1 мг в ампуле), 10 ампул",
+        "2,5% — 2 мл (50 мг в ампуле), 5 ампул"
+      ],
+      correct: 0,
+      exp: "В штатную укладку входит Диазепам 0,5% — 2 мл в количестве 5 ампул (в 1 мл содержится 5 мг, в 2 мл — 10 мг препарата)."
+    },
+    {
+      q: "3. Сколько активного вещества содержится в одной ампуле Магния сульфата 25% — 5 мл из укладки?",
+      options: [
+        "250 мг (0,25 г)",
+        "500 мг (0,5 г)",
+        "1250 мг (1,25 г)",
+        "2500 мг (2,5 г)"
+      ],
+      correct: 2,
+      exp: "25% раствор содержит 250 мг в 1 мл. В ампуле объёмом 5 мл содержится 250 × 5 = 1250 мг (1,25 г) магния сульфата."
+    },
+    {
+      q: "4. Какая длительность генерализованного судорожного приступа по клиническим протоколам считается критерием эпилептического статуса?",
+      options: [
+        "Более 30 секунд",
+        "Более 5 минут (или серия приступов без восстановления сознания между ними)",
+        "Только если судороги продолжаются свыше 45 минут",
+        "Любой однократный приступ продолжительностью 1 минута"
+      ],
+      correct: 1,
+      exp: "Критерий генерализованного судорожного эпилептического статуса — непрерывные судороги более 5 минут либо повторяющиеся приступы без возвращения сознания."
+    },
+    {
+      q: "5. Какие показатели жизнедеятельности необходимо обязательно контролировать сразу после введения Диазепама?",
+      options: [
+        "Температуру тела и диурез",
+        "Частоту дыхания (риск угнетения дыхательного центра) и артериальное давление (риск гипотензии)",
+        "Уровень глюкозы крови каждые 2 минуты",
+        "Остроту зрения и слуха"
+      ],
+      correct: 1,
+      exp: "Диазепам при парентеральном введении может вызывать депрессию дыхания, западение корня языка и снижение АД, поэтому требуется строгий контроль дыхания и гемодинамики."
+    },
+    {
+      q: "6. В какой момент и при каких условиях устанавливается ротовой воздуховод из укладки?",
+      options: [
+        "На высоте тонического спазма жевательных мышц",
+        "После прекращения судорог и тризма — пациенту с угнетённым сознанием и отсутствующим рвотным/кашлевым рефлексом",
+        "Пациенту в ясном сознании для профилактики прикусывания языка",
+        "Всем пациентам сразу после окончания приступа независимо от уровня сознания"
+      ],
+      correct: 1,
+      exp: "Орофарингеальный воздуховод вводится только после расслабления челюстей пациенту без сознания с отсутствующим рвотным рефлексом для устранения западения языка."
+    },
+    {
+      q: "7. Какие шприцы и в каком количестве входят в состав штатной укладки «При судорожном синдроме»?",
+      options: [
+        "Шприцы 2,0 мл (5 штук) и шприцы 5,0 мл (5 штук)",
+        "Шприцы 1,0 мл (5 штук) и шприцы 10,0 мл (5 штук)",
+        "Только шприцы 20,0 мл (2 штуки)",
+        "Шприцы 2,0 мл (2 штуки) и шприцы 5,0 мл (2 штуки)"
+      ],
+      correct: 0,
+      exp: "Согласно бланку укладки в комплект входят шприц для инъекций 2,0 мл — 5 шт. и шприц для инъекций 5,0 мл — 5 шт."
+    },
+    {
+      q: "8. Каковы основные показания к применению Магния сульфата 25% при судорожном синдроме?",
+      options: [
+        "Судороги при эклампсии / тяжёлой преэклампсии или выраженном гипертензивном кризе по назначению врача",
+        "Гипогликемическая кома вместо раствора глюкозы",
+        "Простой фебрильный приступ при ОРВИ без измерения АД",
+        "Остановка наружного кровотечения"
+      ],
+      correct: 0,
+      exp: "Магния сульфат является препаратом выбора при судорожном синдроме у беременных и родильниц с эклампсией, а также применяется по показаниям при гипертензивных кризах."
+    },
+    {
+      q: "9. Какой минимальный порог частоты дыхательных движений (ЧДД) и какие рефлексы контролируют при терапии Магния сульфатом?",
+      options: [
+        "ЧДД не ниже 8 в минуту, зрачковый рефлекс",
+        "ЧДД не ниже 16 в минуту, сохранность коленных (глубоких сухожильных) рефлексов и уровень АД",
+        "ЧДД не ниже 30 в минуту, подошвенный рефлекс",
+        "Контроль дыхания и рефлексов не требуется"
+      ],
+      correct: 1,
+      exp: "Признаки токсического действия магния сульфата: угасание коленных рефлексов, снижение ЧДД менее 16/мин и резкая артериальная гипотензия."
+    },
+    {
+      q: "10. Какое положение тела следует придать пациенту после прекращения судорог при отсутствии подозрения на травму позвоночника?",
+      options: [
+        "На спине с валиком под лопатками",
+        "Устойчивое боковое положение (восстановительное положение на боку)",
+        "Положение сидя с наклоном головы вперёд",
+        "На животе с опущенным головным концом"
+      ],
+      correct: 1,
+      exp: "Устойчивое боковое положение обеспечивает свободный отток слюны и слизи, предотвращает западение языка и аспирационный синдром."
+    }
+  ];
+
+  function renderQuiz() {
+    const container = document.getElementById('quizContainer');
+    container.innerHTML = '';
+    quizData.forEach((item, idx) => {
+      const card = document.createElement('div');
+      card.className = 'quiz-card';
+      let optsHtml = '';
+      item.options.forEach((opt, oIdx) => {
+        optsHtml += `
+          <label class="q-opt" id="qopt-${idx}-${oIdx}">
+            <input type="radio" name="q-${idx}" value="${oIdx}">
+            <span>${opt}</span>
+          </label>
+        `;
+      });
+      card.innerHTML = `
+        <div class="q-title">${item.q}</div>
+        <div class="q-options">${optsHtml}</div>
+        <div class="q-feedback" id="qfb-${idx}"></div>
+      `;
+      container.appendChild(card);
+    });
+  }
+
+  function checkQuiz() {
+    let score = 0;
+    let unanswered = 0;
+
+    quizData.forEach((item, idx) => {
+      const selected = document.querySelector(`input[name="q-${idx}"]:checked`);
+      const fb = document.getElementById(`qfb-${idx}`);
+
+      item.options.forEach((_, oIdx) => {
+        const lbl = document.getElementById(`qopt-${idx}-${oIdx}`);
+        lbl.classList.remove('correct', 'wrong');
+      });
+
+      if (!selected) {
+        unanswered++;
+        fb.className = 'q-feedback show err';
+        fb.innerHTML = `<strong>Ответ не выбран.</strong> Правильный вариант: ${item.options[item.correct]}.<br>${item.exp}`;
+        document.getElementById(`qopt-${idx}-${item.correct}`).classList.add('correct');
+        return;
+      }
+
+      const val = parseInt(selected.value, 10);
+      if (val === item.correct) {
+        score++;
+        document.getElementById(`qopt-${idx}-${val}`).classList.add('correct');
+        fb.className = 'q-feedback show ok';
+        fb.innerHTML = `<strong>Верно!</strong> ${item.exp}`;
+      } else {
+        document.getElementById(`qopt-${idx}-${val}`).classList.add('wrong');
+        document.getElementById(`qopt-${idx}-${item.correct}`).classList.add('correct');
+        fb.className = 'q-feedback show err';
+        fb.innerHTML = `<strong>Ошибка.</strong> ${item.exp}`;
+      }
+    });
+
+    const percent = Math.round((score / quizData.length) * 100);
+    let grade = 'Неудовлетворительно (2) — требуется повторно изучить алгоритм и состав укладки';
+    if (percent >= 90) {
+      grade = 'Отлично (5) — полная готовность к оказанию неотложной помощи';
+    } else if (percent >= 75) {
+      grade = 'Хорошо (4) — алгоритм усвоен, повторите детали дозировок и контроля';
+    } else if (percent >= 60) {
+      grade = 'Удовлетворительно (3) — рекомендуется повторно разобрать допущенные ошибки';
+    }
+
+    const scoreBox = document.getElementById('scoreBox');
+    scoreBox.className = 'score-box show';
+    scoreBox.innerHTML = `
+      <h3 style="margin-bottom:6px;">Результат тестирования: ${score} из ${quizData.length} баллов (${percent}%)</h3>
+      <p style="font-size:14px; color:var(--text);"><strong>Оценка:</strong> ${grade}</p>
+      ${unanswered > 0 ? `<p style="font-size:13px; color:var(--warn); margin-top:6px;">Не дано ответов на вопросов: ${unanswered}</p>` : ''}
+    `;
+    scoreBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  function resetQuiz() {
+    renderQuiz();
+    const scoreBox = document.getElementById('scoreBox');
+    scoreBox.className = 'score-box';
+    scoreBox.innerHTML = '';
+  }
+
+  // База из 5 экзаменационных билетов с эталонами ответов
+  const examData = [
+    {
+      q: "Билет № 1. Пошаговый алгоритм оказания неотложной помощи при генерализованном судорожном приступе по клиническим протоколам МЗ РК и принципу ABCDE.",
+      a: `
+        <ul>
+          <li><strong>Этап 1 (Безопасность и время):</strong> надеть перчатки (2 пары в укладке), зафиксировать время начала судорог (приступ &gt; 5 мин = эпилептический статус), убрать травмоопасные предметы, защитить голову. Не разжимать челюсти и не удерживать конечности силой.</li>
+          <li><strong>Этап 2 (Airway / Breathing):</strong> при отсутствии травмы позвоночника придать устойчивое боковое положение для профилактики аспирации. Оценить дыхание и SpO₂. Ротовой воздуховод устанавливать только после прекращения тризма при угнетении сознания и отсутствии рвотного рефлекса.</li>
+          <li><strong>Этап 3 (Купирование приступа):</strong> при судорогах &gt; 5 мин или серии приступов ввести препарат первой линии — <strong>Диазепам 0,5% — 2 мл (10 мг)</strong> согласно протоколу и врачебному назначению с контролем дыхания и АД.</li>
+          <li><strong>Этап 4 (Особые показания и эвакуация):</strong> при эклампсии/гипертензивном кризе по назначению врача применить <strong>Магния сульфат 25% — 5 мл (1,25 г)</strong> под контролем ЧДД ≥ 16/мин и коленных рефлексов; организовать экстренную госпитализацию.</li>
+        </ul>
+      `
+    },
+    {
+      q: "Билет № 2. Полный состав штатной укладки «При судорожном синдроме», дозировки препаратов и порядок проведения ревизии.",
+      a: `
+        <ul>
+          <li><strong>Лекарственные средства:</strong>
+            <br>— Диазепам 0,5% — 2 мл (10 мг в 1 ампуле) — <strong>5 ампул</strong>;
+            <br>— Магния сульфат 25% — 5 мл (1,25 г в 1 ампуле) — <strong>5 ампул</strong>.
+          </li>
+          <li><strong>Изделия медицинского назначения:</strong>
+            <br>— Воздуховод ротовой — <strong>1 упаковка</strong>;
+            <br>— Шприц для инъекций 2,0 мл — <strong>5 штук</strong>;
+            <br>— Шприц для инъекций 5,0 мл — <strong>5 штук</strong>;
+            <br>— Перчатки медицинские — <strong>2 пары</strong>.
+          </li>
+          <li><strong>Порядок ревизии:</strong> проверка фактического наличия по каждой позиции, целостности ампул и стерильных блистеров, прозрачности растворов, сроков годности и правильности ведения журнала учёта.</li>
+        </ul>
+      `
+    },
+    {
+      q: "Билет № 3. Фармакология, показания и меры предосторожности при применении Диазепама и Магния сульфата из штатной укладки.",
+      a: `
+        <ul>
+          <li><strong>Диазепам 0,5% (5 мг/мл, 10 мг в 2 мл):</strong> бензодиазепин, препарат первой линии для купирования судорожного синдрома и эпилептического статуса. Вводится медленно; основные побочные эффекты — угнетение дыхания, западение корня языка и артериальная гипотензия.</li>
+          <li><strong>Магния сульфат 25% (250 мг/мл, 1,25 г в 5 мл):</strong> применяется при судорогах на фоне эклампсии / тяжёлой преэклампсии, гипертензивного криза и гипомагниемии строго по назначению врача.</li>
+          <li><strong>Критерии безопасности при введении магния сульфата:</strong> обязательный контроль частоты дыхания (не менее 16/мин), сохранности коленных рефлексов, уровня АД и диуреза.</li>
+        </ul>
+      `
+    },
+    {
+      q: "Билет № 4. Типичные тактические ошибки при оказании помощи во время судорожного приступа и меры профилактики осложнений.",
+      a: `
+        <ul>
+          <li><strong>Опасные ошибки:</strong> насильственное разжатие челюстей ложкой/шпателем; попытка вставить ротовой воздуховод во время тонического спазма; удержание пациента на спине; насильственная фиксация конечностей; быстрое болюсное введение диазепама без мониторинга дыхания.</li>
+          <li><strong>Профилактика осложнений:</strong> защита головы мягким предметом; перевод в устойчивое боковое положение для профилактики аспирационного синдрома; установка ротового воздуховода только бессознательному пациенту без рвотного рефлекса; готовность к санации ВДП и ИВЛ мешком Амбу.</li>
+        </ul>
+      `
+    },
+    {
+      q: "Билет № 5. Показания к экстренной госпитализации пациентов с судорожным синдромом согласно протоколам МЗ РК.",
+      a: `
+        <ul>
+          <li>Впервые в жизни развившийся судорожный приступ.</li>
+          <li>Эпилептический статус (непрерывные судороги &gt; 5 минут) или серия приступов без восстановления сознания между ними.</li>
+          <li>Отсутствие полного восстановления сознания в постиктальном периоде или появление очаговой неврологической симптоматики.</li>
+          <li>Судорожный синдром у беременных и родильниц (подозрение на эклампсию).</li>
+          <li>Судороги, возникшие после черепно-мозговой травмы, на фоне высокой лихорадки, признаков менингита/энцефалита, интоксикации или гипогликемии.</li>
+        </ul>
+      `
+    }
+  ];
+
+  function renderExam() {
+    const container = document.getElementById('examContainer');
+    container.innerHTML = '';
+    examData.forEach((item, idx) => {
+      const div = document.createElement('div');
+      div.className = 'exam-item';
+      div.innerHTML = `
+        <button type="button" class="exam-q" onclick="toggleExam(${idx})">
+          <span>${item.q}</span>
+          <span id="ex-icon-${idx}" style="color:var(--accent); font-size:20px; flex-shrink:0;">+</span>
+        </button>
+        <div class="exam-a" id="ex-ans-${idx}">${item.a}</div>
+      `;
+      container.appendChild(div);
+    });
+  }
+
+  function toggleExam(idx) {
+    const ans = document.getElementById(`ex-ans-${idx}`);
+    const icon = document.getElementById(`ex-icon-${idx}`);
+    const isOpen = ans.classList.contains('open');
+    ans.classList.toggle('open');
+    icon.textContent = isOpen ? '+' : '−';
+  }
+
+  renderQuiz();
+  renderExam();
+</script>
+</body>
+</html>
