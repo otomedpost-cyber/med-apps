@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Шұғыл медициналық көмек • Құрысу синдромы (ҚР ДСМ хаттамалары)</title>
+  <style>
+    /* Негізгі түстік токендер мен тақырып айнымалылары */
+    :root {
+      --bg: #0b1117;
+      --bg-card: #121b24;
+      --bg-card-alt: #16222e;
+      --border: #233344;
+      --text: #e6edf3;
+      --text-muted: #8b9bb0;
+      --accent: #10b981;
+      --accent-soft: rgba(16, 185, 129, 0.14);
+      --warn: #f59e0b;
+      --warn-soft: rgba(245, 158, 11, 0.14);
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.14);
+      --info: #38bdf8;
+      --info-soft: rgba(56, 189, 248, 0.14);
+      --purple: #a855f7;
+      --purple-soft: rgba(168, 85, 247, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding-bottom: 56px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Навигациялық жоғарғы панель */
+    header {
+      background-color: #0d151e;
+      border-bottom: 1px solid var(--border);
+      padding: 14px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-inner {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 8px 13px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #05140e;
+      box-shadow: 0 2px 10px rgba(16, 185, 129, 0.25);
+    }
+
+    /* Негізгі контейнер */
+    main {
+      max-width: 1000px;
+      margin: 20px auto 0;
+      padding: 0 16px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #121e2b 0%, #0d1620 100%);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .module-tag {
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .hero h1 {
+      font-size: 21px;
+      line-height: 1.32;
+      margin-bottom: 8px;
+      color: #ffffff;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    /* Бөлімдерді ауыстыру */
+    .section {
+      display: none;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Тор және басымдық карточкалары */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.2px;
+    }
+
+    .pill-danger {
+      background: var(--danger-soft);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.4);
+    }
+
+    .pill-warn {
+      background: var(--warn-soft);
+      color: #fcd34d;
+      border: 1px solid rgba(245, 158, 11, 0.4);
+    }
+
+    .pill-info {
+      background: var(--info-soft);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+    }
+
+    .pill-purple {
+      background: var(--purple-soft);
+      color: #d8b4fe;
+      border: 1px solid rgba(168, 85, 247, 0.4);
+    }
+
+    .pill-accent {
+      background: var(--accent-soft);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.4);
+    }
+
+    .card h3 {
+      font-size: 16px;
+      margin-bottom: 8px;
+      color: #f8fafc;
+    }
+
+    .card p, .card li {
+      font-size: 14px;
+      color: #cbd5e1;
+    }
+
+    .card ul {
+      padding-left: 18px;
+      margin-top: 6px;
+    }
+
+    .card li {
+      margin-bottom: 6px;
+    }
+
+    .alert-box {
+      background: var(--warn-soft);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      border-radius: 11px;
+      padding: 13px 15px;
+      font-size: 13.5px;
+      color: #fde68a;
+      margin-bottom: 16px;
+    }
+
+    /* Жинақ чек-парағы */
+    .checklist-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .progress-wrap {
+      background: #090e14;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      height: 10px;
+      width: 100%;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.25s ease;
+    }
+
+    .kit-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: var(--bg-card-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 13px 14px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .kit-item:hover {
+      border-color: var(--accent);
+    }
+
+    .kit-item.checked {
+      border-color: rgba(16, 185, 129, 0.55);
+      background: rgba(16, 185, 129, 0.08);
+    }
+
+    .kit-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--accent);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .kit-info {
+      flex: 1;
+    }
+
+    .kit-title {
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--text);
+    }
+
+    .kit-meta {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .kit-qty {
+      font-size: 12px;
+      font-weight: 700;
+      background: #0b1117;
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 8px;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    /* Әрекет батырмалары */
+    .btn {
+      background: var(--accent);
+      color: #05140e;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 9px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+
+    .btn:hover {
+      opacity: 0.92;
+    }
+
+    .btn-secondary {
+      background: var(--bg-card-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+    }
+
+    /* Өзін-өзі тексеру тесті */
+    .quiz-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .q-title {
+      font-weight: 700;
+      font-size: 15px;
+      margin-bottom: 12px;
+      color: #f8fafc;
+    }
+
+    .q-options {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .q-opt {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: var(--bg-card-alt);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 10px 12px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: all 0.15s ease;
+    }
+
+    .q-opt:hover {
+      border-color: var(--info);
+    }
+
+    .q-opt input[type="radio"] {
+      margin-top: 3px;
+      accent-color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .q-opt.correct {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .q-opt.wrong {
+      border-color: var(--danger);
+      background: var(--danger-soft);
+    }
+
+    .q-feedback {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      display: none;
+    }
+
+    .q-feedback.show {
+      display: block;
+    }
+
+    .q-feedback.ok {
+      background: var(--accent-soft);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: #a7f3d0;
+    }
+
+    .q-feedback.err {
+      background: var(--danger-soft);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #fecaca;
+    }
+
+    .score-box {
+      background: var(--bg-card);
+      border: 1px solid var(--accent);
+      border-radius: 12px;
+      padding: 16px;
+      margin-top: 16px;
+      display: none;
+    }
+
+    .score-box.show {
+      display: block;
+    }
+
+    /* Емтихан билеттері (аккордеон) */
+    .exam-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+
+    .exam-q {
+      width: 100%;
+      text-align: left;
+      background: none;
+      border: none;
+      color: var(--text);
+      padding: 15px 16px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .exam-q:hover {
+      background: rgba(255, 255, 255, 0.025);
+    }
+
+    .exam-a {
+      display: none;
+      padding: 0 16px 16px;
+      border-top: 1px solid var(--border);
+      color: #cbd5e1;
+      font-size: 14px;
+    }
+
+    .exam-a.open {
+      display: block;
+      padding-top: 12px;
+    }
+
+    .exam-a ul {
+      padding-left: 18px;
+      margin-top: 6px;
+    }
+
+    .exam-a li {
+      margin-bottom: 6px;
+    }
+
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 18px; }
+      .tab-btn { font-size: 12px; padding: 7px 10px; }
+      .kit-item { flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-badge">+</div>
+      <div>
+        <div class="brand-title">Шұғыл медициналық көмек • ҚР ДСМ хаттамалары</div>
+        <div class="brand-sub">Модуль: Құрысу синдромы және штаттық жинақ бақылауы</div>
+      </div>
+    </div>
+    <nav class="nav-tabs" id="navTabs">
+      <button type="button" class="tab-btn active" data-target="sec-algo">1. ҚР хаттамасы</button>
+      <button type="button" class="tab-btn" data-target="sec-kit">2. Жинақ чек-парағы</button>
+      <button type="button" class="tab-btn" data-target="sec-test">3. Өзін-өзі тексеру тесті</button>
+      <button type="button" class="tab-btn" data-target="sec-exam">4. Емтихан сұрақтары</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="module-tag">Оқу модулі • Жедел және шұғыл медициналық көмек</div>
+    <h1>Құрысу синдромы кезіндегі шұғыл медициналық көмек: ҚР ДСМ хаттамалары және штаттық жинақ</h1>
+    <p>Жеке құрам мен медицина қызметкерлеріне арналған интерактивті анықтамалық: ABCDE қадамдық алгоритмі, штаттық жинақтың ревизиясы, қателерді талдайтын тест және емтихан билеттері.</p>
+  </div>
+
+  <!-- 1-БӨЛІМ: ҚР ДСМ ХАТТАМАЛАРЫ БОЙЫНША АЛГОРИТМ -->
+  <section id="sec-algo" class="section active">
+    <div class="alert-box">
+      <strong>Негізгі қағида (ҚР ДСМ хаттамалары / ABCDE жүйесі):</strong> Генерализованған құрысу ұстамасы кезінде өмірге төнетін басты қауіп — жоғарғы тыныс алу жолдарының (ЖТАЖ) обструкциясы, гипоксия және аспирация. Кез келген дәрілік заттар тек базалық қауіпсіздік пен тыныс алу жолдарының өткізгіштігі қамтамасыз етілгеннен кейін ғана енгізіледі.
+    </div>
+
+    <div class="grid-2">
+      <!-- I кезең -->
+      <div class="card">
+        <div class="card-header">
+          <span class="pill pill-danger">I кезең • 0–1 мин</span>
+          <span class="pill pill-accent">Қауіпсіздік</span>
+        </div>
+        <h3>Қауіпсіздік және жарақаттанудың алдын алу</h3>
+        <ul>
+          <li>Штаттық жинақтан <strong>медициналық қолғаптарды</strong> кию (жинақта 2 жұп бар).</li>
+          <li>Құрысу ұстамасының басталу уақытын дәл белгілеу (эпилепсиялық статустың критерийі — ұстаманың <strong>&gt; 5 минут</strong> созылуы немесе есін жимастан қайталанатын ұстамалар сериясы).</li>
+          <li>Науқастың айналасындағы қатты, үшкір, жарақаттайтын заттарды алып тастау, басының астына жұмсақ зат қою.</li>
+          <li><strong>Қатаң тыйым салынады:</strong> жақ сүйектерін күштеп ашу, тістердің арасына қасық/шпатель салу және аяқ-қолдарды күшпен басып ұстау.</li>
+        </ul>
+      </div>
+
+      <!-- II кезең -->
+      <div class="card">
+        <div class="card-header">
+          <span class="pill pill-warn">II кезең • 1–2 мин</span>
+          <span class="pill pill-info">Airway / Breathing</span>
+        </div>
+        <h3>Тыныс алу жолдарының өткізгіштігі</h3>
+        <ul>
+          <li>Омыртқаның мойын бөлігінің жарақатына күдік болмаса, сілекей мен құсық массаларының аспирациясын болдырмау үшін науқасты <strong>тұрақты бүйірлік қалыпқа</strong> жатқызу.</li>
+          <li>Тыныс алу жиілігін (ТАЖ), тері жамылғысының түсін, мүмкіндік болса SpO₂ деңгейін бағалау және оттегі беру.</li>
+          <li><strong>Ауыз қуысы ауаөткізгіші (1 қаптама):</strong> шайнау бұлшықеттерінің тризмі басылып, құрысу тоқтағаннан кейін ғана науқас ес-түссіз күйде болғанда және құсу/жөтел рефлексі болмаған жағдайда орнатылады.</li>
+        </ul>
+      </div>
+
+      <!-- III кезең -->
+      <div class="card">
+        <div class="card-header">
+          <span class="pill pill-purple">III кезең • 2–5 мин</span>
+          <span class="pill pill-accent">ҚР бірінші қатары</span>
+        </div>
+        <h3>Ұстаманы басу: Диазепам 0,5% — 2 мл</h3>
+        <ul>
+          <li><strong>Диазепам 0,5% — 2 мл (1 ампулада 10 мг):</strong> ұзаққа созылған (&gt; 5 мин) немесе қайталамалы құрысу синдромын басуға арналған ҚР ДСМ клиникалық хаттамалары бойынша бірінші қатардағы препарат.</li>
+          <li>Дәрігердің тағайындауы / шұғыл көмек алгоритмі бойынша стерильді <strong>2,0 мл немесе 5,0 мл шприцтермен</strong> жинап енгізу.</li>
+          <li>Тыныс алу орталығының тежелуі (брадипноэ/апноэ) және артериялық гипотензия қаупіне байланысты вена ішіне баяу енгізу және <strong>ТАЖ мен АҚ-ны</strong> үздіксіз бақылау.</li>
+        </ul>
+      </div>
+
+      <!-- IV кезең -->
+      <div class="card">
+        <div class="card-header">
+          <span class="pill pill-info">IV кезең • Арнайы көрсетілімдер</span>
+          <span class="pill pill-warn">Бақылау және эвакуация</span>
+        </div>
+        <h3>Магний сульфаты және эвакуация көрсеткіштері</h3>
+        <ul>
+          <li><strong>Магний сульфаты 25% — 5 мл (1 ампулада 1,25 г):</strong> эклампсия / ауыр преэклампсия немесе гипертензиялық криз аясындағы құрысу синдромы кезінде дәрігердің тағайындауымен қолданылады.</li>
+          <li>Магний сульфатын енгізу кезінде тізе рефлекстерін, АҚ-ны және <strong>ТАЖ ≥ 16/мин</strong> деңгейін міндетті түрде бақылау.</li>
+          <li><strong>Шұғыл госпитализациялау:</strong> өмірінде алғаш рет дамыған ұстама, эпилепсиялық статус, қайталамалы құрысу, БМЖ, жүктілік немесе есінің қалпына келмеуі.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2-БӨЛІМ: ЖИНАҚ ЧЕК-ПАРАҒЫ -->
+  <section id="sec-kit" class="section">
+    <div class="card">
+      <div class="checklist-header">
+        <div>
+          <h3>«Құрысу синдромы кезіндегі» штаттық жинақ (укладка)</h3>
+          <p style="font-size:13px; color:var(--text-muted);">Жинақтың толықтығын, қаптама герметикалығын және жарамдылық мерзімдерін тексеру кезінде белгілеңіз.</p>
+        </div>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <span id="kitCounter" class="pill pill-accent">Тексерілді: 0 / 6</span>
+          <button type="button" class="btn btn-secondary" onclick="resetKit()">Тазарту</button>
+        </div>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-bar" id="kitProgress"></div>
+      </div>
+
+      <div id="kitList">
+        <label class="kit-item">
+          <input type="checkbox" onchange="updateKit()">
+          <div class="kit-info">
+            <div class="kit-title">1. Диазепам 0,5% — 2 мл</div>
+            <div class="kit-meta">Бірінші қатардағы құрысуға қарсы дәрілік зат (бензодиазепин, 1 ампулада 10 мг). Ампула бүтіндігін, жарамдылық мерзімін және есепке алу талаптарын тексеру.</div>
+          </div>
+          <div class="kit-qty">5 ампула</div>
+        </label>
+
+        <label class="kit-item">
+          <input type="checkbox" onchange="updateKit()">
+          <div class="kit-info">
+            <div class="kit-title">2. Магний сульфаты 25% — 5 мл</div>
+            <div class="kit-meta">Құрысуға қарсы және гипотензивті дәрілік зат (1 ампулада 1,25 г белсенді зат). Ерітінді мөлдірлігін және жарамдылық мерзімін тексеру.</div>
+          </div>
+          <div class="kit-qty">5 ампула</div>
+        </label>
+
+        <label class="kit-item">
+          <input type="checkbox" onchange="updateKit()">
+          <div class="kit-info">
+            <div class="kit-title">3. Ауыз қуысы ауаөткізгіші (орофарингеальді воздуховод)</div>
+            <div class="kit-meta">Жоғарғы тыныс алу жолдарының өткізгіштігін сақтауға арналған медициналық бұйым. Жеке қаптаманың герметикалығы мен стерильдік мерзімін тексеру.</div>
+          </div>
+          <div class="kit-qty">1 қаптама</div>
+        </label>
+
+        <label class="kit-item">
+          <input type="checkbox" onchange="updateKit()">
+          <div class="kit-info">
+            <div class="kit-title">4. Инъекцияға арналған шприц 2,0 мл</div>
+            <div class="kit-meta">Инъекциялық инесі бар бір реттік стерильді шприц (диазепам жинауға арналған). Қаптама бүтіндігі мен жарамдылық мерзімін тексеру.</div>
+          </div>
+          <div class="kit-qty">5 дана</div>
+        </label>
+
+        <label class="kit-item">
+          <input type="checkbox" onchange="updateKit()">
+          <div class="kit-info">
+            <div class="kit-title">5. Инъекцияға арналған шприц 5,0 мл</div>
+            <div class="kit-meta">Инъекциялық инесі бар бір реттік стерильді шприц (магний сульфатын жинау және сұйылту үшін). Қаптама мен мерзімін тексеру.</div>
+          </div>
+          <div class="kit-qty">5 дана</div>
+        </label>
+
+        <label class="kit-item">
+          <input type="checkbox" onchange="updateKit()">
+          <div class="kit-info">
+            <div class="kit-title">6. Медициналық қолғаптар</div>
+            <div class="kit-meta">Шұғыл медициналық көмек көрсету кезінде қызметкердің жеке тосқауылдық қорғанысы. Қаптама бүтіндігі мен жарамдылық мерзімін тексеру.</div>
+          </div>
+          <div class="kit-qty">2 жұп</div>
+        </label>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3-БӨЛІМ: ӨЗІН-ӨЗІ ТЕКСЕРУ ТЕСТІ -->
+  <section id="sec-test" class="section">
+    <div class="card" style="margin-bottom:14px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <div>
+          <h3>Өзін-өзі тексеру тесті (10 сұрақ)</h3>
+          <p style="font-size:13px; color:var(--text-muted);">Әрбір сұрақта бір дұрыс жауапты таңдап, балл есептеу және қателерді талдау үшін «Тестті тексеру» батырмасын басыңыз.</p>
+        </div>
+        <button type="button" class="btn btn-secondary" onclick="resetQuiz()">Қайта өту</button>
+      </div>
+    </div>
+
+    <div id="quizContainer"></div>
+
+    <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:14px;">
+      <button type="button" class="btn" onclick="checkQuiz()">Тестті тексеру</button>
+      <button type="button" class="btn btn-secondary" onclick="resetQuiz()">Жауаптарды тазарту</button>
+    </div>
+
+    <div id="scoreBox" class="score-box"></div>
+  </section>
+
+  <!-- 4-БӨЛІМ: ЕМТИХАН СҰРАҚТАРЫ -->
+  <section id="sec-exam" class="section">
+    <div class="card" style="margin-bottom:14px;">
+      <h3>Сынақ тапсыруға арналған емтихан билеттері (5 билет, эталонды жауаптарымен)</h3>
+      <p style="font-size:13px; color:var(--text-muted);">ҚР ДСМ хаттамалары мен штаттық жинақ бойынша толық эталонды жауапты ашу үшін кез келген билетті басыңыз.</p>
+    </div>
+    <div id="examContainer"></div>
+  </section>
+</main>
+
+<script>
+  // Қосымша бөлімдерін ауыстыру
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      btn.classList.add('active');
+      const targetEl = document.getElementById(btn.dataset.target);
+      if (targetEl) targetEl.classList.add('active');
+    });
+  });
+
+  // Жинақ чек-парағының прогресін есептеу
+  function updateKit() {
+    const items = document.querySelectorAll('#kitList .kit-item');
+    let checkedCount = 0;
+    items.forEach(item => {
+      const cb = item.querySelector('input[type="checkbox"]');
+      if (cb && cb.checked) {
+        checkedCount++;
+        item.classList.add('checked');
+      } else {
+        item.classList.remove('checked');
+      }
+    });
+    document.getElementById('kitCounter').textContent = `Тексерілді: ${checkedCount} / ${items.length}`;
+    document.getElementById('kitProgress').style.width = `${(checkedCount / items.length) * 100}%`;
+  }
+
+  function resetKit() {
+    document.querySelectorAll('#kitList input[type="checkbox"]').forEach(cb => {
+      cb.checked = false;
+    });
+    updateKit();
+  }
+
+  // Қазақ тіліндегі 10 тест сұрағының базасы
+  const quizData = [
+    {
+      q: "1. Генерализованған тонико-клоникалық құрысудың белсенді фазасында шұғыл көмек көрсету кезінде қандай әрекет ҚАТАҢ ТЫЙЫМ САЛЫНҒАН?",
+      options: [
+        "Құрысудың басталу уақытын белгілеу және зардап шегушінің айналасындағы қатты заттарды алып тастау",
+        "Жақ сүйектерін қатты затпен күштеп ашып, бұлшықет спазмы кезінде ауаөткізгіш енгізуге тырысу",
+        "Медициналық қолғап киіп, зардап шегушінің басын соғылудан қорғау",
+        "Құрысу аяқталғаннан кейін зардап шегушіні тұрақты бүйірлік қалыпқа жатқызу"
+      ],
+      correct: 1,
+      exp: "Құрысудың белсенді фазасында жақ сүйектерін күштеп ашу және ауаөткізгіш енгізу тістердің сынуына, ауыз қуысының жарақаттануына, аспирацияға және ларингоспазмға әкеледі."
+    },
+    {
+      q: "2. «Құрысу синдромы кезіндегі» штаттық жинаққа Диазепамның қандай дозасы мен ампула саны кіреді?",
+      options: [
+        "0,5% — 2 мл (1 ампулада 10 мг), 5 ампула",
+        "1,0% — 5 мл (1 ампулада 50 мг), 2 ампула",
+        "0,1% — 1 мл (1 ампулада 1 мг), 10 ампула",
+        "2,5% — 2 мл (1 ампулада 50 мг), 5 ампула"
+      ],
+      correct: 0,
+      exp: "Штаттық жинаққа Диазепам 0,5% — 2 мл 5 ампула мөлшерінде кіреді (1 мл-де 5 мг, 2 мл-де 10 мг препарат бар)."
+    },
+    {
+      q: "3. Жинақтағы Магний сульфаты 25% — 5 мл бір ампуласында қанша белсенді зат бар?",
+      options: [
+        "250 мг (0,25 г)",
+        "500 мг (0,5 г)",
+        "1250 мг (1,25 г)",
+        "2500 мг (2,5 г)"
+      ],
+      correct: 2,
+      exp: "25% ерітіндінің 1 мл-де 250 мг белсенді зат бар. Көлемі 5 мл ампулада 250 × 5 = 1250 мг (1,25 г) магний сульфаты болады."
+    },
+    {
+      q: "4. Клиникалық хаттамалар бойынша генерализованған құрысу ұстамасының қандай ұзақтығы эпилепсиялық статус критерийі болып саналады?",
+      options: [
+        "30 секундтан артық",
+        "5 минуттан артық (немесе арасында есін жимастан қайталанатын ұстамалар сериясы)",
+        "Тек құрысу 45 минуттан астам жалғасса ғана",
+        "Ұзақтығы 1 минутқа созылатын кез келген бір реттік ұстама"
+      ],
+      correct: 1,
+      exp: "Генерализованған құрысу эпилепсиялық статусының критерийі — үздіксіз құрысудың 5 минуттан артық созылуы немесе есін жимастан қайталанатын ұстамалар."
+    },
+    {
+      q: "5. Диазепамды енгізгеннен кейін өмірлік маңызды қандай көрсеткіштерді дереу бақылау қажет?",
+      options: [
+        "Дене температурасы мен диурезді",
+        "Тыныс алу жиілігін (тыныс орталығының тежелу қаупі) және артериялық қысымды (гипотензия қаупі)",
+        "Әр 2 минут сайын қандағы глюкоза деңгейін",
+        "Көру және есту өткірлігін"
+      ],
+      correct: 1,
+      exp: "Диазепам парентеральді енгізілгенде тыныс алу депрессиясын, тілдің артқа кетуін және АҚ төмендеуін тудыруы мүмкін, сондықтан тыныс алу мен гемодинамиканы қатаң бақылау қажет."
+    },
+    {
+      q: "6. Жинақтағы ауыз қуысы ауаөткізгіші қай сәтте және қандай жағдайда орнатылады?",
+      options: [
+        "Шайнау бұлшықеттерінің тоникалық спазмы шыңында",
+        "Құрысу мен тризм тоқтағаннан кейін — есі тежелген және құсу/жөтел рефлексі жоқ науқасқа",
+        "Тілді тістеп алудың алдын алу үшін есі анық науқасқа",
+        "Ес деңгейіне қарамастан ұстама аяқталғаннан кейін барлық науқастарға"
+      ],
+      correct: 1,
+      exp: "Орофарингеальді ауаөткізгіш тек жақ сүйектері босаңсығаннан кейін ес-түссіз күйдегі және құсу рефлексі жоқ науқасқа тілдің артқа кетуін жою үшін енгізіледі."
+    },
+    {
+      q: "7. «Құрысу синдромы кезіндегі» штаттық жинақ құрамына қандай шприцтер және қанша мөлшерде кіреді?",
+      options: [
+        "2,0 мл шприцтер (5 дана) және 5,0 мл шприцтер (5 дана)",
+        "1,0 мл шприцтер (5 дана) және 10,0 мл шприцтер (5 дана)",
+        "Тек 20,0 мл шприцтер (2 дана)",
+        "2,0 мл шприцтер (2 дана) және 5,0 мл шприцтер (2 дана)"
+      ],
+      correct: 0,
+      exp: "Штаттық жинақ тізіміне сәйкес жинаққа инъекцияға арналған 2,0 мл шприц (5 дана) және 5,0 мл шприц (5 дана) кіреді."
+    },
+    {
+      q: "8. Құрысу синдромы кезінде Магний сульфаты 25% қолданудың негізгі көрсетілімдері қандай?",
+      options: [
+        "Дәрігердің тағайындауы бойынша эклампсия / ауыр преэклампсия немесе айқын гипертензиялық криз аясындағы құрысулар",
+        "Глюкоза ерітіндісінің орнына гипогликемиялық кома кезінде",
+        "АҚ өлшеместен ЖРВИ кезіндегі қарапайым фебрильді ұстама",
+        "Сыртқы қан кетуді тоқтату үшін"
+      ],
+      correct: 0,
+      exp: "Магний сульфаты эклампсиясы бар жүкті әйелдер мен босанған әйелдердегі құрысу синдромы кезінде таңдау препараты болып табылады, сондай-ақ гипертензиялық криздер кезінде көрсетілім бойынша қолданылады."
+    },
+    {
+      q: "9. Магний сульфатымен емдеу кезінде тыныс алу жиілігінің (ТАЖ) ең төменгі шегі және қандай рефлекстер бақыланады?",
+      options: [
+        "ТАЖ минутына 8-ден төмен емес, қарашық рефлексі",
+        "ТАЖ минутына 16-дан төмен емес, тізе (терең сіңір) рефлекстерінің сақталуы және АҚ деңгейі",
+        "ТАЖ минутына 30-дан төмен емес, табан рефлексі",
+        "Тыныс алу мен рефлекстерді бақылау қажет емес"
+      ],
+      correct: 1,
+      exp: "Магний сульфатының уытты әсерінің белгілері: тізе рефлекстерінің өшуі, ТАЖ 16/мин-тен төмендеуі және айқын артериялық гипотензия."
+    },
+    {
+      q: "10. Омыртқа жарақатына күдік болмаған жағдайда құрысу тоқтағаннан кейін науқасқа дененің қандай қалпын беру керек?",
+      options: [
+        "Жауырын астына білікше қойып, шалқасынан жатқызу",
+        "Тұрақты бүйірлік қалып (бүйіріндегі қалпына келтіру қалпы)",
+        "Басын алға еңкейтіп отырғызу",
+        "Бас жағын төмен түсіріп, етпетінен жатқызу"
+      ],
+      correct: 1,
+      exp: "Тұрақты бүйірлік қалып сілекей мен шырыштың еркін ағуын қамтамасыз етеді, тілдің артқа кетуін және аспирациялық синдромның алдын алады."
+    }
+  ];
+
+  function renderQuiz() {
+    const container = document.getElementById('quizContainer');
+    container.innerHTML = '';
+    quizData.forEach((item, idx) => {
+      const card = document.createElement('div');
+      card.className = 'quiz-card';
+      let optsHtml = '';
+      item.options.forEach((opt, oIdx) => {
+        optsHtml += `
+          <label class="q-opt" id="qopt-${idx}-${oIdx}">
+            <input type="radio" name="q-${idx}" value="${oIdx}">
+            <span>${opt}</span>
+          </label>
+        `;
+      });
+      card.innerHTML = `
+        <div class="q-title">${item.q}</div>
+        <div class="q-options">${optsHtml}</div>
+        <div class="q-feedback" id="qfb-${idx}"></div>
+      `;
+      container.appendChild(card);
+    });
+  }
+
+  function checkQuiz() {
+    let score = 0;
+    let unanswered = 0;
+
+    quizData.forEach((item, idx) => {
+      const selected = document.querySelector(`input[name="q-${idx}"]:checked`);
+      const fb = document.getElementById(`qfb-${idx}`);
+
+      item.options.forEach((_, oIdx) => {
+        const lbl = document.getElementById(`qopt-${idx}-${oIdx}`);
+        lbl.classList.remove('correct', 'wrong');
+      });
+
+      if (!selected) {
+        unanswered++;
+        fb.className = 'q-feedback show err';
+        fb.innerHTML = `<strong>Жауап таңдалмаған.</strong> Дұрыс нұсқа: ${item.options[item.correct]}.<br>${item.exp}`;
+        document.getElementById(`qopt-${idx}-${item.correct}`).classList.add('correct');
+        return;
+      }
+
+      const val = parseInt(selected.value, 10);
+      if (val === item.correct) {
+        score++;
+        document.getElementById(`qopt-${idx}-${val}`).classList.add('correct');
+        fb.className = 'q-feedback show ok';
+        fb.innerHTML = `<strong>Дұрыс!</strong> ${item.exp}`;
+      } else {
+        document.getElementById(`qopt-${idx}-${val}`).classList.add('wrong');
+        document.getElementById(`qopt-${idx}-${item.correct}`).classList.add('correct');
+        fb.className = 'q-feedback show err';
+        fb.innerHTML = `<strong>Қате.</strong> ${item.exp}`;
+      }
+    });
+
+    const percent = Math.round((score / quizData.length) * 100);
+    let grade = 'Қанағаттанарлықсыз (2) — алгоритм мен жинақ құрамын қайта оқу қажет';
+    if (percent >= 90) {
+      grade = 'Өте жақсы (5) — шұғыл көмек көрсетуге толық дайындық';
+    } else if (percent >= 75) {
+      grade = 'Жақсы (4) — алгоритм меңгерілген, дозалау мен бақылау бөлшектерін қайталаңыз';
+    } else if (percent >= 60) {
+      grade = 'Қанағаттанарлық (3) — жіберілген қателерді қайта талдау ұсынылады';
+    }
+
+    const scoreBox = document.getElementById('scoreBox');
+    scoreBox.className = 'score-box show';
+    scoreBox.innerHTML = `
+      <h3 style="margin-bottom:6px;">Тестілеу нәтижесі: ${quizData.length} баллдан ${score} балл (${percent}%)</h3>
+      <p style="font-size:14px; color:var(--text);"><strong>Баға:</strong> ${grade}</p>
+      ${unanswered > 0 ? `<p style="font-size:13px; color:var(--warn); margin-top:6px;">Жауап берілмеген сұрақтар саны: ${unanswered}</p>` : ''}
+    `;
+    scoreBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  function resetQuiz() {
+    renderQuiz();
+    const scoreBox = document.getElementById('scoreBox');
+    scoreBox.className = 'score-box';
+    scoreBox.innerHTML = '';
+  }
+
+  // Эталонды жауаптары бар 5 емтихан билетінің базасы
+  const examData = [
+    {
+      q: "№ 1 билет. ҚР ДСМ клиникалық хаттамалары мен ABCDE қағидаты бойынша генерализованған құрысу ұстамасы кезінде шұғыл медициналық көмек көрсетудің қадамдық алгоритмі.",
+      a: `
+        <ul>
+          <li><strong>I кезең (Қауіпсіздік және уақыт):</strong> қолғап кию (жинақта 2 жұп), құрысудың басталу уақытын белгілеу (ұстама &gt; 5 мин = эпилепсиялық статус), жарақаттайтын заттарды алып тастау, басты қорғау. Жақ сүйектерін күштеп ашпау және аяқ-қолды күшпен ұстамау.</li>
+          <li><strong>II кезең (Airway / Breathing):</strong> омыртқа жарақаты болмаса, аспирацияның алдын алу үшін тұрақты бүйірлік қалыпқа жатқызу. Тыныс алу мен SpO₂ бағалау. Ауыз қуысы ауаөткізгішін тек тризм басылғаннан кейін ес-түссіз және құсу рефлексі жоқ науқасқа орнату.</li>
+          <li><strong>III кезең (Ұстаманы басу):</strong> құрысу &gt; 5 мин созылса немесе қайталанса, бірінші қатардағы препарат — <strong>Диазепам 0,5% — 2 мл (10 мг)</strong> хаттама мен дәрігер тағайындауы бойынша тыныс алу мен АҚ-ны бақылай отырып енгізу.</li>
+          <li><strong>IV кезең (Арнайы көрсетілімдер және эвакуация):</strong> эклампсия/гипертензиялық криз кезінде дәрігер тағайындауымен ТАЖ ≥ 16/мин және тізе рефлекстерін бақылай отырып <strong>Магний сульфаты 25% — 5 мл (1,25 г)</strong> қолдану; шұғыл госпитализациялауды ұйымдастыру.</li>
+        </ul>
+      `
+    },
+    {
+      q: "№ 2 билет. «Құрысу синдромы кезіндегі» штаттық жинақтың толық құрамы, препараттардың дозалары және ревизия жүргізу тәртібі.",
+      a: `
+        <ul>
+          <li><strong>Дәрілік заттар:</strong>
+            <br>— Диазепам 0,5% — 2 мл (1 ампулада 10 мг) — <strong>5 ампула</strong>;
+            <br>— Магний сульфаты 25% — 5 мл (1 ампулада 1,25 г) — <strong>5 ампула</strong>.
+          </li>
+          <li><strong>Медициналық мақсаттағы бұйымдар:</strong>
+            <br>— Ауыз қуысы ауаөткізгіші — <strong>1 қаптама</strong>;
+            <br>— Инъекцияға арналған шприц 2,0 мл — <strong>5 дана</strong>;
+            <br>— Инъекцияға арналған шприц 5,0 мл — <strong>5 дана</strong>;
+            <br>— Медициналық қолғаптар — <strong>2 жұп</strong>.
+          </li>
+          <li><strong>Ревизия жүргізу тәртібі:</strong> әрбір позиция бойынша нақты санын, ампулалар мен стерильді қаптамалардың бүтіндігін, ерітінділердің мөлдірлігін, жарамдылық мерзімдерін және есепке алу журналының дұрыс жүргізілуін тексеру.</li>
+        </ul>
+      `
+    },
+    {
+      q: "№ 3 билет. Штаттық жинақтағы Диазепам мен Магний сульфатының фармакологиясы, көрсетілімдері және сақтық шаралары.",
+      a: `
+        <ul>
+          <li><strong>Диазепам 0,5% (5 мг/мл, 2 мл-де 10 мг):</strong> бензодиазепин, құрысу синдромы мен эпилепсиялық статусты басуға арналған бірінші қатардағы препарат. Баяу енгізіледі; негізгі жанама әсерлері — тыныс алудың тежелуі, тілдің артқа кетуі және артериялық гипотензия.</li>
+          <li><strong>Магний сульфаты 25% (250 мг/мл, 5 мл-де 1,25 г):</strong> эклампсия / ауыр преэклампсия, гипертензиялық криз және гипомагниемия аясындағы құрысулар кезінде қатаң түрде дәрігердің тағайындауымен қолданылады.</li>
+          <li><strong>Магний сульфатын енгізу кезіндегі қауіпсіздік критерийлері:</strong> тыныс алу жиілігін (минутына 16-дан кем емес), тізе рефлекстерінің сақталуын, АҚ деңгейін және диурезді міндетті түрде бақылау.</li>
+        </ul>
+      `
+    },
+    {
+      q: "№ 4 билет. Құрысу ұстамасы кезінде көмек көрсетудегі типтік тактикалық қателер және асқынулардың алдын алу шаралары.",
+      a: `
+        <ul>
+          <li><strong>Қауіпті қателер:</strong> жақ сүйектерін қасықпен/шпательмен күштеп ашу; тоникалық спазм кезінде ауыз қуысы ауаөткізгішін енгізуге тырысу; науқасты шалқасынан ұстау; аяқ-қолдарды күштеп бекіту; тыныс алуды бақыламай диазепамды жылдам болюсті енгізу.</li>
+          <li><strong>Асқынулардың алдын алу:</strong> басты жұмсақ затпен қорғау; аспирациялық синдромның алдын алу үшін тұрақты бүйірлік қалыпқа ауыстыру; ауыз қуысы ауаөткізгішін тек құсу рефлексі жоқ ес-түссіз науқасқа орнату; ЖТАЖ санациясына және Амбу қабымен ӨЖЖ-ға дайын болу.</li>
+        </ul>
+      `
+    },
+    {
+      q: "№ 5 билет. ҚР ДСМ хаттамаларына сәйкес құрысу синдромы бар науқастарды шұғыл госпитализациялау көрсеткіштері.",
+      a: `
+        <ul>
+          <li>Өмірінде алғаш рет дамыған құрысу ұстамасы.</li>
+          <li>Эпилепсиялық статус (үздіксіз құрысу &gt; 5 минут) немесе арасында есін жимастан қайталанатын ұстамалар сериясы.</li>
+          <li>Постиктальный кезеңде есінің толық қалпына келмеуі немесе ошақты неврологиялық симптоматиканың пайда болуы.</li>
+          <li>Жүкті және босанған әйелдердегі құрысу синдромы (эклампсияға күдік).</li>
+          <li>Бас-ми жарақатынан кейін, жоғары қызба, менингит/энцефалит белгілері, уыттану немесе гипогликемия аясында туындаған құрысулар.</li>
+        </ul>
+      `
+    }
+  ];
+
+  function renderExam() {
+    const container = document.getElementById('examContainer');
+    container.innerHTML = '';
+    examData.forEach((item, idx) => {
+      const div = document.createElement('div');
+      div.className = 'exam-item';
+      div.innerHTML = `
+        <button type="button" class="exam-q" onclick="toggleExam(${idx})">
+          <span>${item.q}</span>
+          <span id="ex-icon-${idx}" style="color:var(--accent); font-size:20px; flex-shrink:0;">+</span>
+        </button>
+        <div class="exam-a" id="ex-ans-${idx}">${item.a}</div>
+      `;
+      container.appendChild(div);
+    });
+  }
+
+  function toggleExam(idx) {
+    const ans = document.getElementById(`ex-ans-${idx}`);
+    const icon = document.getElementById(`ex-icon-${idx}`);
+    const isOpen = ans.classList.contains('open');
+    ans.classList.toggle('open');
+    icon.textContent = isOpen ? '+' : '−';
+  }
+
+  renderQuiz();
+  renderExam();
+</script>
+</body>
+</html>
